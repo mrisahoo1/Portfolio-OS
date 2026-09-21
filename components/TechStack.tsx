@@ -1,55 +1,84 @@
 "use client";
-
-import { useDeferredValue, useState } from "react";
-import { Cpu } from "lucide-react";
+import { useState } from "react";
 import { skillCategories, skills, type SkillCategory } from "@/data/skills";
 import { SectionHeader } from "@/components/SectionHeader";
-import { cn } from "@/lib/utils";
-
+const core = [
+  "Python",
+  "FastAPI",
+  "LangGraph",
+  "Semantic Kernel",
+  "RAG",
+  "pgvector",
+  "Azure",
+  "Docker",
+];
 export function TechStack() {
-  const [active, setActive] = useState<SkillCategory | "All">("All");
-  const deferredActive = useDeferredValue(active);
-  const visibleSkills = deferredActive === "All" ? skills : skills.filter((skill) => skill.category === deferredActive);
-
+  const [active, setActive] = useState<SkillCategory | "All" | "Core tools">(
+    "Core tools",
+  );
+  const [expanded, setExpanded] = useState(false);
+  const filtered =
+    active === "Core tools"
+      ? skills.filter((skill) => core.includes(skill.name))
+      : active === "All"
+        ? skills
+        : skills.filter((skill) => skill.category === active);
+  const visible = expanded ? filtered : filtered.slice(0, 8);
   return (
-    <section id="stack" className="container-premium py-24">
+    <section id="stack" className="container-premium py-20">
       <SectionHeader
-        eyebrow="AI Engineering Stack"
-        title="Tools are useful. Production judgment matters more."
-        description="Filter the stack by category and hover to see where each tool fits into Mrityunjay's AI engineering work."
+        eyebrow="AI engineering stack"
+        title="The tools behind the systems."
+        description="My core toolkit, with the wider stack available by category."
       />
-      <div className="mb-8 flex gap-2 overflow-x-auto pb-2 scrollbar-none" aria-label="Skill categories">
-        {skillCategories.map((category) => (
+      <div className="mb-7 flex flex-wrap gap-2" aria-label="Skill categories">
+        {(["Core tools", ...skillCategories] as const).map((category) => (
           <button
             key={category}
             type="button"
-            onClick={() => setActive(category)}
-            className={cn(
-              "shrink-0 rounded-full border px-4 py-2 text-sm transition",
-              active === category ? "border-cyan-300/50 bg-cyan-300/15 text-cyan-50" : "border-white/10 bg-white/[0.045] text-slate-400 hover:text-white",
-            )}
             aria-pressed={active === category}
+            onClick={() => {
+              setActive(category);
+              setExpanded(false);
+            }}
+            className={`rounded-full border px-3 py-2 text-xs transition ${active === category ? "border-cyan-300/40 bg-cyan-300/10 text-cyan-100" : "border-white/10 text-slate-400 hover:text-white"}`}
           >
             {category}
           </button>
         ))}
       </div>
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {visibleSkills.map((skill) => (
-          <article key={`${skill.category}-${skill.name}`} className="group min-h-40 rounded-[1.5rem] border border-white/10 bg-white/[0.045] p-5 backdrop-blur-xl transition hover:-translate-y-1 hover:border-cyan-300/30 hover:bg-cyan-300/[0.07]">
-            <div className="flex items-center justify-between gap-4">
-              <div className="rounded-2xl bg-cyan-300/10 p-3 text-cyan-200"><Cpu className="h-5 w-5" /></div>
-              <p className="text-right font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">{skill.category}</p>
-            </div>
-            <h3 className="mt-5 text-lg font-semibold text-white">{skill.name}</h3>
-            <p className="mt-3 text-sm leading-6 text-slate-400 transition group-hover:text-slate-300">{skill.usedFor}</p>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {visible.map((skill) => (
+          <article
+            key={skill.name}
+            className="rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition hover:border-cyan-300/30"
+          >
+            <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+              {skill.category}
+            </p>
+            <h3 className="mt-2 text-lg font-medium">{skill.name}</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-400">
+              {skill.usedFor}
+            </p>
           </article>
         ))}
       </div>
-
-      <p className="mt-8 rounded-[1.5rem] border border-cyan-300/15 bg-cyan-300/[0.07] p-5 text-sm leading-7 text-cyan-50">
-        I care less about tool worship and more about building AI systems that survive production.
+      <p className="sr-only" role="status">
+        {filtered.length} tools in {active}.
+      </p>
+      {filtered.length > 8 && (
+        <button
+          type="button"
+          onClick={() => setExpanded(!expanded)}
+          aria-expanded={expanded}
+          className="mt-5 rounded-full border border-white/15 px-4 py-2 text-sm text-cyan-100"
+        >
+          {expanded ? "Show fewer tools" : `Show all ${filtered.length} tools`}
+        </button>
+      )}
+      <p className="mt-6 text-sm leading-7 text-slate-400">
+        I care less about tool worship and more about building AI systems that
+        survive production.
       </p>
     </section>
   );

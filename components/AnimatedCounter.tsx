@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView } from "framer-motion";
+import { useInView, useReducedMotion } from "framer-motion";
 
 type AnimatedCounterProps = {
   value: number;
@@ -9,12 +9,13 @@ type AnimatedCounterProps = {
 };
 
 export function AnimatedCounter({ value, suffix = "" }: AnimatedCounterProps) {
+  const reducedMotion = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
-  const [display, setDisplay] = useState(0);
+  const [display, setDisplay] = useState(value);
 
   useEffect(() => {
-    if (!inView) return;
+    if (!inView || reducedMotion) return;
     const duration = 1100;
     const start = performance.now();
     let frame = 0;
@@ -26,11 +27,12 @@ export function AnimatedCounter({ value, suffix = "" }: AnimatedCounterProps) {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [inView, value]);
+  }, [inView, value, reducedMotion]);
 
   return (
     <span ref={ref}>
-      {display}{suffix}
+      {display}
+      {suffix}
     </span>
   );
 }

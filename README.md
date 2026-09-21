@@ -94,7 +94,7 @@ A commented API integration stub exists at `app/api/ask/route.ts`. To make it li
 
 ## Navigation and demo strategy
 
-- `components/PortfolioOS.tsx` is the recruiter fast-path module that reduces long-scroll friction.
+- `components/PortfolioOS.tsx` is the compact outcome strip below the hero.
 - `components/SectionRail.tsx` is the desktop quick-jump rail.
 - `components/DemoLab.tsx` is reserved for public-safe demos and links.
 - Keep copyrighted company/client work summarized in `featuredProjects` or `moreProjects` with `source: "company"`.
@@ -102,7 +102,7 @@ A commented API integration stub exists at `app/api/ask/route.ts`. To make it li
 
 ## Adding blog posts later
 
-The Field Notes section is intentionally lightweight. For a full blog later, add MDX support and create a `content/notes` folder, or keep using `data/notes.ts` for simple local cards.
+The unfinished Field Notes section is not mounted on the homepage. Publish it only after adding real articles. For a full blog later, add MDX support and create a `content/notes` folder, or keep using `data/notes.ts` for simple local cards.
 
 ## Future upgrades
 
@@ -116,7 +116,7 @@ The Field Notes section is intentionally lightweight. For a full blog later, add
 ## Navigation and project refresh (September 2026)
 
 The portfolio uses the original flowing single-page experience: section navigation,
-AI Systems Snapshot, reviewer lenses, Proof Deck, and public project cards.
+a real-app hero showcase, four-step guided tour, and public project cards.
 The temporary /projects, /experience, /about, and /contact routes redirect to
 the matching homepage sections so previously shared links still work.
 
@@ -130,3 +130,26 @@ Added DealSignal Radar (fictional-data research prototype), RupeeLens (spending
 dashboard), and BBPS Alumni Portal. Job Search Engine includes the README's
 Tavily discovery and RemoteOK source support. Descriptions were checked against
 the public repository READMEs; no runtime GitHub API or credentials are required.
+
+## September design refinement
+
+- `data/projectPreviews.ts` maps project titles to local app screenshots and visual accents.
+- `public/images/rag-arena.jpg`, `job-search.jpg`, and `alumni.jpg` are anonymous public-app captures, not confidential employer screenshots. Refresh them when the apps change.
+- `components/NavigationContext.tsx` shares active-section state between navigation and the desktop rail.
+- `components/ProofDeck.tsx` provides a manual four-step tour with a scrollable body and fixed controls.
+- The stack starts with eight core tools. Categories and show-all controls expose the rest.
+- Production stays at https://portfolio-os-orpin.vercel.app. Push reviewed changes to main in the existing Portfolio-OS repo; its Vercel integration updates that same project. Do not create a new Vercel project or use a deployment-specific URL on resumes.
+
+## Browser regression check
+
+`node scripts/verify-portfolio.cjs` runs the responsive and interaction checks against
+`http://localhost:3001` (start a production build with `npm run start -- --port 3001`).
+The script uses Playwright as optional test tooling, not a production dependency.
+Install it locally without changing the manifest using
+`npm install --no-save --package-lock=false playwright`, then `npx playwright install chromium`.
+Alternatively set `PLAYWRIGHT_MODULE` to an existing Playwright installation.
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE` optionally selects an existing Chromium executable;
+`PORTFOLIO_TEST_URL` changes the target. Screenshots go to the OS temporary directory.
+The check covers 320/390/768/1024/1440px layouts, project previews, tour controls,
+active navigation, mobile menu, chat scrolling, tool disclosures, reduced motion,
+resume/image availability, and browser runtime errors.

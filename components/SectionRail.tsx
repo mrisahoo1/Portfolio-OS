@@ -1,26 +1,28 @@
-const railItems = [
-  { label: "Home", href: "#home" },
-  { label: "Fast", href: "#fast-path" },
-  { label: "Ask", href: "#ask" },
-  { label: "Work", href: "#projects" },
-  { label: "Demos", href: "#demo-lab" },
-  { label: "Stack", href: "#stack" },
-  { label: "Contact", href: "#contact" },
-];
-
+"use client";
+import {
+  navigationItems,
+  useActiveSection,
+} from "@/components/NavigationContext";
 export function SectionRail() {
+  const active = useActiveSection();
   return (
-    <aside className="fixed right-4 top-1/2 z-30 hidden -translate-y-1/2 xl:block" aria-label="Quick section navigation">
-      <div className="rounded-full border border-white/10 bg-slate-950/55 p-2 backdrop-blur-2xl">
-        {railItems.map((item) => (
+    <aside
+      className="fixed right-3 top-1/2 z-30 hidden -translate-y-1/2 2xl:block"
+      aria-label="Quick section navigation"
+    >
+      <div className="rounded-full border border-white/10 bg-slate-950/80 p-1.5 backdrop-blur-xl">
+        {navigationItems.map((item) => (
           <a
             key={item.href}
             href={item.href}
-            className="group relative flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition hover:bg-cyan-300/10 hover:text-cyan-100"
             aria-label={`Jump to ${item.label}`}
+            aria-current={
+              active === item.href.slice(1) ? "location" : undefined
+            }
+            className={`group relative flex h-9 w-8 items-center justify-center rounded-full transition ${active === item.href.slice(1) ? "bg-cyan-300/15 text-cyan-200" : "text-slate-500 hover:text-white"}`}
           >
             <span className="h-1.5 w-1.5 rounded-full bg-current" />
-            <span className="pointer-events-none absolute right-11 rounded-full border border-white/10 bg-slate-950/90 px-3 py-1 text-xs text-slate-200 opacity-0 shadow-xl transition group-hover:opacity-100">
+            <span className="pointer-events-none absolute right-11 rounded-full border border-white/10 bg-slate-950 px-3 py-1 text-xs whitespace-nowrap text-slate-200 opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
               {item.label}
             </span>
           </a>
