@@ -13,9 +13,9 @@ export function HumanLayer() {
   return (
     <section id="human-layer" className="container-premium py-24">
       <SectionHeader
-        eyebrow="Outside work"
-        title="Football, race weekends, and new ideas."
-        description="Away from engineering, I enjoy sport, gaming, and sharing ideas with other builders."
+        eyebrow="Human Layer"
+        title="Outside the model weights."
+        description="The portfolio is professional first, but the human signal matters: taste, curiosity, discipline, and the instincts of someone who likes building things."
         align="center"
       />
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">

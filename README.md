@@ -115,18 +115,18 @@ The Field Notes section is intentionally lightweight. For a full blog later, add
 
 ## Navigation and project refresh (September 2026)
 
-The homepage is now a short introduction with selected projects. Full content lives
-at /projects, /experience, /about, and /contact. Shared navigation includes a mobile
-menu, active-page labels, and an optional portfolio Q&A. Previously shared home
-section links are handled by components/LegacySectionLinks.tsx.
+The portfolio uses the original flowing single-page experience: section navigation,
+AI Systems Snapshot, reviewer lenses, Proof Deck, and public project cards.
+The temporary /projects, /experience, /about, and /contact routes redirect to
+the matching homepage sections so previously shared links still work.
 
-Edit public project summaries and links in data/projects.ts. ProjectGallery reuses
-that data on the homepage and projects page; the Q&A also reads these summaries.
-Only provide an app link when a published URL is known. Source-only projects are
-shown with a View code action.
+Edit public project summaries and links in data/projects.ts. The first two entries
+form the featured demo row; the remaining entries form the newer GitHub projects
+grid. Only include an Open app link when a published URL is known. Source-only
+projects show View code. livePublicProjects supplies the shortcuts and app counts.
 
 Repository review: https://github.com/mrisahoo1 on 2026-09-21.
 Added DealSignal Radar (fictional-data research prototype), RupeeLens (spending
-dashboard), and BBPS Alumni Portal. Updated Job Search Engine with the README's
+dashboard), and BBPS Alumni Portal. Job Search Engine includes the README's
 Tavily discovery and RemoteOK source support. Descriptions were checked against
-each public repository README; no runtime GitHub API or credentials are required.
+the public repository READMEs; no runtime GitHub API or credentials are required.

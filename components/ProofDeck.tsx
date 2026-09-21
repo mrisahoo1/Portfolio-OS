@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import { ArrowRight, BrainCircuit, BriefcaseBusiness, Command, ExternalLink, Gauge, GraduationCap, Mail, PlayCircle, Sparkles } from "lucide-react";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { DialogClose, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { GitHubMark, LinkedInMark } from "@/components/SocialIcons";
 import { profile } from "@/data/profile";
-import { publicShowcaseProjects } from "@/data/projects";
+import { livePublicProjects } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
 const routes = [
@@ -44,19 +44,19 @@ const proofTiles = [
   { label: "Search time", value: "80%", detail: "Digital Library discovery reduction", icon: Gauge },
   { label: "AI adoption", value: "98%", detail: "AIPowerX adoption signal", icon: Sparkles },
   { label: "RAG modes", value: "4", detail: "Live RAG Battle Arena strategies", icon: PlayCircle },
-  { label: "Public apps", value: "2", detail: "Live AI products with reviewable links", icon: ExternalLink },
+  { label: "Public apps", value: String(livePublicProjects.length), detail: "Public apps with reviewable links", icon: ExternalLink },
 ];
 
 export function ProofDeck() {
   const [activeRoute, setActiveRoute] = useState(routes[0]);
-  const liveProjects = publicShowcaseProjects.slice(0, 2);
+  const liveProjects = livePublicProjects;
 
   return (
     <Dialog>
       <DialogTrigger asChild>
         <button
           type="button"
-          className="fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-full border border-cyan-300/25 bg-slate-950/82 px-4 py-3 text-sm text-cyan-50 shadow-[0_18px_70px_rgba(34,211,238,0.16)] backdrop-blur-2xl transition hover:-translate-y-1 hover:border-cyan-300/45 md:bottom-7"
+          className="fixed bottom-5 left-1/2 z-40 flex w-max max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-3 rounded-full border border-cyan-300/25 bg-slate-950/82 px-4 py-3 text-sm text-cyan-50 shadow-[0_18px_70px_rgba(34,211,238,0.16)] backdrop-blur-2xl transition hover:-translate-y-1 hover:border-cyan-300/45 md:bottom-7"
           aria-label="Open portfolio proof deck"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-cyan-300 text-slate-950"><Command className="h-4 w-4" /></span>
@@ -84,7 +84,7 @@ export function ProofDeck() {
                     <button
                       key={route.id}
                       type="button"
-                      onClick={() => setActiveRoute(route)}
+                      onClick={() => setActiveRoute(route)} aria-pressed={isActive}
                       className={cn(
                         "rounded-[1.5rem] border p-4 text-left transition",
                         isActive ? "border-cyan-300/45 bg-cyan-300/12 text-white" : "border-white/10 bg-white/[0.045] text-slate-400 hover:border-cyan-300/30 hover:text-white",
@@ -109,7 +109,7 @@ export function ProofDeck() {
                   ))}
                 </div>
                 <div className="mt-5 flex flex-wrap gap-3">
-                  <Button asChild><a href={activeRoute.jump}>Jump to section <ArrowRight className="h-4 w-4" /></a></Button>
+                  <DialogClose asChild><Button asChild><a href={activeRoute.jump}>Jump to section <ArrowRight className="h-4 w-4" /></a></Button></DialogClose>
                   <Button asChild variant="secondary"><a href={`mailto:${profile.email}`}>Email <Mail className="h-4 w-4" /></a></Button>
                   <Button asChild variant="secondary"><a href={profile.linkedIn} target="_blank" rel="noreferrer">LinkedIn <LinkedInMark className="h-4 w-4" /></a></Button>
                   <Button asChild variant="secondary"><a href={profile.github} target="_blank" rel="noreferrer">GitHub <GitHubMark className="h-4 w-4" /></a></Button>
@@ -133,7 +133,7 @@ export function ProofDeck() {
               })}
             </div>
 
-            <div className="mt-5 grid gap-4 md:grid-cols-2">
+            <div className="mt-5 grid gap-4 md:grid-cols-3">
               {liveProjects.map((project) => (
                 <div key={project.title} className="rounded-[1.75rem] border border-white/10 bg-white/[0.045] p-5">
                   <p className="font-mono text-xs uppercase tracking-[0.22em] text-cyan-200/75">Live proof</p>

@@ -18,7 +18,7 @@ import {
   Trophy,
 } from "lucide-react";
 import { profile } from "@/data/profile";
-import { publicShowcaseProjects } from "@/data/projects";
+import { livePublicProjects } from "@/data/projects";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -65,12 +65,12 @@ const signals = [
   { value: "80%", label: "search time reduction", tone: "from-cyan-300/25" },
   { value: "98%", label: "AI adoption", tone: "from-emerald-300/25" },
   { value: "4", label: "RAG modes in live arena", tone: "from-blue-300/25" },
-  { value: "2", label: "public live AI products", tone: "from-violet-300/25" },
+  { value: String(livePublicProjects.length), label: "public apps", tone: "from-violet-300/25" },
 ];
 
 export function PortfolioOS() {
   const [activeLens, setActiveLens] = useState(reviewerLenses[0]);
-  const featuredDemos = publicShowcaseProjects.slice(0, 2);
+  const featuredDemos = livePublicProjects;
 
   return (
     <section id="fast-path" className="container-premium relative -mt-8 pb-20 pt-4 md:-mt-12">
@@ -110,7 +110,7 @@ export function PortfolioOS() {
                     <button
                       key={lens.id}
                       type="button"
-                      onClick={() => setActiveLens(lens)}
+                      onClick={() => setActiveLens(lens)} aria-pressed={isActive}
                       className={cn(
                         "group flex items-center gap-3 rounded-2xl border p-3 text-left transition",
                         isActive ? "border-cyan-300/45 bg-cyan-300/12 text-white" : "border-white/10 bg-white/[0.045] text-slate-400 hover:border-cyan-300/25 hover:text-white",

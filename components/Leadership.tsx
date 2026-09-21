@@ -24,14 +24,14 @@ export function Leadership() {
     <section id="leadership" className="container-premium py-24">
       <SectionHeader
         eyebrow="Leadership / Community"
-        title="Helping people learn and use AI."
-        description="I lead training sessions, share practical demos, and help teams understand how AI can support their work."
+        title="AI adoption is also a product problem."
+        description="The same person who builds AI systems also knows how to explain them, demo them, and create internal momentum around them."
       />
       <div className="grid gap-6 lg:grid-cols-[0.92fr_1.08fr]">
         <div className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-slate-950/68 p-6 backdrop-blur-xl">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_12%,rgba(34,211,238,0.18),transparent_32%),radial-gradient(circle_at_85%_20%,rgba(139,92,246,0.14),transparent_32%)]" />
           <div className="relative">
-            <p className="font-mono text-xs uppercase tracking-[0.24em] text-cyan-200/75">Community & teaching</p>
+            <p className="font-mono text-xs uppercase tracking-[0.24em] text-cyan-200/75">Influence loop</p>
             <h3 className="mt-3 text-3xl font-semibold tracking-tight text-white">Build, teach, demo, repeat.</h3>
             <div className="mt-7 space-y-4">
               {leadershipItems.map((item) => (

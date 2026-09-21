@@ -7,7 +7,7 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { cn } from "@/lib/utils";
 
 export function TechStack() {
-  const [active, setActive] = useState<SkillCategory | "All">("AI/ML");
+  const [active, setActive] = useState<SkillCategory | "All">("All");
   const deferredActive = useDeferredValue(active);
   const visibleSkills = deferredActive === "All" ? skills : skills.filter((skill) => skill.category === deferredActive);
 
@@ -15,8 +15,8 @@ export function TechStack() {
     <section id="stack" className="container-premium py-24">
       <SectionHeader
         eyebrow="AI Engineering Stack"
-        title="Technical skills"
-        description="Choose a category to see the tools I use and what I use them for."
+        title="Tools are useful. Production judgment matters more."
+        description="Filter the stack by category and hover to see where each tool fits into Mrityunjay's AI engineering work."
       />
       <div className="mb-8 flex gap-2 overflow-x-auto pb-2 scrollbar-none" aria-label="Skill categories">
         {skillCategories.map((category) => (

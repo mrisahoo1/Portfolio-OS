@@ -9,8 +9,8 @@ export function WorkTimeline() {
     <section id="work" className="container-premium py-24">
       <SectionHeader
         eyebrow="Experience Timeline"
-        title="Where I have worked."
-        description="My roles and responsibilities across AI engineering and software development."
+        title="From AI enablement to enterprise-grade agent systems."
+        description="A compact view of roles, dates, and focus areas relevant to AI Engineer, GenAI Engineer, Applied AI Engineer, and Agentic AI Engineer opportunities."
       />
       <div className="relative mx-auto max-w-5xl">
         <div className="absolute left-4 top-0 h-full w-px bg-gradient-to-b from-cyan-300/60 via-white/10 to-transparent md:left-1/2" />

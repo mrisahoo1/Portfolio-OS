@@ -263,3 +263,7 @@ export const publicShowcaseProjects: Project[] = [
     ]
   }
 ];
+
+export const livePublicProjects = publicShowcaseProjects.filter(project =>
+  project.links?.some(link => link.label === "Open app"),
+);
