@@ -1,73 +1,41 @@
 "use client";
 
-import { Command, Mail } from "lucide-react";
-import { GitHubMark, LinkedInMark } from "@/components/SocialIcons";
-import { profile } from "@/data/profile";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, MessageCircle } from "lucide-react";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { AskPortfolioChat } from "@/components/AskPortfolioChat";
 
-const navItems = [
-  { label: "Home", href: "#home" },
-  { label: "Work", href: "#work" },
-  { label: "Projects", href: "#projects" },
-  { label: "Demos", href: "#demo-lab" },
-  { label: "AI Stack", href: "#stack" },
-  { label: "Leadership", href: "#leadership" },
-  { label: "Beyond Code", href: "#human-layer" },
-  { label: "Contact", href: "#contact" },
+const items = [
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/projects" },
+  { label: "Experience", href: "/experience" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
   return (
-    <header className="fixed left-0 right-0 top-0 z-40 border-b border-white/10 bg-slate-950/60 backdrop-blur-2xl">
-      <nav className="container-premium flex h-16 items-center justify-between gap-4">
-        <a href="#home" className="flex items-center gap-3" aria-label="Mrityunjay Sahoo home">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-cyan-300/25 bg-cyan-300/10 text-sm font-bold text-cyan-100 shadow-[0_0_28px_rgba(34,211,238,0.12)]">
-            {profile.initials}
-          </span>
-          <span className="hidden text-sm font-medium text-slate-200 sm:inline">Mrityunjay Sahoo</span>
-        </a>
-
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-slate-950/95 backdrop-blur-xl">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:bg-slate-950 focus:p-4">Skip to content</a>
+      <nav aria-label="Main navigation" className="container-premium flex h-18 items-center justify-between gap-3">
+        <Link href="/" className="text-sm font-semibold text-white sm:text-base">Mrityunjay Sahoo<span className="text-cyan-300">.</span></Link>
         <div className="hidden items-center gap-1 lg:flex">
-          {navItems.map((item) => (
-            <a key={item.href} href={item.href} className="rounded-full px-3 py-2 text-sm text-slate-400 transition hover:bg-white/[0.06] hover:text-white">
-              {item.label}
-            </a>
-          ))}
+          {items.map(item => <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} className={`rounded-full px-4 py-2 text-sm ${pathname === item.href ? "bg-white/10 text-white" : "text-slate-300 hover:bg-white/5"}`}>{item.label}</Link>)}
         </div>
-
-        <div className="flex items-center gap-2">
-          <a className="hidden rounded-full p-2 text-slate-400 transition hover:bg-white/[0.06] hover:text-white sm:inline-flex" href={`mailto:${profile.email}`} aria-label="Email Mrityunjay">
-            <Mail className="h-4 w-4" />
-          </a>
-          <a className="hidden rounded-full p-2 text-slate-400 transition hover:bg-white/[0.06] hover:text-white sm:inline-flex" href={profile.linkedIn} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-            <LinkedInMark className="h-4 w-4" />
-          </a>
-          <a className="hidden rounded-full p-2 text-slate-400 transition hover:bg-white/[0.06] hover:text-white sm:inline-flex" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-            <GitHubMark className="h-4 w-4" />
-          </a>
+        <div className="flex gap-2">
           <Dialog>
-            <DialogTrigger asChild>
-              <Button variant="secondary" size="sm" className="border-cyan-300/20 bg-cyan-300/10 text-cyan-100">
-                <Command className="h-4 w-4" />
-                <span className="hidden sm:inline">Ask Portfolio</span>
-                <span className="sm:hidden">Ask</span>
-              </Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader className="pr-10">
-                <DialogTitle>Command Palette: Ask Portfolio</DialogTitle>
-                <DialogDescription>Use curated portfolio data now. Replace the API stub later for live model responses.</DialogDescription>
-              </DialogHeader>
-              <AskPortfolioChat compact />
-            </DialogContent>
+            <DialogTrigger asChild><Button variant="secondary" size="sm"><MessageCircle className="h-4 w-4" /><span className="hidden sm:inline">Ask about me</span><span className="sm:hidden">Ask</span></Button></DialogTrigger>
+            <DialogContent><DialogHeader className="pr-10"><DialogTitle>Ask about my work</DialogTitle><DialogDescription>Answers from my portfolio, including projects, experience, and skills. This is a curated demo.</DialogDescription></DialogHeader><AskPortfolioChat compact /></DialogContent>
+          </Dialog>
+          <Dialog>
+            <DialogTrigger asChild><Button className="lg:hidden" variant="secondary" size="sm" aria-label="Open navigation menu"><Menu className="h-4 w-4" />Menu</Button></DialogTrigger>
+            <DialogContent><DialogHeader><DialogTitle>Explore</DialogTitle><DialogDescription>Choose what you would like to know.</DialogDescription></DialogHeader><div className="grid gap-2">{items.map(item => <DialogClose asChild key={item.href}><Link href={item.href} aria-current={pathname === item.href ? "page" : undefined} className="rounded-xl p-4 text-lg text-white hover:bg-white/10">{item.label}</Link></DialogClose>)}</div></DialogContent>
           </Dialog>
         </div>
       </nav>
     </header>
   );
 }
-
-
-

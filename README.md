@@ -112,3 +112,21 @@ The Field Notes section is intentionally lightweight. For a full blog later, add
 - Privacy-friendly analytics.
 - GitHub project auto-sync for selected public repositories.
 - Dynamic Open Graph image generation.
+
+## Navigation and project refresh (September 2026)
+
+The homepage is now a short introduction with selected projects. Full content lives
+at /projects, /experience, /about, and /contact. Shared navigation includes a mobile
+menu, active-page labels, and an optional portfolio Q&A. Previously shared home
+section links are handled by components/LegacySectionLinks.tsx.
+
+Edit public project summaries and links in data/projects.ts. ProjectGallery reuses
+that data on the homepage and projects page; the Q&A also reads these summaries.
+Only provide an app link when a published URL is known. Source-only projects are
+shown with a View code action.
+
+Repository review: https://github.com/mrisahoo1 on 2026-09-21.
+Added DealSignal Radar (fictional-data research prototype), RupeeLens (spending
+dashboard), and BBPS Alumni Portal. Updated Job Search Engine with the README's
+Tavily discovery and RemoteOK source support. Descriptions were checked against
+each public repository README; no runtime GitHub API or credentials are required.

@@ -14,7 +14,7 @@ type ProjectCardProps = {
 };
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
-  const [expanded, setExpanded] = useState(index === 0);
+  const [expanded, setExpanded] = useState(false);
   const isCompanyProject = project.source === "company";
 
   return (
@@ -40,7 +40,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           className="inline-flex items-center gap-2 self-start rounded-full border border-white/10 bg-white/[0.05] px-3 py-2 text-xs text-slate-300 transition hover:text-white"
           aria-expanded={expanded}
         >
-          Safe details <ChevronDown className={cn("h-4 w-4 transition", expanded && "rotate-180")} />
+          Project details <ChevronDown className={cn("h-4 w-4 transition", expanded && "rotate-180")} />
         </button>
       </div>
 
@@ -60,7 +60,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
       {expanded && project.details ? (
         <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} className="mt-6 rounded-3xl border border-white/10 bg-white/[0.045] p-5">
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.24em] text-slate-500">Safe public notes</p>
+          <p className="mb-3 font-mono text-xs uppercase tracking-[0.24em] text-slate-500">About the work</p>
           <ul className="space-y-3 text-sm leading-6 text-slate-300">
             {project.details.map((detail) => <li key={detail}>- {detail}</li>)}
           </ul>

@@ -14,7 +14,7 @@ export function Contact() {
         <div className="relative grid gap-8 lg:grid-cols-[1fr_0.72fr] lg:items-end">
           <div className="max-w-3xl">
             <p className="font-mono text-xs uppercase tracking-[0.35em] text-cyan-200/80">Contact</p>
-            <h2 className="mt-4 text-balance text-4xl font-semibold tracking-tight text-white md:text-6xl">Let&apos;s build AI systems that actually ship.</h2>
+            <h1 className="mt-4 text-balance text-4xl font-semibold tracking-tight text-white md:text-6xl">Let&apos;s build AI systems that actually ship.</h1>
             <p className="mt-5 text-lg leading-8 text-slate-300">
               Open to AI Engineer, GenAI Engineer, Applied AI Engineer, Agentic AI Engineer and global AI opportunities.
             </p>
@@ -28,7 +28,7 @@ export function Contact() {
           </div>
 
           <div className="rounded-[2rem] border border-white/10 bg-white/[0.045] p-5">
-            <div className="mb-5 flex items-center gap-3 text-cyan-100"><Route className="h-5 w-5" /> Opportunity routing</div>
+            <div className="mb-5 flex items-center gap-3 text-cyan-100"><Route className="h-5 w-5" /> Roles I am interested in</div>
             <div className="flex flex-wrap gap-2">
               {routes.map((route) => (
                 <span key={route} className="rounded-full border border-cyan-300/15 bg-cyan-300/[0.07] px-3 py-2 text-xs text-cyan-50">{route}</span>

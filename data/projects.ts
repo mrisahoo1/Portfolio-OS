@@ -17,11 +17,11 @@ export type Project = {
 
 export const featuredProjects: Project[] = [
   {
-    title: "Volkswagen Digital Library - Multi-modal RAG Chatbot",
+    title: "Volkswagen Digital Library",
     domain: "Legal / Automotive / Enterprise Knowledge",
     source: "company",
     description:
-      "Developed and deployed a multi-modal Retrieval-Augmented Generation based chatbot and document management system for legal document interpretation from sources such as NHTSA and Transport Canada. Implemented smart content discovery to reduce user search time by over 80%.",
+      "Built a document-search assistant that helps teams find and interpret legal and regulatory information, including NHTSA and Transport Canada documents. Smart content discovery reduced search time by over 80%.",
     tech: ["RAG", "GPT", "Multimodal Retrieval", "Document Intelligence", "Azure / Microsoft Foundry", "Embeddings", "Enterprise Search"],
     impact: ["Reduced search time by over 80%", "Improved legal document discovery", "Enabled intelligent document interpretation"],
     details: [
@@ -32,11 +32,11 @@ export const featuredProjects: Project[] = [
     ],
   },
   {
-    title: "Agentic AI Framework + Spend Analyzer for BFSI",
+    title: "AI Agents & Spend Analyzer",
     domain: "BFSI / Agentic AI / Optimization",
     source: "company",
     description:
-      "Designing and contributing to a reusable Agentic AI Framework for BFSI use cases, focused on scalable enterprise adoption using LangGraph, FastAPI, Hindsight, pgvector and agent orchestration. Also working on a Spend Analyzer that uses Optuna and CVXPY for budget optimization, converting analytical decisioning workflows into agentic AI-powered systems.",
+      "Developing reusable AI workflows for banking and financial services. The Spend Analyzer combines AI agents with mathematical optimization to support budget decisions.",
     tech: ["LangGraph", "FastAPI", "Agentic AI", "pgvector", "Hindsight", "Optuna", "CVXPY", "BFSI", "Optimization", "AI Agents"],
     impact: [
       "Converts decisioning workflows into AI-powered agentic systems",
@@ -51,11 +51,11 @@ export const featuredProjects: Project[] = [
     ],
   },
   {
-    title: "ESG Data Collection System - Azure Semantic Kernel",
+    title: "Sustainability Data Collection",
     domain: "ESG / Sustainability / Agentic Automation",
     source: "company",
     description:
-      "Built an agentic ESG data collection system using Azure Semantic Kernel, automating extraction and orchestration of sustainability-related information and reducing manual data collection effort by 20%.",
+      "Built a system that gathers sustainability information automatically using Azure Semantic Kernel. It reduced manual data collection effort by 20%.",
     tech: ["Azure Semantic Kernel", "Agentic Workflows", "ESG", "Sustainability Data", "Automation", "Python"],
     impact: ["Reduced manual data collection effort by 20%", "Automated sustainability-related information extraction", "Improved workflow orchestration"],
     details: [
@@ -121,65 +121,145 @@ export const moreProjects: Project[] = [
 
 export const publicShowcaseProjects: Project[] = [
   {
-    title: "RAG Battle Arena",
-    domain: "Live RAG Evaluation / Observability Platform",
-    source: "public",
-    description:
-      "An enterprise-style AI observability and evaluation platform for comparing Retrieval-Augmented Generation pipelines side-by-side. It demonstrates how retrieval architecture choices affect answer quality, evidence selection, latency, cost, hallucination risk, and explainability across Naive Vector RAG, Hybrid Search RAG, Reranked RAG, and Agentic RAG.",
-    tech: ["Next.js", "TypeScript", "FastAPI", "Python", "RAG", "BM25", "Reranking", "pgvector-ready", "Render", "Vercel"],
-    impact: [
-      "Compares four RAG strategies against the same query",
-      "Surfaces relevance, faithfulness, groundedness, precision, recall, and risk metrics",
-      "Includes retrieval inspection and observability views for latency, tokens, cost, and cache behavior",
+    "title": "RAG Battle Arena",
+    "domain": "AI answer comparison",
+    "source": "public",
+    "description": "Ask the same question using four different document-search approaches, then compare the answers, supporting evidence, speed, and estimated cost.",
+    "tech": [
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "Python",
+      "RAG",
+      "BM25",
+      "Reranking"
     ],
-    links: [
-      { label: "Open live app", href: "https://rag-battle-arena.vercel.app/", external: true },
-      { label: "View GitHub repo", href: "https://github.com/mrisahoo1/RAG-Battle-Arena", external: true },
+    "impact": [
+      "Compares vector, hybrid, reranked, and agentic retrieval",
+      "Shows answer-quality metrics and the evidence retrieved",
+      "Includes latency, token, and estimated-cost views"
     ],
+    "links": [
+      {
+        "label": "Open app",
+        "href": "https://rag-battle-arena.vercel.app/",
+        "external": true
+      },
+      {
+        "label": "View code",
+        "href": "https://github.com/mrisahoo1/RAG-Battle-Arena",
+        "external": true
+      }
+    ]
   },
   {
-    title: "Job Search Engine - Adzuna + OpenAI Workbench",
-    domain: "Live Full-stack AI Product / Job Search Automation",
-    source: "public",
-    description:
-      "A full-stack job search and curation workbench for finding relevant roles, ranking them against a resume, preparing tailored application material, and tracking hiring prospects. The app supports an EU-first search workflow, Adzuna-powered live listings, optional OpenAI personalization, explainable fit scoring, resume tailoring, outreach drafts, and prospect tracking.",
-    tech: ["React", "Vite", "Python", "Vercel Functions", "Adzuna API", "OpenAI Responses API", "Resume Parsing", "Fit Scoring"],
-    impact: [
-      "Moves job search from raw listings to an organized application pipeline",
-      "Supports live Adzuna pagination and partial-result handling",
-      "Keeps application submission manual and user-controlled",
+    "title": "Job Search Engine",
+    "domain": "Job search & applications",
+    "source": "public",
+    "description": "Find roles that match your resume, understand why they fit, prepare tailored application drafts, and track your progress. Now includes broader public job discovery with Tavily and RemoteOK.",
+    "tech": [
+      "React",
+      "Vite",
+      "Python",
+      "Adzuna",
+      "OpenAI",
+      "Tavily",
+      "Vercel"
     ],
-    links: [
-      { label: "Open live app", href: "https://job-search-curation-agent.vercel.app", external: true },
-      { label: "View GitHub repo", href: "https://github.com/mrisahoo1/Job-Search-Engine-powered-by-Adzuna-and-OpenAI", external: true },
+    "impact": [
+      "Searches job feeds and public career pages; removes duplicate results",
+      "Explains job fit and prepares resume and outreach drafts",
+      "Keeps applications and messages under the user's control"
     ],
+    "links": [
+      {
+        "label": "Open app",
+        "href": "https://job-search-curation-agent.vercel.app",
+        "external": true
+      },
+      {
+        "label": "View code",
+        "href": "https://github.com/mrisahoo1/Job-Search-Engine-powered-by-Adzuna-and-OpenAI",
+        "external": true
+      }
+    ]
   },
   {
-    title: "Ask My Portfolio",
-    domain: "Interactive Portfolio AI / Public Product Surface",
-    source: "public",
-    description:
-      "A portfolio experience with curated knowledge responses, prompt chips, typing simulation, and an API route stub designed for future OpenAI, Gemini, Azure OpenAI, or Bedrock integration.",
-    tech: ["Next.js", "TypeScript", "Framer Motion", "Local Knowledge Base", "LLM API Stub"],
-    impact: ["Turns a static portfolio into an interactive AI experience"],
-    links: [{ label: "Try it on this page", href: "#ask" }],
+    "title": "DealSignal Radar",
+    "domain": "Research prototype",
+    "source": "public",
+    "description": "Helps analysts decide which companies to research first by explaining signals and the evidence behind them. An offline prototype using fictional demo data, not real transaction forecasts.",
+    "tech": [
+      "Python",
+      "Streamlit",
+      "Pydantic",
+      "Evidence scoring"
+    ],
+    "impact": [
+      "Separates signal strength from evidence confidence",
+      "Traces scores back to source evidence",
+      "Demonstrates 14 fictional scenarios with transparent scoring rules"
+    ],
+    "links": [
+      {
+        "label": "View code",
+        "href": "https://github.com/mrisahoo1/dealsignal-radar",
+        "external": true
+      }
+    ]
   },
   {
-    title: "Cook Your Own Look",
-    domain: "GenAI / Computer Vision",
-    source: "public",
-    description: "A GenAI computer-vision project for avatar generation using diffusion and face-swap models.",
-    tech: ["RealVisXL", "InSwapper", "Buffalo_l", "Stable Diffusion", "Computer Vision"],
-    impact: ["Demonstrates applied GenAI beyond enterprise-confidential work"],
-    links: [{ label: "GitHub profile", href: "https://github.com/mrisahoo1", external: true }],
+    "title": "RupeeLens",
+    "domain": "Personal finance",
+    "source": "public",
+    "description": "Brings card, UPI, bank, and manually entered spending into one dashboard. Separates purchases from transfers and learns merchant categories from your corrections.",
+    "tech": [
+      "React",
+      "Vite",
+      "FastAPI",
+      "Python",
+      "PostgreSQL"
+    ],
+    "impact": [
+      "Normalizes spending from multiple sources",
+      "Excludes transfers and card payments from spending totals",
+      "Keeps demo data separate from the main account"
+    ],
+    "links": [
+      {
+        "label": "View code",
+        "href": "https://github.com/mrisahoo1/rupeelens",
+        "external": true
+      }
+    ]
   },
   {
-    title: "PTI-MFG",
-    domain: "Engineering Demo / Python + React",
-    source: "public",
-    description: "A modular Python/React product-style demo for generating 3D car part files, optimizing backend workflows, and packaging executables.",
-    tech: ["Python", "React", "3D Files", "Backend Workflows", "Packaging"],
-    impact: ["Shows product engineering depth beyond AI-only prototypes"],
-  },
+    "title": "BBPS Alumni Portal",
+    "domain": "Community platform",
+    "source": "public",
+    "description": "A place for Bal Bharati Public School, Navi Mumbai alumni to reconnect, discover events, find mentors, and share career opportunities. Email sign-in is required for community features.",
+    "tech": [
+      "Next.js",
+      "Supabase",
+      "PostgreSQL",
+      "Email authentication"
+    ],
+    "impact": [
+      "Alumni directory, groups, events, and messaging",
+      "Mentorship and career opportunities",
+      "Teacher verification and protected administration"
+    ],
+    "links": [
+      {
+        "label": "Open app",
+        "href": "https://alumni-portal-sepia.vercel.app",
+        "external": true
+      },
+      {
+        "label": "View code",
+        "href": "https://github.com/mrisahoo1/alumni-portal",
+        "external": true
+      }
+    ]
+  }
 ];
-

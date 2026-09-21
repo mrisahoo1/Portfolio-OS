@@ -19,6 +19,7 @@ function findAnswer(prompt: string) {
   const normalized = prompt.toLowerCase();
   return (
     portfolioKnowledge.find((item) => item.prompt.toLowerCase() === normalized)?.response ??
+    portfolioKnowledge.find((item) => ["rupeelens", "dealsignal", "alumni", "job search", "battle arena"].some(name => normalized.includes(name) && item.prompt.toLowerCase().includes(name)))?.response ??
     portfolioKnowledge.find((item) => normalized.includes("rag") && item.prompt.includes("RAG"))?.response ??
     portfolioKnowledge.find((item) => normalized.includes("agent") && item.prompt.includes("Agentic"))?.response ??
     portfolioKnowledge.find((item) => normalized.includes("volkswagen") && item.prompt.includes("Volkswagen"))?.response ??
@@ -31,7 +32,7 @@ export function AskPortfolioChat({ compact = false }: AskPortfolioChatProps) {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Ask me recruiter-style questions about Mrityunjay's GenAI, RAG, Agentic AI, Volkswagen, BFSI, and product engineering work.",
+      content: "Ask about my projects, work experience, or technical skills. Choose a suggested question to get started.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -74,7 +75,7 @@ export function AskPortfolioChat({ compact = false }: AskPortfolioChatProps) {
           </div>
           <div>
             <h3 className="font-semibold text-white">Ask My Portfolio</h3>
-            <p className="text-sm text-slate-400">Curated AI assistant demo for recruiters and reviewers.</p>
+            <p className="text-sm text-slate-400">Questions about my work, answered from portfolio information.</p>
           </div>
         </div>
       </div>
@@ -142,7 +143,7 @@ export function AskPortfolioChat({ compact = false }: AskPortfolioChatProps) {
           </Button>
         </form>
         <p className="mt-3 text-xs leading-5 text-slate-500">
-          Demo mode: responses are generated from curated portfolio data. Live LLM integration can be added later.
+          Demo: answers come from curated portfolio information, not a live AI model.
         </p>
       </div>
     </div>

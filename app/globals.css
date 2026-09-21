@@ -92,3 +92,6 @@ body::after {
   .scrollbar-chat::-webkit-scrollbar-thumb { background: rgba(34, 211, 238, 0.42); border-radius: 999px; }
   .scrollbar-chat::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.68); }
 }
+section[id] { scroll-margin-top: 6rem; }
+main { min-height: 65vh; }
+main:focus { outline: none; }

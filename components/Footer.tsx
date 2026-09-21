@@ -1,10 +1,11 @@
+import Link from "next/link";
 import { Mail } from "lucide-react";
 import { GitHubMark, LinkedInMark } from "@/components/SocialIcons";
 import { profile } from "@/data/profile";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 py-10">
+    <footer className="border-t border-white/10 py-10"><nav aria-label="Footer navigation" className="container-premium mb-8 flex flex-wrap gap-5 text-sm text-slate-300"><Link href="/">Home</Link><Link href="/projects">Projects</Link><Link href="/experience">Experience</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link></nav>
       <div className="container-premium flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="text-lg font-semibold text-white">Mrityunjay Sahoo</p>
@@ -21,5 +22,3 @@ export function Footer() {
     </footer>
   );
 }
-
-

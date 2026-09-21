@@ -1,9 +1,18 @@
+import { publicShowcaseProjects } from "./projects";
 export type PortfolioPrompt = {
   prompt: string;
   response: string;
 };
 
 export const portfolioKnowledge: PortfolioPrompt[] = [
+  {
+    prompt: "What are his latest public projects?",
+    response: publicShowcaseProjects.map(project => project.title + ": " + project.description).join("\n\n"),
+  },
+  ...publicShowcaseProjects.map(project => ({
+    prompt: "Tell me about " + project.title,
+    response: project.description + "\n\n" + project.impact.join(". ") + ". Find the app and source links on the Projects page.",
+  })),
   {
     prompt: "What kind of AI systems has Mrityunjay built?",
     response:
