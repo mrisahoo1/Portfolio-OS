@@ -1,0 +1,1295 @@
+[
+  [
+    {
+      "kind": "label",
+      "runs": [
+        {
+          "text": "EMBODIED AI     /     RESEARCH CASE STUDY     /     MRITYUNJAY SAHOO"
+        }
+      ]
+    },
+    {
+      "kind": "title",
+      "runs": [
+        {
+          "text": "When Humanoids Misunderstand the Physical World"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "How much evidence should a robot need before it selects an object?"
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "The problem in one scene"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "“Bring me the mug beside the blue tray.” Two mugs are visible. The camera recognises both, but a box hides the edge of the tray. Would an extra second of processing help, or should the robot ask which mug the speaker meant?"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "In my work on document retrieval, I could follow an answer back to a source page and check what the evidence supported. Here I apply the same habit to visual grounding. I reanalysed published benchmark tables, worked through the cost of a wrong selection and designed an offline test for deciding when to ask for help."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "file": "humanoid-perception-1.png",
+      "width": 2079,
+      "height": 576,
+      "caption": [
+        {
+          "text": "Figure 1. The same instruction can fit two objects. This constructed scene illustrates a clarification request."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "What the papers show    /    In OCID-Ref, fusion scores fell by 21.2–22.9 percentage points between free and stacked scenes [3]. In a separate simulation, the robot completed 21 of 50 cluttered trials [4]."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "What I add    /    A worked comparison of five hypothetical policies on page 10 and a proposed experiment on pages 8–9. The analysis uses published data. I have not run a detector or tested a physical robot."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "label",
+      "runs": [
+        {
+          "text": "01 / RESEARCH QUESTION"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "Which mug does the speaker mean?"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The speaker can see the whole tray from across the bench. The robot cannot. If the speaker says “the one on the left”, whose left counts? A model might correctly recognise every visible object and still disagree with the speaker about which mug to select."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Detection locates objects. Grounding links a phrase to a particular object. Manipulation requires information about the geometry of the object and its surroundings. My experiment stops at the grounding step. It asks whether an image and a sentence support the choice of a particular region."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Research question"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "How do clutter and the detail in an instruction affect target selection? How often can a detector answer while keeping errors among its accepted predictions low?"
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Three testable hypotheses"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "ID",
+          "Hypothesis",
+          "Observable outcome"
+        ],
+        [
+          "H1",
+          "The model localises fewer targets correctly in stacked scenes.",
+          "Compare full-prompt accuracy across free, touching and stacked scenes."
+        ],
+        [
+          "H2",
+          "A full description helps recover the intended target among similar objects.",
+          "Within each image, compare target recovery using the full phrase and the noun alone."
+        ],
+        [
+          "H3",
+          "A score gap helps identify errors beyond the top score alone.",
+          "Compare accepted error rates at equal coverage, then report correct yield by clutter level."
+        ]
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Scope and evidence selection"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "This narrative review prioritises primary benchmark studies with traceable counts or tables. I use industry disclosures for context, and research on confidence and prediction with a reject option to design the experiment. The review does not pool studies. Its central datasets cover tabletop objects and simulated grasping, so the results cannot establish how often a humanoid would make mistakes in service."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Reading route    /    Pages 5–6 reconstruct the evidence. Pages 7–9 specify the proposed test. Page 10 changes the assumed cost of a mistake and works out when the preferred decision changes."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "label",
+      "runs": [
+        {
+          "text": "02 / INDUSTRY CONTEXT"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "What industrial pilots actually measure"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "A production line offers a bounded test. Engineers can fix the work area and the expected components, then observe a repeated operation. An instruction about two unfamiliar mugs poses a different challenge. The deployment numbers below explain why the distinction matters."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "file": "humanoid-perception-2.png",
+      "width": 1506,
+      "height": 462,
+      "caption": [
+        {
+          "text": "Figure 2. Calendar year 2025, as reported by IFR [1]. Transport and logistics is a subset of professional service applications. The cards cannot be added together."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "IFR reports that firms sold about 7,000 humanoids taller than 140 cm for commercial and professional applications in 2025. The federation also describes specialisation and human teleoperation [1]. A sale tells us little about the range of instructions a machine can handle independently."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "A bounded industrial example"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "BMW reports that Figure 02 helped produce more than 30,000 X3s at Spartanburg by retrieving and positioning sheet metal parts for welding. BMW also describes a pilot with AEON in Leipzig [2]. Neither disclosure gives a count of ambiguous requests, rejected actions or grounding failures. The number of vehicles is therefore a poor denominator for estimating the chance of a wrong-object selection."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "A useful comparison would hold the task constant and measure correct items selected per hour, human interventions and rework for a humanoid and the simplest feasible alternative."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "label",
+      "runs": [
+        {
+          "text": "03 / TECHNICAL FAILURE ANALYSIS"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "Three answers to the same request"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The camera provides an image. A detector proposes regions and scores for a phrase. The decision layer must then distinguish a unique match, several plausible matches and no visible match. The same high score for one mug can occur in any of these settings."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Failure mode",
+          "Example",
+          "Why recognition alone fails"
+        ],
+        [
+          "Occlusion",
+          "A crate hides half of a mug.",
+          "Visible shape and texture are incomplete; depth may also be missing."
+        ],
+        [
+          "Referential ambiguity",
+          "Two mugs match “the mug.”",
+          "Both detections are correct but no unique target follows from the instruction."
+        ],
+        [
+          "Spatial frame",
+          "“Left of the tray” from opposite sides.",
+          "Camera-relative and speaker-relative frames can disagree."
+        ],
+        [
+          "Absent referent",
+          "The requested mug was moved.",
+          "A forced single-region detector may still produce a plausible region."
+        ],
+        [
+          "Distribution shift",
+          "New objects, dim scenes, unusual surfaces.",
+          "Training experience may not represent the observed scene."
+        ],
+        [
+          "Temporal mismatch",
+          "A person moves an item after observation.",
+          "A correct earlier localisation can become stale."
+        ]
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "What should the system communicate?"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "In a request for one mug, two plausible matches call for clarification. In a request for both mugs, two matches may be exactly right. The gRefCOCO benchmark supports expressions with zero, one or multiple targets [5]. My pilot will restrict the task to singular requests and label underspecified versions separately."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "If both mugs are visible and only one has a striped handle, a useful question is “Do you mean the one with the striped handle?” If the handle is hidden, that question invents evidence. A better record would say that the tray edge is obscured and that neither candidate can be resolved from this view."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The pilot measures whether to defer. It does not measure the quality of a generated question. That requires a separate study with people who can confirm what they intended."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "label",
+      "runs": [
+        {
+          "text": "04 / EMPIRICAL EVIDENCE"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "How much does clutter change the result?"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Wang et al. describe 305,694 generated expressions over 2,300 scenes in OCID-Ref [3,12]. Table 1 lists 267,339 expressions. I preserve that discrepancy and use only the reported scores from Table 3 here. A future experiment must count the examples in the actual release it uses."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "file": "humanoid-perception-3.png",
+      "width": 2139,
+      "height": 897,
+      "caption": [
+        {
+          "text": "Figure 3. OCID-Ref segmentation Pr@0.25, in percent [3, Table 3]. The paper gives paired values. Panels preserve their order without assuming what the pairs represent. Appendix A lists every value."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Fusion leads in each condition. Its two scores fall by 21.2 and 22.9 percentage points from free to stacked scenes. Even the higher stacked fusion score (55.1%) is 10.9 points below the lower free-scene RGB score (66.0%). The extra depth information does not close the gap between these scene types."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "I also compared fusion with the point cloud alone. For free scenes, the two differences are both 1.8 points. For stacked scenes, they are 4.4 and 5.1 points. The direction is consistent across both columns, but score differences alone cannot establish that occlusion caused the change. The images and objects vary with the clutter condition."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Pr@0.25 uses a segmentation overlap threshold of 0.25. The proposed pilot uses box overlap at 0.50. Comparing their raw scores as if they measured the same outcome would be misleading."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "label",
+      "runs": [
+        {
+          "text": "05 / EMPIRICAL EVIDENCE"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "When a correct target still leaves work to do"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Tziafas et al. evaluated their CROG model in a Gazebo simulation with 50 isolated trials and 50 cluttered trials [4]. They reported both correct target segmentation and completed tasks. This gives a second way to examine the cost of relying on perception alone."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "file": "humanoid-perception-4.png",
+      "width": 1825,
+      "height": 606,
+      "caption": [
+        {
+          "text": "Figure 4. Grounding accuracy and completed-task rates in the authors’ Gazebo simulation, CoRL 2023; 50 trials per setting. Exact reported totals. [4]"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The grounding rate drops by 16 percentage points between settings and the completion rate by 20. The gaps within settings are also informative. In clutter, the authors report 30 correct groundings but just 21 completions. Even if every completion coincided with correct grounding, at least nine correctly grounded trials did not finish successfully."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "What the totals let us infer"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "For 50 trials with G correct groundings and C completions, at most C trials can be both. At least max(0, G − C) correctly grounded trials must therefore lack a completion. That lower bound is seven in isolation and nine in clutter. It does not identify a mechanism or provide the exact overlap of the two events."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "A future trial log should join both outcomes to the same request identifier. Then we could count the actual overlap and investigate each remaining failure without guessing from aggregate percentages."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "label",
+      "runs": [
+        {
+          "text": "06 / DESIGN APPROACH"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "How a detector can ask for help"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Grounding DINO returns candidate boxes for an image and a text prompt. The paper’s best zero-shot COCO detection result is 52.5 average precision (AP) [6]. The downloadable GroundingDINO-T checkpoint with a Swin-T backbone reports 48.4 AP on that benchmark [13]. I would use the latter. Neither figure predicts how often the system selects the intended mug."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Detector scores can rank candidates without estimating the probability of a correct decision. Guo et al. discuss confidence calibration [7]. Selective classifiers can refuse a prediction [8,9], and KnowNo and introspective planning examine requests for help in robotics [10,11]. My proposed threshold is a simple empirical rule. It inherits no formal uncertainty guarantee from those methods."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "file": "humanoid-perception-5.png",
+      "width": 2015,
+      "height": 819,
+      "caption": [
+        {
+          "text": "Figure 5. The proposed pilot takes RGB and text. Depth is optional in a later comparison. A clarification flag records a deferral. No robot receives an action command."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "A missing candidate prompts deferral. A narrow score gap also prompts deferral, even if the leading score looks strong. The reason code records what the decision rule observed. It cannot tell us whether a missing box means an absent object or a detector failure. Only an independent annotation can resolve that question."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Illustrative trace    /    Two boxes score 0.84 and 0.81. Their margin is 0.03. With an illustrative minimum margin of 0.05 the rule defers, despite a strong leading score. These numbers demonstrate the arithmetic only."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "label",
+      "runs": [
+        {
+          "text": "07 / PROPOSED EXPERIMENT"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "A paired test of wording and uncertainty"
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Data, unit and splits"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Inspect the OCID-Ref manifest [12], confirm image and annotation terms and derive a group ID for every related capture sequence. Use the official split if it separates groups. Otherwise order groups with a recorded random seed (17) and allocate whole groups before sampling. No group may appear in both calibration and test. Exclude any capture whose grouping cannot be established."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Target 40 calibration and 120 test image–expression pairs, one unique image per pair. Aim for 20 test pairs in each of six cells crossing three clutter levels with presence or absence of a same-class distractor. Record shortfalls. Two readers independently check that the full expression has one visible target. Log disagreements before adjudication. Pair each full expression with its annotated category noun."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Baseline comparison"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Condition",
+          "Input",
+          "Decision"
+        ],
+        [
+          "B0",
+          "RGB + category-only prompt",
+          "Choose the top box if present."
+        ],
+        [
+          "B1",
+          "Same RGB + full reference",
+          "Choose the top box if present."
+        ],
+        [
+          "P1",
+          "Same B1 candidates and scores",
+          "Apply the frozen rule on page 9."
+        ],
+        [
+          "B2",
+          "Same B1 candidates and scores",
+          "Rank by top score alone at P1 coverage."
+        ]
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Use the 48.4 AP Swin-T checkpoint [13]. Record its revision and preprocessing. Rank boxes by maximum token similarity. Keep scores above 0.10 and suppress duplicates above 0.70 box IoU. Break ties by original index. Log counts before and after filtering because suppression can hide overlapping objects. Keep all settings fixed across prompts."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Ambiguous and absent requests"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "On extra held-out images, construct 12 singular requests with two visible matches and 12 for an absent category. Have both readers check these labels before running the model. Report false acceptance separately. In the paired test, noun-only prompts measure recovery of the original target, even when the noun itself permits several answers. Do not count those prompts again as additional negatives."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "label",
+      "runs": [
+        {
+          "text": "08 / METRICS AND STATISTICAL PLAN"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "Count both mistakes and missed opportunities"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Derive a tight target box from the annotated mask. The primary endpoint is the share of unique requests whose top box reaches intersection over union (IoU) of 0.50. IoU is intersection area divided by union area. Check 0.25 and 0.75 separately. Record a wrong object only for failures where target IoU falls below 0.50 and an annotated distractor reaches 0.50. Classify other failures as poor overlap, an absent box or unresolved identity."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "For N unique requests, A acceptances and E incorrect acceptances, coverage is A/N, selective risk is E/A and correct yield is (A − E)/N. Risk is undefined if A = 0. No box counts as a miss for top-box accuracy and a deferral for the policy. For each negative set, report the accepted count over the number tested."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "file": "humanoid-perception-6.png",
+      "width": 1825,
+      "height": 603,
+      "caption": [
+        {
+          "text": "Figure 6. Fictional nested subsets of 100 unique requests. Labels show errors divided by acceptances. These are the inputs for the cost calculation on page 10."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "P1 requires a top score ≥ 0.25. Use zero for a missing runner-up. On calibration data, try minimum gaps of 0, 0.05, 0.10 and 0.20. Among rules covering ≥ 60%, minimise selective risk, then prefer greater coverage and smaller gaps. Freeze before testing. Report failure if none qualifies. A zero gap adds no margin filter."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "If P1 accepts A test requests, B2 takes the A highest top scores among B1 requests with boxes. Break ties by preassigned request ID. Compare E/A at that same coverage without using labels to select requests. B2 is a retrospective comparison, not a deployment threshold."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Compare B0 with B1 for wording and P1 with B1 and B2 for deferral. Report stratum counts. With ≥ 20 independent groups, resample whole groups 2,000 times, keeping all policies together, rematching B2 coverage each time. Report percentile 95% intervals and undefined replicates. Otherwise emphasise counts."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "label",
+      "runs": [
+        {
+          "text": "09 / OPERATING IMPLICATIONS"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "What is a clarification worth?"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Suppose a clarification costs one unit and always resolves the problem. Let k be the cost of a wrong acceptance in those same units. With 100 requests, A acceptances and E errors, total cost is (100 − A) + kE. Correct answers have no incremental cost here."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Five policies for the same fictional 100 requests"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "At k = 10, accepting 40 requests costs 60 + 10 × 1 = 70 units. Accepting 60 costs 40 + 10 × 3 = 70 too. The tie hides an operational difference. The second policy needs 20 fewer clarifications but makes two more mistakes."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "file": "humanoid-perception-7.png",
+      "width": 2162,
+      "height": 632,
+      "caption": [
+        {
+          "text": "Figure 7. Sensitivity analysis from the fictional counts in Figure 6. Each cell is total cost per 100 requests in clarification units. No human response times or costs were measured."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Stakeholder",
+          "Question that should be answered before real adoption"
+        ],
+        [
+          "Operator / technician",
+          "How many clarifications can a person answer per hour?"
+        ],
+        [
+          "Engineering team",
+          "Which changes in clutter or wording cause new errors?"
+        ],
+        [
+          "Process owner",
+          "How does the cost compare with the existing process?"
+        ],
+        [
+          "Safety and quality professionals",
+          "Which errors require a hard stop regardless of cost?"
+        ],
+        [
+          "Worker representatives",
+          "Do repeated clarifications shift hidden work onto staff?"
+        ]
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Limits of this calculation"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The model cannot establish safety or compliance. Consider industrial robot standards [14,15] separately. EU Machinery Regulation 2023/1230 generally applies from 20 January 2027, with exceptions [16, Art. 54]. The NIST AI Risk Management Framework is voluntary [17]."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "label",
+      "runs": [
+        {
+          "text": "10 / REPRODUCIBILITY AND LIMITATIONS"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "What would make this result auditable?"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Deliverable",
+          "Contents and acceptance condition"
+        ],
+        [
+          "Data manifest",
+          "Scene and sequence group, object identity, original expression, noun prompt, label, clutter class, reason for any exclusion. No calibration/test overlap."
+        ],
+        [
+          "Model manifest",
+          "Repository, checkpoint hash or immutable revision, dependencies, preprocessing, thresholds and score definitions."
+        ],
+        [
+          "Predictions",
+          "Sample and condition ID, candidate boxes and scores, selected decision, ground-truth overlap, correctness and reason for defer/miss."
+        ],
+        [
+          "Analysis",
+          "Per-stratum counts, paired comparisons, annotated failure examples, frozen-threshold risk and coverage, negative-request acceptance."
+        ],
+        [
+          "Audit",
+          "Keep the raw outputs, evaluation script and README; distinguish locally generated prompts from source annotations. Report failures, not only successful examples."
+        ]
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Limitations"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Template-generated descriptions cover a limited range of phrasing. Spontaneous speech can include repairs, gestures and references to earlier turns. Test natural instructions separately. Clutter categories do not measure occlusion. A held-out image may have appeared in pretraining, and a box cannot establish a safe grasp."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "One false acceptance in 12 requests changes the rate by 8.3 percentage points. With zero errors in 12 independent trials at a common error rate, the exact one-sided 95% upper bound is still about 22%. Related scenes weaken this assumption. Show errors, coverage and correct yield by clutter level."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "My decision rule for the next step"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "I would investigate the margin rule further only if it covers at least 60% of held-out requests and reduces selective risk relative to confidence alone at matched coverage. If it mostly defers stacked scenes, I would inspect suppression and missing candidates. If uncertainty leaves the comparison unresolved, I would collect more independent scenes. I have neither run the detector experiment nor tested a physical robot."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "label",
+      "runs": [
+        {
+          "text": "APPENDIX A / DATA TRACEABILITY"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "Data extracted from primary research"
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "A1. Original OCID-Ref Table 3 values"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Input features",
+          "Free",
+          "Touching",
+          "Stacked",
+          "All"
+        ],
+        [
+          "RGB (2D)",
+          "0.673 / 0.660",
+          "0.450 / 0.496",
+          "0.450 / 0.433",
+          "0.512 / 0.501"
+        ],
+        [
+          "Point cloud (3D)",
+          "0.745 / 0.751",
+          "0.589 / 0.583",
+          "0.507 / 0.489",
+          "0.588 / 0.580"
+        ],
+        [
+          "Fusion",
+          "0.763 / 0.769",
+          "0.640 / 0.651",
+          "0.551 / 0.540",
+          "0.634 / 0.637"
+        ]
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Wang et al. [3], Table 3. The two values in each cell retain the published order. Figure 3 displays each as a percentage in a separate panel. No averaging or assumption about replication is needed."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "A2. Original CROG/Gazebo study totals"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Condition",
+          "Trials",
+          "Correct grounding",
+          "Completed tasks"
+        ],
+        [
+          "Isolated",
+          "50",
+          "38 (76%)",
+          "31 (62%)"
+        ],
+        [
+          "Cluttered",
+          "50",
+          "30 (60%)",
+          "21 (42%)"
+        ]
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Tziafas et al. [4], Table 4. Page 6 derives lower bounds on correct groundings without completion from these totals. The gap between conditions is descriptive."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "A3. IFR industry context"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Population / metric",
+          "2025 observation",
+          "Boundary"
+        ],
+        [
+          "Professional service robots",
+          "Almost 250,000 shipments; +24% YoY",
+          "All professional types, not humanoids alone."
+        ],
+        [
+          "Transport/logistics robots",
+          "117,500; +21% YoY",
+          "Professional service applications."
+        ],
+        [
+          "Full-size humanoids",
+          "About 7,000 sold",
+          "Above 140 cm, commercial/professional intent."
+        ]
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Source: IFR World Robotics 2026 press release, issued 30 September 2026 [1]. Figures are not additive. No installed-base, autonomous-operating rate, labour displacement or cost forecast is inferred."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "A4. Constructed example"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Figure 6 uses 100 fictional requests. The accepted sets contain 20, 40, 60, 80 and 100 requests with 0, 1, 3, 9 and 20 errors. In Figure 7, each extra block of 20 acceptances saves 20 clarifications. The adjacent policies tie when k equals 20 divided by their difference in errors."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "label",
+      "runs": [
+        {
+          "text": "REFERENCES / PRIMARY SOURCES"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "References"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[1] International Federation of Robotics (2026). Global Sales of Professional Service Robots Surge 24%. World Robotics 2026 press release, 30 September.  "
+        },
+        {
+          "text": "Source",
+          "href": "https://ifr.org/news/global-sales-of-professional-service-robots-surge-24-percent/1st-"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[2] BMW Group (2026). Leipzig debut: BMW Group introduces humanoid robots. 21 September. Corporate deployment disclosure.  "
+        },
+        {
+          "text": "Source",
+          "href": "https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[3] Wang, K.-J., Liu, Y.-H., Su, H.-T., Wang, J.-W., Wang, Y.-S., Hsu, W., & Chen, W.-C. (2021). OCID-Ref: A 3D Robotic Dataset With Embodied Language For Clutter Scene Grounding. NAACL, 5333–5338. doi:10.18653/v1/2021.naacl-main.419.  "
+        },
+        {
+          "text": "Source",
+          "href": "https://aclanthology.org/2021.naacl-main.419/"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[4] Tziafas, G., Xu, Y., Goel, A., Kasaei, M., Li, Z., & Kasaei, H. (2023). Language-guided Robot Grasping: CLIP-based Referring Grasp Synthesis in Clutter. CoRL, PMLR 229, 1450–1466.  "
+        },
+        {
+          "text": "Source",
+          "href": "https://proceedings.mlr.press/v229/tziafas23a.html"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[5] Liu, C., Ding, H., & Jiang, X. (2023). GRES: Generalized Referring Expression Segmentation. CVPR 2023.  "
+        },
+        {
+          "text": "Source",
+          "href": "https://arxiv.org/abs/2306.00968"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[6] Liu, S., et al. (2024). Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection. ECCV 2024. doi:10.1007/978-3-031-72970-6_3.  "
+        },
+        {
+          "text": "Source",
+          "href": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/6319_ECCV_2024_paper.php"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[7] Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). On Calibration of Modern Neural Networks. ICML, PMLR 70, 1321–1330.  "
+        },
+        {
+          "text": "Source",
+          "href": "https://proceedings.mlr.press/v70/guo17a.html"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[8] Geifman, Y., & El-Yaniv, R. (2017). Selective Classification for Deep Neural Networks. NeurIPS 30.  "
+        },
+        {
+          "text": "Source",
+          "href": "https://proceedings.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[9] Geifman, Y., & El-Yaniv, R. (2019). SelectiveNet: A Deep Neural Network with an Integrated Reject Option. ICML, PMLR 97, 2151–2159.  "
+        },
+        {
+          "text": "Source",
+          "href": "https://proceedings.mlr.press/v97/geifman19a.html"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[10] Ren, A. Z., et al. (2023). Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners. CoRL, PMLR 229, 661–682.  "
+        },
+        {
+          "text": "Source",
+          "href": "https://proceedings.mlr.press/v229/ren23a.html"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[11] Liang, K., Zhang, Z., & Fernández Fisac, J. (2024). Introspective Planning: Aligning Robots’ Uncertainty with Inherent Task Ambiguity. NeurIPS 37. Related approach to uncertainty and clarification.  "
+        },
+        {
+          "text": "Source",
+          "href": "https://papers.neurips.cc/paper_files/paper/2024/hash/8451a20c5a7e0ee5671dda28f7daf7f3-Abstract-Conference.html"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[12] OCID-Ref dataset, project repository and download instructions.  "
+        },
+        {
+          "text": "Source",
+          "href": "https://github.com/lluma/OCID-Ref"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[13] Grounding DINO official implementation, model checkpoints and usage.  "
+        },
+        {
+          "text": "Source",
+          "href": "https://github.com/IDEA-Research/GroundingDINO"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[14] ISO (2025). ISO 10218-1:2025. Robotics—Safety requirements—Part 1: Industrial robots. Public summary.  "
+        },
+        {
+          "text": "Source",
+          "href": "https://www.iso.org/standard/73933.html"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[15] ISO (2025). ISO 10218-2:2025. Robotics—Safety requirements—Part 2: Industrial robot applications and robot cells. Public summary.  "
+        },
+        {
+          "text": "Source",
+          "href": "https://www.iso.org/standard/73934.html"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[16] European Union (2023). Regulation (EU) 2023/1230 on machinery. Consolidated legal text.  "
+        },
+        {
+          "text": "Source",
+          "href": "https://eur-lex.europa.eu/eli/reg/2023/1230/en"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[17] National Institute of Standards and Technology (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0). NIST AI 100-1.  "
+        },
+        {
+          "text": "Source",
+          "href": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Source notes, December 2026. Figures 2–4 use published data. Figures 1 and 5 are schematics. Figures 6–7 use fictional inputs. No detector results or physical robot trials were generated for this study."
+        }
+      ]
+    }
+  ]
+]

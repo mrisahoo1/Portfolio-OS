@@ -5,12 +5,12 @@ const aiShotsLink =
   "https://www.linkedin.com/posts/vwgdigitalsolutionsindia_volkswagengrouptechnologysolutionsindia-technologyleadership-activity-7442251752776785920--mkW";
 const items = [
   [
-    "AIPowerX",
-    "Led organization-wide AI enablement at Volkswagen, with 98% adoption.",
+    "Tech Bytes",
+    "Hosted a weekly hour of technology talks by colleagues.",
   ],
   [
     "AI Shots",
-    "Started and solely led the AI awareness initiative featured on Volkswagen LinkedIn.",
+    "Co-led AI Shots with the AI Centre of Excellence and presented the inaugural episode.",
   ],
   [
     "AI Champions",

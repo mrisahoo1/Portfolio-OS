@@ -1,0 +1,963 @@
+[
+  [
+    {
+      "kind": "title",
+      "runs": [
+        {
+          "text": "Quick commerce and the disruption of neighbourhood retail in urban India"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Evidence, mechanisms and implications for small retailers and fresh-produce vendors"
+        }
+      ]
+    },
+    {
+      "kind": "label",
+      "runs": [
+        {
+          "text": "Mrityunjay Sahoo  |  24 December 2026  |  Independent case study"
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Abstract"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The spread of mobile-enabled rapid grocery delivery is changing the competitive conditions under which neighbourhood shops and fruit vendors operate. This case study asks which mechanisms explain the disruption, how substantial it is, and whether available evidence supports the claim of widespread displacement. The study triangulates published corporate disclosures, government statistics, primary survey reports and public merchant accounts, with particular attention to urban convenience-driven demand."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Three major delivery networks reported 4,525 stores at FY26 year-end, compared with 1,386 at FY24 year-end. A 2024 online grocery survey reported reduced kirana purchasing among 46% of quick-commerce buyers, while a separate sample of kirana proprietors reported sales pressure. Fresh produce is among the affected categories. However, national establishment statistics show expansion in broad unincorporated trade, and aggregate channel forecasts continue to assign the largest share of grocery spending to traditional stores. Those findings are not contradictory: displacement can be concentrated among certain stores, neighbourhoods and customer groups even while national retail demand expands."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The study identifies five interacting mechanisms: time and convenience, network density and breadth, promotional economics, information asymmetry and operational constraints, and perishability. It distinguishes observed patterns from explanations requiring further testing. Its principal conclusion is that urban small retailers face a material competitive shift, but neither its national magnitude nor the causal effect on individual fruit vendors can be estimated from the available aggregate sources alone."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Keywords: quick commerce; kirana stores; fresh produce; urban retail; livelihood; market concentration; digital inclusion; platform economics"
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Research questions"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "RQ1. What evidence shows that consumers are reallocating purchases from local retail to quick commerce?"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "RQ2. Which demand-side and supply-side mechanisms plausibly explain pressure on neighbourhood retailers, particularly fresh-produce sellers?"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "RQ3. How do local experiences compare with aggregate sector trends, and what additional evidence would establish causation?"
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Scope"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "India, with emphasis on metropolitan and other urban grocery markets. Kirana merchants and street/produce vendors are analytically distinct: the first often sells packaged essentials alongside food, while the second faces shorter shelf life, weather exposure and greater variability in product grades. Findings about one group are not automatically assigned to the other."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "1  Methodology and evidence base"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "This is an independent descriptive case study using publicly accessible secondary data and original analysis of published aggregates. Sources were selected for direct relevance, disclosed dates or denominators, and contrasting perspectives; the process was not a systematic literature review. No field interviews, seller transactions, experimental results or raw third-party survey records were collected."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Evidence type",
+          "Sources and coverage",
+          "What can be inferred"
+        ],
+        [
+          "Company disclosures [1–4]",
+          "Blinkit, Instamart and Zepto fiscal year-end store counts; order/value metrics.",
+          "Reported fulfilment expansion; not total national market size, market share or seller losses."
+        ],
+        [
+          "Primary surveys [5–6]",
+          "Datum October 2024: 3,032 online grocery buyers and 300 kirana owners; Grant Thornton Bharat: >1,600 consumers and >1,000 retailers across city tiers.",
+          "Respondent-reported shopping and seller perceptions; not representative of every Indian household or shop."
+        ],
+        [
+          "Government [7–10]",
+          "MoSPI enterprise survey; parliamentary answers on competition and fruit post-harvest losses; digital adoption update.",
+          "National structural context and policy; categories and periods differ."
+        ],
+        [
+          "Industry estimates [11–12]",
+          "Redseer estimates and forecasts on grocery channels.",
+          "Potential future market structure; not observed future outcomes."
+        ],
+        [
+          "Published merchant accounts [13–16]",
+          "Named and unnamed examples from Bengaluru, Delhi and Mumbai.",
+          "Mechanisms and contrasting experiences; not independent fieldwork or a statistical sample."
+        ]
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Analytical procedure"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "First, standardise the fiscal year-end labels in the disclosed store data and sum the three networks only. Second, reproduce consumer and merchant survey percentages as published; keep respondent groups separate and do not add overlapping responses. Third, compare these urban/selective findings with government-wide unincorporated-sector estimates. Fourth, organise ten published accounts into mechanism-based themes. Finally, identify alternate explanations and formulate testable questions."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Evidence quality and comparability"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Corporate reports and government statements are primary disclosures, but company store categories may vary. Consultant surveys directly report respondents’ views, but their publicly available summaries do not provide microdata or complete response-level denominators. Industry forecasts depend on model assumptions. News accounts provide texture but may select exceptional experiences. For these reasons, the study uses descriptive comparisons rather than a causal regression or a national loss estimate."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "All charts reproduce published aggregates or explicitly identified arithmetic. Percentage-point differences across unrelated surveys are not interpreted as a time trend."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "2  Growth of quick-commerce capacity"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "A dark store is a fulfilment location serving online orders rather than conventional walk-in retail. Dense networks shorten travel distances and make wider assortments accessible through a single digital interface. Their expansion is a useful indicator of competitive capacity."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "file": "quick-commerce-1.png",
+      "width": 1586,
+      "height": 605,
+      "caption": [
+        {
+          "text": "Figure 1. Reported stores at fiscal year-end. Blinkit [1]; Instamart [2, 3]; Zepto [4]. These counts are company-defined and do not represent all Indian quick-commerce stores."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Operator",
+          "FY24",
+          "FY25",
+          "FY26",
+          "FY26 ÷ FY24"
+        ],
+        [
+          "Blinkit",
+          "526",
+          "1,301",
+          "2,243",
+          "4.26×"
+        ],
+        [
+          "Instamart",
+          "523",
+          "1,021",
+          "1,143",
+          "2.19×"
+        ],
+        [
+          "Zepto",
+          "337",
+          "1,029",
+          "1,139",
+          "3.38×"
+        ],
+        [
+          "Combined",
+          "1,386",
+          "3,351",
+          "4,525",
+          "3.26×"
+        ]
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The combined network grew by 3,139 disclosed stores, equivalent to approximately 226% growth between FY24 and FY26. Blinkit reported FY26 net order value of ₹48,567 crore [1], while Zepto reported 640.18 million orders [4]. Different definitions and value-recognition models mean these should not be compared as identical measures."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "What the expansion means"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "For urban consumers, more delivery points can reduce fulfilment friction and increase product availability. For small retailers, the competitive benchmark shifts from opening hours and short walking distances to searchable catalogues, transparent delivery tracking and consistent service. This is a plausible mechanism rather than a proven store-level causal effect; network growth alone does not measure displaced demand."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "3  Consumers and retailers: evidence of substitution"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Datum Intelligence’s October 2024 research surveyed 3,032 online grocery buyers and separately 300 kirana owners. The published findings report changing purchasing patterns and merchant perceptions [5]. These are the clearest directly relevant figures for the question of local retail disruption, subject to sampling and denominator limits."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "file": "quick-commerce-2.png",
+      "width": 1685,
+      "height": 708,
+      "caption": [
+        {
+          "text": "Figure 2. Reported survey findings, Datum [5]. ¹ Buyer results from the online-grocery survey (n=3,032 overall; quick-commerce subgroups not specified in public summary). Responses may overlap. ² Separate proprietor survey (n=300). All percentages refer to respondents or reported purchasing behaviour, not national sales loss."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The 46% reporting reduced kirana purchasing and the 5% reporting complete cessation indicate substitution within the selected online-shopping population, not universal abandonment of shops. The 82% figure refers to buyers moving at least a quarter of prior kirana purchases, not 82% of the entire market. Fresh fruit and vegetables were identified as affected by 48% of buyers; this is not the percentage volume of fruit sales displaced."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The proprietor responses confirm perceived stress: 67% reported reduced sales since quick-commerce arrival and 74% expressed concern about sustained competition. Their reports are not audited turnover accounts, and the temporal wording does not isolate the causal effect of platform entry."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Independent corroboration and counterpoint"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Grant Thornton Bharat’s research, based on more than 1,600 consumers and more than 1,000 proprietors across multiple city tiers, describes a shopping pattern segmented by occasion. Respondents continue to use shops for weekly necessities while rapid delivery serves immediate or top-up demand. More than 70% of surveyed consumers indicated they would keep using quick commerce if discounts diminished [6]. This suggests that convenience is not solely a promotion-led phenomenon."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Datum’s own market model attributes approximately $1.28 billion of 2024 quick-commerce sales to transfers from kiranas, about 21% of the channel total; the remainder is other-channel substitution or additional expenditure [5]. This is modelled attribution, not measured household transaction tracking."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The two survey reports use different sampling frames and questions; they are corroborating perspectives, not directly comparable longitudinal observations."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "4  Ten published merchant perspectives"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The following publicly reported experiences were selected to examine distinct mechanisms. They are paraphrased and attributed, not original interviews or a representative sample. Grocery-store accounts provide retail context; produce-specific cases are marked separately."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Reported perspective",
+          "Observed or reported experience",
+          "Analytical theme"
+        ],
+        [
+          "Bengaluru produce seller (unnamed) [13]",
+          "Customers compared the stall’s prices with app listings; seller negotiated to complete purchase.",
+          "Price visibility and bargaining pressure"
+        ],
+        [
+          "Ravi B S, Bengaluru grocer [13]",
+          "Younger and working customers visited less, while long-standing patrons continued.",
+          "Customer segmentation and trust"
+        ],
+        [
+          "Suresh Kumar Goyal, Delhi grocer [14]",
+          "Described a long-run deterioration in customer traffic.",
+          "Declining physical footfall"
+        ],
+        [
+          "Lalit, Delhi grocer [14]",
+          "Rapid delivery expectations and difficult digital integration.",
+          "Convenience and cost of transition"
+        ],
+        [
+          "Akshat, Delhi grocer [14]",
+          "Reported a substantial reduction in footfall and sales; struggled with integration.",
+          "Revenue pressure, onboarding"
+        ],
+        [
+          "Dharamveer, Delhi grocer [14]",
+          "Reported lower monthly turnover and difficulty matching discounts.",
+          "Margin and pricing exposure"
+        ],
+        [
+          "Vipul, Delhi grocer [14]",
+          "Distinctive locally made products helped retain trade.",
+          "Differentiation and resilience"
+        ],
+        [
+          "Surender Kapoor, Delhi grocer [14]",
+          "Wanted more affordable platform access and dependable supply.",
+          "Platform terms and logistics"
+        ],
+        [
+          "Ramesh Ojha, Mumbai produce seller [15]",
+          "Self-reported roughly 5% weekly stock discarded during hot weather.",
+          "Perishability and environmental exposure"
+        ],
+        [
+          "Kuldeep Bhatti, Delhi grocery seller [16]",
+          "Reported revenue improvement after using ONDC-supported ordering.",
+          "Digital adaptation, counterexample"
+        ]
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The spoilage percentage is one vendor’s self-report; it is not attributed to quick commerce. The improved revenue account also does not establish that digital onboarding caused growth."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Interpretation"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The cases suggest a heterogeneous rather than uniform impact. Customer age, convenience preferences, seller assortment and local trust shape substitution. Sellers without easy digital discovery face a new competitive disadvantage; others may retain clientele or reach new shoppers. Fresh produce adds a distinct inventory-risk mechanism that cannot be inferred from packaged-grocery sales alone."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "5  Why the disruption occurs"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Mechanism",
+          "Evidence and explanation",
+          "Alternative explanations / limits"
+        ],
+        [
+          "Time and convenience",
+          "Quick delivery reduces travel, queuing and planning. Datum reports preference for rapid delivery; Grant Thornton indicates use can persist despite reduced discounts [5–6].",
+          "Household schedules, transport access and remote working may influence purchasing."
+        ],
+        [
+          "Fulfilment density",
+          "Disclosed store networks expanded 3.26× in two years [1–4]. Greater density can support reliability, availability and choice.",
+          "Store counts do not show local catchment overlap, order volumes or service quality."
+        ],
+        [
+          "Pricing and scale",
+          "App comparison makes prices more visible; some merchants report difficulty matching promotions [13–14]. CAIT raises competition concerns [17].",
+          "Actual final basket prices vary with grade, delivery fee, memberships and location; allegations are not adjudicated findings."
+        ],
+        [
+          "Digital operating capability",
+          "Apps can integrate search, stock visibility, payments, delivery and order history. Some sellers report setup difficulty; one describes successful adoption [14,16].",
+          "Digital adoption varies significantly. Local sellers may use informal delivery, credit or existing customer relationships."
+        ],
+        [
+          "Fresh-produce economics",
+          "Stock quality varies by season, temperature and handling; seller accounts show price negotiation and spoilage [13,15]. Government supply-chain estimate: fruit post-harvest losses span 6.02–15.05% [10].",
+          "The national loss range concerns commodities across the supply chain; it is not an urban stall loss estimate."
+        ]
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "How the mechanisms interact"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Platform convenience can shift the planned grocery basket toward digital channels, reducing visits in which shoppers would also purchase fresh produce. Greater demand can support more fulfilment locations and broader assortments. In contrast, a local seller with highly variable daily inventory may face greater difficulty maintaining reliable digital stock records. This feedback-loop hypothesis is consistent with the evidence, but it cannot be quantified without local merchant-level data."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Institutional context"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "A parliamentary response describes competition-law mechanisms and ONDC’s interoperable commerce approach [8]. CAIT has alleged problematic pricing and market-access practices [17]. The existence of such concerns warrants examination, not a conclusion of illegality. The PM SVANidhi update reports substantial digital participation among scheme beneficiaries [9], indicating a potential foundation for inclusion, but not representing all fruit vendors."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Causal claims require local price, demand, retailer cost and entry timing data. The study does not assign a monetary loss to specific platforms or vendors."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "6  National context: resilience alongside disruption"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The official Annual Survey of Unincorporated Sector Enterprises (ASUSE) provides a broader lens. It covers unincorporated non-agricultural establishments in manufacturing, trade and services (excluding construction), not a dedicated panel of urban fruit stalls. Its scope includes both rural and urban areas [7]."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "file": "quick-commerce-3.png",
+      "width": 1686,
+      "height": 562,
+      "caption": [
+        {
+          "text": "Figure 3. ASUSE 2023–24 (October 2023–September 2024) vs ASUSE 2025 (calendar 2025). Source and rounded totals: MoSPI [7]. Right panel is share of all in-scope establishments, not the number of kiranas."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "MoSPI reports 7.97% more establishments across the surveyed sectors and 6.18% more within broad trade, with trade gross value added 16.77% higher at current prices. The broad other-retail category’s establishment share decreased from 27.07% to 26.49%, yet multiplying published rounded totals by those shares implies approximately 19.9 million to 21.0 million establishments. That calculation is approximate, does not isolate street vendors or groceries, and cannot track closures of individual stores."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Market share is not absolute sales"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Redseer estimates that kiranas held 91% of grocery spending in 2025 and projects 86% in 2030 [11]. A separate industry outlook discusses overall grocery demand [12]. Using only the two shares in [11], imagine a market worth ₹100 at constant prices. Kiranas start with ₹91. At an 86% share, they would retain ₹91 if the market reached ₹91 ÷ 0.86 ≈ ₹105.81. The break-even growth rate is therefore about 5.8%. Faster growth would raise channel sales even as its share fell. This arithmetic cannot establish any seller’s profit."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The central inference is that concentrated harm to particular urban vendors can coexist with an expanding national sector. Losing relative market share, experiencing lower footfall, and experiencing absolute income loss are separate outcomes. The apparent tension between merchant distress and aggregate growth is therefore analytically important, not a reason to dismiss either source."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "No claim of rising national fruit-vendor incomes follows from these broad data; inflation, store mix, new entrants and geographic disparities are unresolved."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "7  Implications and further empirical research"
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Implications for retailers, consumers and policy"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Neighbourhood sellers retain meaningful strengths: local knowledge, familiar relationships, product selection by sight, flexible transaction sizes and, where offered, informal credit. Digital visibility, predictable inventory records, transparent commissions and realistic fulfilment promises may help some vendors compete; imposing a uniform instant-delivery requirement could instead transfer operating costs to them."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "For consumers, speed and accessibility must be weighed against final basket price, produce quality, local seller choice, and delivery reliability. For policymakers, the evidence points to the desirability of accessible digital-commerce infrastructure, clear platform terms and independent competition assessment rather than a blanket assumption that one channel should replace the other."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "A stronger research design"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "To estimate effects rather than merely describe them, construct a store-level panel for urban produce vendors and kiranas across matched neighbourhoods. Record weekly sales and net margins, footfall, product grades, unsold kg, procurement prices, rents and digital-order share. Geocode competitor opening dates and catchments. Pre-register the comparison, check pre-entry trends, and compare exposed with matched less-exposed locations using a staggered-entry method where assumptions are credible."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "An exploratory pilot could follow ten consenting produce sellers for 7–14 days. For each seller, day, commodity and grade, reconcile opening kilograms plus purchases with kilograms sold, discarded and remaining. Investigate discrepancies with sellers. Record prices, channel, cancellations and time spent fulfilling orders."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Estimate daily contribution as receipts net of refunds less the acquisition cost of sold and discarded produce, packaging, fees, delivery and incremental labour. Carry closing stock forward. Divide contribution by positive net receipts for the margin and report zero-sales days separately. Compare sellers’ accounts with the records. This pilot tests feasibility and cannot establish causation."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Limitations and ethics"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "This desk study does not have daily sales records, spatial exposure measures or raw survey responses. News accounts are selective; the national enterprise category is too broad; differences in sample composition and reporting periods prevent longitudinal comparison across surveys. Future fieldwork should use voluntary consent, pseudonymous records, no unnecessary identifying details, and transparent reporting of selection, missingness and uncertainty."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Conclusion"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Quick commerce has demonstrably expanded its reported infrastructure, and surveys and published merchant accounts identify meaningful reallocation of shopping and pressure on small urban retailers. Dominant mechanisms include convenience, price visibility, fulfilment density, differing digital capabilities and perishability. Evidence also reveals adaptation and national-sector resilience. The strongest defensible conclusion is that disruption is real but uneven, with its magnitude for fresh-produce vendors requiring place-specific empirical measurement. A sustainable retail system should evaluate success by consumer access, vendor viability and responsible competition, not speed alone."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "References"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Primary disclosures, government sources and research organisations are identified separately from reported merchant accounts. Accessed 24 December 2026."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[1] Eternal Limited (2026). Annual Report FY2025–26, Blinkit performance and store counts. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://www.msei.in/SX-Content/Listing/Annual-Reports/2026/ETERNAL-2026.pdf#page=23"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[2] Swiggy Limited (2025). Annual Report FY2024–25, Instamart store count. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://www.swiggy.com/corporate/wp-content/uploads/2025/07/Swiggy-Annual-Report-FY-2024-25.pdf#page=18"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[3] Swiggy Limited (2026). FY26 shareholder letter, Instamart store count. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://www.swiggy.com/corporate/wp-content/uploads/2026/05/Covering-Letter_Letter-to-Shareholders_Signed.pdf#page=8"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[4] Zepto Limited (2026). Updated Draft Red Herring Prospectus-I, operating metrics. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://cdn.zeptonow.com/investors/documents/Zepto%20Limited%20-%20UDRHP-I.pdf#page=167"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[5] Datum Intelligence (2024). State of Quick Commerce Market 2024: Impact on Kirana Stores. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://datumintell.com/report-quick-commerce"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[6] Grant Thornton Bharat (2026). Inside India’s retail reset: reimagining neighbourhood commerce. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://www.grantthornton.in/insights/thought-leadership/future-of-retail-in-india/"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[7] Ministry of Statistics and Programme Implementation (6 May 2026). ASUSE 2025 detailed results. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2258362&lang=1&reg=1"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[8] Parliament of India (4 April 2025). Rajya Sabha answer on quick commerce, competition and ONDC. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://sansad.in/getFile/annex/267/AU3894_Lutfl3.pdf?source=pqars#page=1"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[9] Press Information Bureau (22 December 2026). PM SVANidhi digital activity update. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2352859&lang=1&reg=1"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[10] Ministry of Food Processing Industries (9 August 2024). Parliamentary answer citing NABCONS post-harvest loss study. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://www.mofpi.gov.in/sites/default/files/_annex_265_au2145_qhinz4.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[11] Redseer Strategy Consultants (21 January 2026). Why India’s mass grocery still leans on kirana stores. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://redseer.com/reports/why-indias-mass-grocery-still-leans-on-kirana-stores/"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[12] Redseer Strategy Consultants (October 2026). Two engines, one basket: quick and value commerce in India. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://redseer.com/articles/two-engines-one-basket-how-quick-and-value-commerce-are-rewriting-indias-retail-story/"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[13] Agarwal, P. (19 November 2024). Business Today. Indian kirana stores and quick commerce. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://www.businesstoday.in/amp/latest/economy/story/indian-kirana-stores-feel-the-heat-as-quick-commerce-sees-rapid-rise-454232-2024-11-19"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[14] Jairath, I. (23 January 2025). The Times of India. Delhi neighbourhood kirana stores. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://timesofindia.indiatimes.com/city/delhi/with-many-closed-surviving-kirana-stores-struggle-to-stay-afloat-in-the-quick-commerce-era/articleshow/117465684.cms"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[15] Ganesan Ram, S. & Rebello Fernandes, J. (19 April 2026). The Times of India. Mumbai’s rising heat and outdoor workers. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://timesofindia.indiatimes.com/city/mumbai/the-heat-shift-how-mumbai-works-through-rapidly-rising-temperatures/articleshow/130361000.cms"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[16] Bora, G. (26 June 2025). The Economic Times. Local retailers adapting to quick commerce. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://economictimes.indiatimes.com/small-biz/sme-sector/reinventing-retail-how-local-kirana-stores-are-adapting-to-indias-quick-commerce-boom/articleshow/122082309.cms"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[17] Confederation of All India Traders (2024). Quick-commerce white paper release (stakeholder position). "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://cait.in/cait-releases-white-paper-exposing-regulatory-violations-by-quick-commerce-platforms-targeting-kirana-stores/"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Source titles are shortened descriptively where required. Links resolve to the underlying documents or public summaries."
+        }
+      ]
+    }
+  ]
+]

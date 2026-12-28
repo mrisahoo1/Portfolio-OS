@@ -1,0 +1,179 @@
+import Link from "next/link";
+import {
+  education,
+  expertise,
+  roles,
+  studyLinks,
+  workLinks,
+  careerEvidence,
+} from "@/lib/career";
+import { profile } from "@/data/profile";
+import { PrintCV } from "./CareerMap";
+import { CareerAsk } from "./CareerAsk";
+import css from "./Career.module.css";
+
+export function ContactLinks() {
+  return (
+    <div className={css.links}>
+      <a href={"mailto:" + profile.email}>{profile.email}</a>
+      <a href={profile.github}>GitHub ↗</a>
+      <a href={profile.linkedIn}>LinkedIn ↗</a>
+    </div>
+  );
+}
+
+export function CareerReview({ printable = false }: { printable?: boolean }) {
+  return (
+    <main className={"page " + css.review}>
+      <p className="eyebrow">
+        {printable ? "Curriculum vitae" : "Quick review"} · India
+      </p>
+      <h1>Mrityunjay Sahoo</h1>
+      <h2>Machine Learning Engineer</h2>
+      <p>
+        I build AI systems that retrieve evidence, work within permissions and
+        turn preferences into decisions. At Momentum Services I’m following the
+        data further upstream, from how it enters a system to who can use it.
+      </p>
+      <ContactLinks />
+      <div className="actions">
+        {printable ? (
+          <PrintCV />
+        ) : (
+          <Link className="button" href="/cv">
+            View CV
+          </Link>
+        )}
+        {careerEvidence.cvUrl && (
+          <a href={careerEvidence.cvUrl} download>
+            Download portfolio CV
+          </a>
+        )}
+        <Link href="/experience">Explore the work →</Link>
+        {!printable && <Link href="#ask">Ask Mrityunjay →</Link>}
+      </div>
+
+      {!printable && (
+        <details className={css.intro} id="early-years">
+          <summary>Before engineering · Navi Mumbai to Neemrana</summary>
+          <p>
+            My story began in 2001 in Kharghar, Navi Mumbai. I love football and
+            the conversations that start around a game. These days the same
+            match can leave me with a computer vision question. How do you
+            follow the ball when it disappears behind a player?
+          </p>
+          <p>
+            At NIIT University, programming gave me a way to test ideas with
+            data. Curating TEDx talks gave me a different kind of practice. I
+            had to listen closely to a speaker explaining an unfamiliar subject,
+            then think about what an audience needed to follow along.
+          </p>
+        </details>
+      )}
+      <section id="experience">
+        <h2>Experience</h2>
+        {roles.map((role) => (
+          <article key={role.id} className={css.entry}>
+            <div>
+              <b>{role.dates}</b>
+              <br />
+              {role.place}
+            </div>
+            <div>
+              <h3>
+                <Link href={"/experience#" + role.id}>{role.company}</Link>
+              </h3>
+              <b>{role.title}</b>
+              <p>{role.intro}</p>
+            </div>
+          </article>
+        ))}
+      </section>
+      <section id="education">
+        <h2>Education</h2>
+        <h3>
+          {education.institution} · {education.period}
+        </h3>
+        <p>
+          {education.degree} · {education.place}.
+        </p>
+        <p>
+          My industry practice project (NU 402) covered client requests, assessment blueprints, assessment creation, report configuration and data analysis for Mettl.
+        </p>
+        <p><b>Coursework</b> · {education.coursework.join(", ")}.</p>
+      </section>
+      <section id="expertise">
+        <h2>Technical expertise</h2>
+        <p>
+          In retrieval-augmented generation (RAG), I’ve worked with both
+          document search and{" "}
+          <Link href="/experience#latent">entity-aware Graph-RAG</Link>. My work
+          on agents has taken me from Semantic Kernel for ESG data collection to
+          financial tools with explicit limits on what an agent can propose.
+        </p>
+        {expertise.map(([area, tools, href, context]) => (
+          <div className={css.entry} key={area}>
+            <b>{area}</b>
+            <div>
+              {tools}
+              <br />
+              <Link href={href}>{context} →</Link>
+            </div>
+          </div>
+        ))}
+        <p>
+          I’m exploring computer vision, multimodal intelligence and interactive
+          robotics through independent studies. I want to deepen that work
+          through advanced study in AI and data engineering.
+        </p>
+      </section>
+      {(
+        [
+          ["Selected projects", workLinks],
+          ["Independent case studies", studyLinks],
+        ] as const
+      ).map(([title, links]) => (
+        <section key={title}>
+          <h2>{title}</h2>
+          <div className={css.links}>
+            {links.map(([label, href]) => (
+              <Link key={href} href={href}>
+                {label} →
+              </Link>
+            ))}
+          </div>
+        </section>
+      ))}
+      <section id="leadership">
+        <h2>Leadership & recognition</h2>
+        <p>
+          At Volkswagen I co-led AI Shots with the AI Centre of Excellence
+          team. In the first episode, I presented how AI evolved from rule-based systems to large language models. I led and hosted Tech Bytes,
+          a weekly hour of talks by colleagues, each typically around twenty
+          minutes.
+        </p>
+        <p>
+          As an AOE member I received an AOE badge. I helped organise a
+          hackathon, built the team website and developed smaller
+          experimental projects for the AI research team.
+        </p>
+        <p>
+          Volkswagen recognised my work with the Debutant Award (Q2 2024),
+          Innovation Award, Achievers Award, Living the COOL Culture Award and
+          Star AOE Certificate of Appreciation.
+        </p>
+        <Link href="/experience#leadership">Visit the leadership hub →</Link>
+        <p>
+          My team won the 2019 Nano-Electronics Premier League (Nano EPL). NIIT
+          University’s Nano-Electronics Project, co-funded by Erasmus+, inspired the competition.
+        </p>
+        <p>
+          I joined the TEDxNIITUniversity CEM team in 2019 and became Lead
+          Curator in 2020. I reviewed each talk with the speaker’s intentions,
+          the audience and the university’s expectations in mind.
+        </p>
+      </section>
+      {!printable && <CareerAsk />}
+    </main>
+  );
+}

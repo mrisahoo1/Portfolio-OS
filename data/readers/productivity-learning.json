@@ -1,0 +1,1162 @@
+[
+  [
+    {
+      "kind": "label",
+      "runs": [
+        {
+          "text": "MRITYUNJAY SAHOO    /    27 DECEMBER 2026    /    INDEPENDENT CASE STUDY"
+        }
+      ]
+    },
+    {
+      "kind": "title",
+      "runs": [
+        {
+          "text": "The Productivity–Learning Paradox"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "If an AI assistant disappears tomorrow, what can its user still do?"
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Two decisions behind one score"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "When I built tools to retrieve documents, I wanted people to find the right passage more quickly. A training tool has a second responsibility. The person who found that passage with help may need to recognise the same rule in an unfamiliar case a week later, alone. Measuring only completion time would miss the distinction."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "In one school mathematics experiment, unrestricted assistance raised practice grades by 48% relative to the control. On the subsequent unaided exam, that group scored 17% lower [1]. A separate physics experiment found strong immediate gains with structured tutoring [2]. These results concern different tasks, people and comparisons. They suggest measuring the skill a tool is supposed to preserve."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Research questions"
+        }
+      ]
+    },
+    {
+      "kind": "bullet",
+      "runs": [
+        {
+          "text": "How does immediate AI-assisted performance differ from later unaided performance?"
+        }
+      ]
+    },
+    {
+      "kind": "bullet",
+      "runs": [
+        {
+          "text": "Which interaction designs plausibly preserve reasoning while delivering useful assistance?"
+        }
+      ]
+    },
+    {
+      "kind": "bullet",
+      "runs": [
+        {
+          "text": "How can an engineering team evaluate that trade-off without confusing model scores with human learning?"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Data finding   /   Of 394 distinct MathDial test questions, 318 also appear in the training split. The remaining 76 give a much smaller starting point for a comparison on unseen problems. Page 8 shows how I defined and checked this count."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Scope   /   Literature synthesis and an AI-assisted audit of public data. The proposed model comparison and human study have not been run. No new student outcomes are reported."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "RESEARCH CASE STUDY  /  02"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "What exactly is being measured?"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "In an assessment at Mercer Mettl, the skill being tested mattered as much as the task. That distinction becomes harder to see with AI. Suppose an engineer asks an assistant to explain a codebase and then resolves a ticket. The ticket is complete. A fresh task without the assistant would reveal whether the engineer can now navigate that code independently."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Four outcomes, not one score"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Construct",
+          "Operational meaning",
+          "Example measurement"
+        ],
+        [
+          "Immediate performance",
+          "Quality or accuracy when the tool is available",
+          "Correct solutions, resolved tickets"
+        ],
+        [
+          "Productivity",
+          "Quality-adjusted output per unit of time",
+          "Verified outputs / active hour"
+        ],
+        [
+          "Retention",
+          "Ability after access is removed",
+          "Delayed unaided assessment"
+        ],
+        [
+          "Transfer",
+          "Ability to apply the method to a new problem",
+          "Unseen items or differently structured tasks"
+        ]
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Source selection and method"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The evidence was chosen to compare designs rather than accumulate impressive percentages. The core set includes journal-published controlled education experiments [1, 2], a randomized writing experiment [3], a large observational workplace rollout [4], a controlled consulting experiment [5], a human-factor survey [6] and a peer-reviewed tutoring dataset [7]. A tutor-assistance working paper [8] provides a complementary direction, explicitly distinguished from peer-reviewed evidence."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The selection is purposive, not a registered systematic review or a meta-analysis. Studies report different populations, interventions, baselines and outcomes. Relative effects are retained in their original units, while visual index transformations are stated. Contradictory results are preserved. Causal weight is strongest for randomized comparisons within the studied setting; generalization across settings is a hypothesis, not an estimate."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Interpretation rule"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "A gain in output while assistance is available is not by itself evidence of learning. A subsequent no-AI assessment is a better test of retention; a different unfamiliar task is needed for transfer. Conversely, a reduction in effort can be an intended efficiency improvement rather than a cognitive loss. The question is what the user delegates and what remains under their control."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "RESEARCH CASE STUDY  /  03"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "Case 1 | Mathematics: the assistance effect"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Bastani et al. [1] evaluated GPT-4 tutoring during school mathematics practice in Turkey with close to 1,000 high-school students. A conventional conversational AI interface (GPT Base) was compared with a guarded tutoring configuration (GPT Tutor) and a no-AI control. Both AI conditions improved grades during assisted practice, while the unassisted exam exposed a different pattern."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "file": "productivity-learning-1.png",
+      "width": 1604,
+      "height": 697,
+      "caption": [
+        {
+          "text": "Figure 1. Published relative changes versus the no-AI control: +48% and +127% during practice, −17% for GPT Base on the subsequent unaided exam. The outcomes are grades, not percentage-point changes. Source: Bastani et al. [1]. No numerical exam estimate for GPT Tutor is inferred here."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Why this result matters"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The study’s interaction analysis points to an important distinction. Students using the unrestricted interface often sought completed solutions; students using the guarded tutor were more likely to make their own attempts or request specific help. A system with knowledge of the correct answer can solve the immediate exercise without requiring the pupil to practice the relevant reasoning. The guarded treatment substantially reduced the negative post-access result. That does not imply that every tutor prompt improves learning, or that the unrestricted model harms all students."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "What this experiment cannot settle"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "A particular school, mathematics curriculum, model version and practice protocol cannot establish universal effects in other subjects or ages. A relative grade improvement is sensitive to the control baseline. The experiment measures performance after assistance is removed but does not establish long-term skill formation over months or years. It offers a controlled warning against using assisted assignment completion as the only success metric."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "RESEARCH CASE STUDY  /  04"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "Case 2 | A tutor designed to teach"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The mathematics findings should not be read as a case for banning AI tutors. A contrasting randomized crossover experiment by Kestin et al. [2] involved 194 students in an undergraduate physics course. The same students experienced two lessons under different teaching conditions across consecutive weeks: research-informed AI tutoring and in-class active learning. This was a deliberately designed instructional system rather than free-form access to a general chatbot."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "A different instructional intervention"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The authors report median learning gains more than twice those in the active learning condition. The comparison includes changes in setting as well as tutoring design. These were immediate post-tests. A fresh, delayed assessment would be needed to show whether the difference endured."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "What the experiments actually compare"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Design dimension",
+          "Bastani et al. [1]",
+          "Kestin et al. [2]"
+        ],
+        [
+          "Setting",
+          "School mathematics review",
+          "University physics lessons"
+        ],
+        [
+          "Comparator",
+          "No-AI practice; two GPT designs",
+          "In-class active learning"
+        ],
+        [
+          "Contrast of interest",
+          "With-AI practice vs no-AI exam",
+          "Learning gain across instructional conditions"
+        ],
+        [
+          "Interpretation",
+          "Answer substitution can hurt later performance",
+          "Pedagogical design can support measured learning"
+        ]
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "A tutor who can reject the suggestion"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Tutor CoPilot [8], reported in a working paper, moves the AI behind the human tutor rather than exposing it directly to students. Researchers report a four-percentage-point increase in topic mastery for learners whose tutors had access to real-time guidance. The design allows a human to select, adapt and reject suggestions. It is encouraging but not conclusive evidence for other settings or for long-term tutor skill retention."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The practical opportunity may be to give educators better feedback and teaching options, not merely to hand every learner the strongest available problem solver. This distinction becomes crucial when a school has limited time to inspect the quality of explanations."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "RESEARCH CASE STUDY  /  05"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "Case 3 | Workplace productivity"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "In a randomized online experiment, Noy and Zhang [3] allocated tasks relevant to writing-intensive professions to 453 college-educated workers. The AI-access group took less time and produced higher-rated work. The findings describe an immediate task intervention, not retention of independent writing ability."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "file": "productivity-learning-2.png",
+      "width": 1672,
+      "height": 641,
+      "caption": [
+        {
+          "text": "Figure 2. Illustrative indexing of Noy & Zhang’s reported effects (control = 100). Time decreased by 40%; quality increased by 18%. The two panels show distinct variables; they must not be summed into a composite productivity score. Source: [3]."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "A larger, real-world study by Brynjolfsson, Li and Raymond [4] observed the staggered introduction of an assistant for 5,172 customer-support agents. Human workers retained responsibility for the conversation and could revise or ignore recommendations."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "file": "productivity-learning-3.png",
+      "width": 1856,
+      "height": 628,
+      "caption": [
+        {
+          "text": "Figure 3. Relative increase in issues resolved per hour after AI access. Overall 15%; approximately 30% among less skilled or less experienced agents. Source: final journal article [4], not its earlier working-paper estimates."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The authors also find suggestive evidence of retained workplace performance when software outages temporarily interrupted recommendations. Chat duration still fell relative to agents’ pre-adoption performance, but outages are rare and estimates noisy; the analysis is not a randomized removal trial or proof of transferable learning. This is an important counterexample to the idea that automation always destroys human skill."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "RESEARCH CASE STUDY  /  06"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "Why the gains can reverse"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "An experiment involving management consultants in Dell’Acqua et al. [5] identifies an uneven capability boundary: AI helped on tasks within its strengths, while performance could deteriorate when the problems crossed that boundary. This is a warning for decision-makers because the user may not know which side of the boundary a task occupies. A fluent, confident recommendation can be wrong."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "file": "productivity-learning-4.png",
+      "width": 1511,
+      "height": 587,
+      "caption": [
+        {
+          "text": "Figure 4. Conceptual model of competing pathways. This is an explanatory diagram derived from the synthesis, not an estimated causal graph."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Three mechanisms worth distinguishing"
+        }
+      ]
+    },
+    {
+      "kind": "bullet",
+      "runs": [
+        {
+          "text": "Substitution: an AI returns a completed solution before the user has formed a representation of the task. The finished answer may be correct, but the reasoning step has been delegated."
+        }
+      ]
+    },
+    {
+      "kind": "bullet",
+      "runs": [
+        {
+          "text": "Scaffolding: an AI elicits an attempt, identifies a specific misconception and supplies the smallest useful hint. The user still retrieves knowledge or completes the next step."
+        }
+      ]
+    },
+    {
+      "kind": "bullet",
+      "runs": [
+        {
+          "text": "Feedback and calibration: an AI can offer rapid correction, but a convincing error can reinforce a misconception. A user needs a means to verify claims or escalate uncertainty."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Lee et al. [6] surveyed 319 knowledge workers and collected 936 accounts of AI use. Greater confidence in AI was associated with lower reported critical-thinking effort, while higher confidence in one’s own skills was associated with more. The evidence is self-reported and correlational; it does not show cognitive decline. It does suggest that trust design and user confidence are relevant variables, not background noise."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "A practical distinction"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Reducing unnecessary effort is desirable. Automating repetitive formatting, routine calculations or retrieval may free attention for higher-level reasoning. Automating the very capability an individual is trying to develop is a different choice. The relevant question is not how much effort AI eliminated, but whether the removed effort was useful practice or avoidable overhead."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "RESEARCH CASE STUDY  /  07"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "A design for responsible AI assistance"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The intended system is not a model that refuses to solve every problem. It is an interface that separates learning mode from delivery mode and makes the transition explicit. The same assistant can be productive in both modes, provided the objectives are not silently combined."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Learning mode in four steps"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "State",
+          "Behavior",
+          "Exit condition"
+        ],
+        [
+          "1 / Diagnose",
+          "Request the learner’s attempt or identify the misconception; no final answer",
+          "Attempt or clearly stated confusion"
+        ],
+        [
+          "2 / Guide",
+          "Offer one calibrated hint or question; verify the next step",
+          "Learner response or explicit need for detail"
+        ],
+        [
+          "3 / Explain",
+          "Provide a worked explanation when meaningful attempts fail or on request",
+          "Check comprehension; ask a new item"
+        ],
+        [
+          "4 / Validate",
+          "Assign a new item; disable assistance during assessment",
+          "Record independent result"
+        ]
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "A verified solution is available to the controller, not shown automatically. A math-checking function validates critical arithmetic, and a policy gate tests a proposed hint for final-answer leakage. A teacher or tutor can override the policy when a student is distressed, time-limited or requires an accessibility accommodation. The model must never invent the learner’s level of understanding from activity logs alone."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Delivery mode: an engineering assistant"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "For everyday work, direct assistance is often the correct choice. A developer may ask for a boilerplate implementation, but must retain ownership of design assumptions, tests and failure handling. For complex work, the assistant should expose evidence, state uncertainties and request confirmation when it cannot support an important assertion. In enterprise training, deliberate independent practice or incident simulations can be separated from operational delivery."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Design constraint"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "A polished interface cannot guarantee that an LLM follows tutoring policies. Prompt instructions, mathematical verification and output audits are complementary controls. The model version and policy should be recorded, so a regression after a model update can be detected rather than assumed away."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "RESEARCH CASE STUDY  /  08"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "How many test problems are genuinely new?"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "I checked the public MathDial JSONL files [7, 9]. Its 2,861 conversations pair human teachers with simulated students. The 2,262 training rows contain 1,035 distinct question IDs. The 599 test rows contain 394. Matching by ID and independently by lowercased question text with whitespace collapsed gave the same overlap."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "file": "productivity-learning-5.png",
+      "width": 1848,
+      "height": 624,
+      "caption": [
+        {
+          "text": "Figure 5. MathDial [9]. Of 394 test question IDs, 318 (80.7%) also occur in training. The 76 test-only IDs span 241 dialogues. Shared problems do not establish identical dialogues or pretraining contamination."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "A revised experiment for unseen questions"
+        }
+      ]
+    },
+    {
+      "kind": "bullet",
+      "runs": [
+        {
+          "text": "Use the 76 test-only questions as the candidate pool. Choose the first eligible dialogue by original row order per ID. Keep one pre-specified error turn before a worked solution. Report exclusions and the final count. Tune prompts only on training questions absent from the test split."
+        }
+      ]
+    },
+    {
+      "kind": "bullet",
+      "runs": [
+        {
+          "text": "At the same incorrect attempt, compare A, a direct explanation, with B, a targeted hint. Freeze the model, history, verified solution, token cap and temperature. Count disclosure in the first reply before the learner has a chance to revise."
+        }
+      ]
+    },
+    {
+      "kind": "bullet",
+      "runs": [
+        {
+          "text": "Generate one primary reply per policy and problem. Log model version, cost, latency, failures and tokens. Randomise order and hide policy labels from raters."
+        }
+      ]
+    },
+    {
+      "kind": "bullet",
+      "runs": [
+        {
+          "text": "Use two independent raters. Record agreement before adjudication. Treat direct answers as an intended comparison. Test whether useful guidance survives when the answer is withheld."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "This subset tests generalisation to other questions in the release. It cannot exclude pretraining exposure. A duplicate check is one condition for a credible experiment, not evidence of learning."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "RESEARCH CASE STUDY  /  09"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "Metrics, uncertainty and reproducibility"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Outcome",
+          "Scoring rule / analysis"
+        ],
+        [
+          "Targeted guidance (primary)",
+          "One correct, error-specific next step with no final answer before revision. Score unusable replies and timeouts as unsuccessful."
+        ],
+        [
+          "Correctness and disclosure",
+          "Record accuracy of stated facts and disclosure of the answer separately. Mark missing replies as missing for these measures."
+        ],
+        [
+          "Misconception targeting",
+          "0 = wrong/absent; 1 = relevant but vague; 2 = addresses the specific learner error."
+        ],
+        [
+          "Scaffolding quality",
+          "0 = no viable next step; 1 = generic prompt; 2 = actionable, appropriately bounded hint."
+        ],
+        [
+          "Cost and latency",
+          "Observed input/output tokens, end-to-end time, and cost at documented rates; report median and spread."
+        ]
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Analysis plan"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Use all eligible problem pairs. Report the difference in targeted guidance rates (B minus A), a 95% paired bootstrap interval resampling problem IDs, discordant counts and an exact McNemar test. Count missing, unusable and timed-out replies as primary failures. For correctness and disclosure, show each numerator over assessable replies, plus missing or unscorable counts over all attempts per arm."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Before adjudication, report raw agreement and Cohen’s κ for binary labels, linearly weighted κ for ordinal labels, the number double-scored and each score distribution. Flag undefined κ. Repeat both policies twice with new recorded seeds where supported. Show how often labels change and whether the paired effect changes direction. Keep repeats separate from the primary run."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Worked example   /   A student says that three boxes with four pieces each contain seven pieces. “Try again” withholds the answer but offers no next step. “Draw the three boxes. How many pieces will you put in each?” targets the addition error. “Three times four is twelve” is correct and discloses the answer. These examples were written for the rubric."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "What the test could establish"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "These scores describe model behaviour. Whether learners retain a skill requires a separate study."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "RESEARCH CASE STUDY  /  10"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "Human study and implementation decision"
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "A separate, future human evaluation"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "To measure learning, recruit consenting adult learners and randomize them after a baseline test to three conditions: ordinary resources without AI, direct AI and hint-first AI. Stratify assignment by baseline proficiency. Give equivalent instruction and practice opportunities. A pilot would estimate variation and inform a power calculation before recruiting a full sample; there is no asserted sample size or effect."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Measure immediate assisted task correctness and time, then administer an unaided parallel assessment after a fixed delay (for example seven days) and include unfamiliar transfer items. Use independently prepared forms and blinded scoring, and log exposure and attrition. Pre-register the primary delayed outcome and analysis before collecting data. Obtain ethics approval where required, informed consent and permission for data handling; if minors ever participate, additional safeguards and appropriate consent are essential."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Deployment decision matrix"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Environment",
+          "Design choice",
+          "Evidence to monitor"
+        ],
+        [
+          "School practice",
+          "Hints and teacher override",
+          "Unaided delayed scores; equity by baseline skill"
+        ],
+        [
+          "Higher education",
+          "Scaffolded tutor; separate assessments",
+          "Transfer, correctness, misconceptions"
+        ],
+        [
+          "Enterprise onboarding",
+          "Guided simulations before direct assistance",
+          "Independent task success and escalation quality"
+        ],
+        [
+          "Routine delivery",
+          "Direct AI permitted with human verification",
+          "Quality-adjusted throughput, rework, errors"
+        ]
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Business value without false precision"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "For an organization, the cost of a deployed assistant is not just inference. Include integration, review, rework, security, training and incident handling. A useful pilot metric is verified tasks per paid hour; a useful longer-term measure is the fraction of team members who can complete a core task when assistance is unavailable. Evaluate by job family and experience level. Use these metrics for improving systems and training, not as covert individual surveillance. Reject rollouts that improve speed by shifting invisible risk or rework to someone else."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "RESEARCH CASE STUDY  /  11"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "Policy, limitations and conclusion"
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Policy implications"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Educational institutions should distinguish practice aids from assessment conditions, clearly state permitted AI use, and preserve accessibility accommodations. Meaningful evaluations may include oral explanation, fresh problem variants and demonstrations of reasoning, rather than relying on AI-detection scores. Instructors should have control over when a tutor supplies a complete solution and the ability to correct it."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Employers should identify which domain capabilities must survive an outage, preserve independent practice for them, and monitor verification burdens. Human judgment, especially in higher-stakes decisions, should remain accountable and reviewable. Collection of interaction data should be minimized, access-limited and disclosed, with retention policies and the ability to appeal automated inferences."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Limitations"
+        }
+      ]
+    },
+    {
+      "kind": "bullet",
+      "runs": [
+        {
+          "text": "The evidence is purposively selected across different sectors, designs and outcome measures; pooling the percentages would be invalid."
+        }
+      ]
+    },
+    {
+      "kind": "bullet",
+      "runs": [
+        {
+          "text": "Published effects are conditional on models, prompts, tasks, populations, timing and control conditions. New model versions and changing workflows may alter them."
+        }
+      ]
+    },
+    {
+      "kind": "bullet",
+      "runs": [
+        {
+          "text": "Knowledge-worker self-reports measure perceptions. Outage evidence is observational. A short delayed assessment is not lifetime skill retention."
+        }
+      ]
+    },
+    {
+      "kind": "bullet",
+      "runs": [
+        {
+          "text": "The proposed benchmark measures tutor behavior using a public dataset with simulated students. It is vulnerable to contamination, rater bias and simplistic leakage rules. It cannot establish a causal human outcome."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Conclusion"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "There is a difference between giving a person a better answer and making that person better at finding an answer. Both can be valuable. The mistake is to treat them as interchangeable. Evidence from mathematics and the workplace shows that the effects of generative AI depend on how the tool is used and what the outcome measure rewards. The appropriate technical challenge is to design AI systems that improve the work without erasing the opportunity to learn it."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "For an engineering team, the first decision is which tasks people must still perform unaided. The second is whether the assistant leaves them enough chances to practise those tasks. I would test those decisions separately from the speed of the tool."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "RESEARCH CASE STUDY  /  12"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "runs": [
+        {
+          "text": "References and figure provenance"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[1] Bastani et al. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. PNAS 122(26), e2422633122. DOI 10.1073/pnas.2422633122. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://doi.org/10.1073/pnas.2422633122"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[2] Kestin et al. (2025). AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting. Scientific Reports. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://doi.org/10.1038/s41598-025-97652-6"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[3] Noy, S., & Zhang, W. (2023). Experimental evidence on the productivity effects of generative artificial intelligence. Science, 381(6654), 187–192. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://doi.org/10.1126/science.adh2586"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[4] Brynjolfsson, E., Li, D., & Raymond, L. (2025). Generative AI at Work. Quarterly Journal of Economics, 140(2), 889–942. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://academic.oup.com/qje/article/140/2/889/7990658"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[5] Dell’Acqua et al. (2026). Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality. Organization Science. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://doi.org/10.1287/orsc.2025.21838"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[6] Lee et al. (2025). The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers. CHI 2025. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://doi.org/10.1145/3706598.3713778"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[7] Macina et al. (2023). MathDial: A Dialogue Tutoring Dataset with Rich Pedagogical Properties Grounded in Math Reasoning Problems. Findings of EMNLP 2023. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://aclanthology.org/2023.findings-emnlp.372/"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[8] Wang et al. (2024, revised 2026). Tutor CoPilot. arXiv:2410.03017, v3. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://arxiv.org/abs/2410.03017"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "[9] Macina et al. MathDial public repository. Data files train.jsonl and test.jsonl, CC BY 4.0. "
+        },
+        {
+          "text": "Source ↗",
+          "href": "https://github.com/eth-nlped/mathdial"
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "Figure sources and data version"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Figures 1–3 visualise published results. Figure 4 is conceptual. Figure 5 uses the MathDial data files in [9], with Git blob IDs starting eb08d357 (train) and 97fa5ecc (test). The accompanying Python audit writes one row per test question. No human learning experiment was conducted."
+        }
+      ]
+    }
+  ]
+]

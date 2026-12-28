@@ -1,56 +1,48 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+﻿import type { Metadata } from "next";
+import "@fontsource-variable/manrope/index.css";
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./globals.css";
-
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
-
-const title = "Mrityunjay Sahoo | AI Engineer | GenAI, RAG & Agentic AI";
-const description = "Portfolio of Mrityunjay Sahoo, an AI Engineer building enterprise-grade Generative AI, RAG, and Agentic AI systems across BFSI, legal, and industrial domains.";
-
+import { site } from "@/data/journey";
+import { Header } from "@/components/Header";
+const title = "Mrityunjay Sahoo — A Journey Through Curiosity";
+const description =
+  "Machine Learning Engineer working on data systems and intelligent agents. Explore production RAG for industrial and regulatory search at Volkswagen, independent projects and research.";
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-os-orpin.vercel.app"),
-  title,
+  metadataBase: new URL(site),
+  title: { default: title, template: "%s · Mrityunjay Sahoo" },
   description,
-  keywords: [
-    "AI Engineer",
-    "GenAI Engineer",
-    "Generative AI",
-    "RAG",
-    "Agentic AI",
-    "LangGraph",
-    "Semantic Kernel",
-    "FastAPI",
-    "pgvector",
-    "Azure AI",
-    "Amazon Bedrock",
-    "Applied AI Engineer",
-    "AI Portfolio",
-  ],
-  authors: [{ name: "Mrityunjay Sahoo" }],
-  creator: "Mrityunjay Sahoo",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://portfolio-os-orpin.vercel.app",
-    title,
-    description,
-    siteName: "Mrityunjay Sahoo Portfolio",
-    images: [{ url: "/images/og-placeholder.svg", width: 1200, height: 630, alt: title }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/images/og-placeholder.svg"],
-  },
+  openGraph: { title, description, images: ["/images/journey.jpg"] },
   icons: { icon: "/favicon.svg" },
 };
-
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+    <html lang="en">
+      <body>
+        <a className="skip" href="#content">
+          Skip to content
+        </a>
+        <Header />
+        <div id="content" tabIndex={-1}>
+          {children}
+        </div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Mrityunjay Sahoo",
+              jobTitle: "Machine Learning Engineer",
+              url: site,
+              sameAs: [
+                "https://github.com/mrisahoo1",
+                "https://www.linkedin.com/in/mrityunjay-sahoo-b8b543190",
+              ],
+            }),
+          }}
+        />
+      </body>
     </html>
   );
 }

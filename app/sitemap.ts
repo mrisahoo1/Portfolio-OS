@@ -1,13 +1,7 @@
-import type { MetadataRoute } from "next";
-
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://portfolio-os-orpin.vercel.app";
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+import { routes, site } from "@/data/journey";
+import { editions } from "@/lib/editions";
+export default function sitemap() {
+  return [...routes, ...editions.map((e) => "read/" + e.slug)].map((path) => ({
+    url: site + "/" + path,
+  }));
 }

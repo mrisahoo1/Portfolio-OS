@@ -1,0 +1,141 @@
+import { chromium, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { mkdir, writeFile } from "node:fs/promises";
+import { chapters } from "../data/journey.ts";
+const baseURL = process.env.PORTFOLIO_TEST_URL || "http://127.0.0.1:3210";
+const dir = "output/qa";
+await mkdir(dir, { recursive: true });
+const browser = await chromium.launch({
+  args: ["--enable-unsafe-swiftshader"],
+});
+const context = await browser.newContext({
+  baseURL,
+  viewport: { width: 1440, height: 900 },
+  recordVideo: { dir, size: { width: 1120, height: 700 } },
+});
+const p = await context.newPage();
+const errors = [],
+  timing = {};
+p.on("pageerror", (e) => errors.push(e.message));
+p.on("response", (r) => {
+  if (r.status() >= 400) errors.push(r.url());
+});
+const button = (name) => p.getByRole("button", { name, exact: true });
+const shot = async (name) => {
+  await p.waitForTimeout(1400);
+  await p.screenshot({ path: dir + "/" + name + ".jpg", quality: 92 });
+};
+async function audit(page) {
+  const report = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
+  for (const v of report.violations)
+    if (["serious", "critical"].includes(v.impact))
+      errors.push([v.id, v.nodes.map((n) => n.target)]);
+}
+try {
+  p.setDefaultTimeout(45000);
+  await p.goto("/");
+  await p.locator(".ready canvas").waitFor();
+  await shot("desktop");
+  timing.desktop = await p.evaluate(() =>
+    performance.getEntriesByType("paint").map((e) => [e.name, e.startTime]),
+  );
+  await audit(p);
+  await button("World overview").click();
+  await shot("overview");
+  await p.locator(".pin").nth(2).click();
+  await expect(p.locator("h1")).toHaveText("Finding my voice");
+  await p.locator(".ready canvas").waitFor();
+  await shot("university");
+  await button("Explore campus").click();
+  await p.getByText(/Nano-Electronics Premier League/).click();
+  await p.keyboard.press("Escape");
+  await button("World overview").click();
+  await p.waitForTimeout(1400);
+  await p.locator(".pin").nth(4).click();
+  await shot("factory");
+  await button("Inspect the machine").click();
+  await button("Ask Maintenance Copilot").click();
+  await p.keyboard.press("Escape");
+  await button("Next chapter").click();
+  await shot("library");
+  await button("Next chapter").click();
+  await button("Visit the studio").click();
+  await button("Recognition").click();
+  await button("A letter home").click();
+  await shot("recognition");
+  await p.keyboard.press("Escape");
+  await p.goBack();
+  await expect(p.locator("h1")).toHaveText("Digital Library");
+  await p.goForward();
+  await expect(p.locator("h1")).toHaveText("Beyond the code");
+  for (let j = 7; j < chapters.length; j++) {
+    await button("Next chapter").click();
+    await expect(p.locator("h1")).toHaveText(chapters[j].title);
+    await shot(chapters[j].id);
+  }
+  await button("Replay journey").click();
+  await button("Kick the ball").click();
+  await expect(p.getByRole("status")).toContainText("moving object");
+  await p.goto("/");
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.locator(".ready canvas").waitFor();
+  await shot("mobile");
+  await p.getByText("Explore my journey").click();
+  await p.locator(".ready canvas").waitFor();
+  await button("World overview").click();
+  await p.locator(".pin").nth(4).click();
+  await shot("mobile-factory");
+  await p.setViewportSize({ width: 844, height: 390 });
+  await shot("landscape");
+  await button("Rendering quality").click();
+  await button("Reading").click();
+  await expect(p.locator("canvas")).toHaveCount(0);
+  await p.close();
+  await context.close();
+  await p.video().saveAs(dir + "/walkthrough.webm");
+  const fallback = await browser.newContext({
+    baseURL,
+    viewport: { width: 390, height: 844 },
+    reducedMotion: "reduce",
+  });
+  const f = await fallback.newPage();
+  const cdp = await fallback.newCDPSession(f);
+  await cdp.send("Network.enable");
+  await cdp.send("Network.emulateNetworkConditions", {
+    offline: false,
+    latency: 100,
+    downloadThroughput: 200000,
+    uploadThroughput: 100000,
+  });
+  await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  await f.goto("/");
+  await f.locator(".plain").waitFor();
+  timing.mobile = await f.evaluate(() =>
+    performance.getEntriesByType("paint").map((e) => [e.name, e.startTime]),
+  );
+  await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
+  await f.goto("/journey#research");
+  await expect(f.locator("canvas")).toHaveCount(0);
+  await expect(f.locator("h1")).toHaveText("Questions I keep asking");
+  await audit(f);
+  await f.emulateMedia({ reducedMotion: "no-preference" });
+  await f.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  await f.goto("/journey#momentum");
+  await f.locator(".plain").waitFor();
+  await expect(f.locator("h1")).toHaveText("Behind the assistant");
+  await f.getByText("Compare two users").click();
+  await expect(f.getByText("Ask as Dev")).toBeVisible();
+  await fallback.close();
+} finally {
+  await browser.close();
+  console.log({ errors, timing });
+  await writeFile(
+    dir + "/journey.json",
+    JSON.stringify({ errors, timing }, null, 2),
+  );
+}
+expect(errors).toEqual([]);

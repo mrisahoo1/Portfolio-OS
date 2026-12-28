@@ -1,155 +1,77 @@
-# Mrityunjay Sahoo AI Portfolio
+# Mrityunjay Sahoo · A Journey Through Curiosity
 
-Premium, recruiter-friendly AI Engineer portfolio built with Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui-style components, lucide-react icons, and Framer Motion.
-
-## Live URL
-
-Use this stable production URL on resumes and recruitment websites:
-
-```text
-https://portfolio-os-orpin.vercel.app
-```
-
-This URL is the Vercel production alias for the `portfolio-os` project. It should remain the same as long as future deploys use the same linked Vercel project and production deployment command.
+This redesign lives on `feature/curiosity-journey`. The existing production project is `portfolio-os`. The journey uses original Three.js miniatures, local fonts, a native scrolling timeline, six articulated GLBs and server-rendered review routes. All examples run locally on fictional or explicitly attributed data. The guide at /about#ask searches curated answers in the browser.
 
 ## Run locally
 
-```bash
-npm install
+Use Node 26 (tested on Windows), npm and a current browser. PowerShell users can use npm.cmd and npx.cmd.
+
+```sh
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open http://localhost:3000. No service credentials are needed. For the production check use separate terminals for the local server and browser tests.
 
-## Production build
-
-```bash
+```sh
+npm run typecheck
+npm run lint
+npm test
 npm run build
-npm run start
+npm run start -- -H 127.0.0.1 -p 3210
 ```
 
-## Deploy to Vercel without changing the final URL
-
-This repository is linked to the Vercel project `portfolio-os`.
-
-Use this command after code changes:
-
-```bash
-vercel deploy --prod --yes
+```sh
+npx playwright install chromium
+npm run test:browser
 ```
 
-Do not use the generated deployment URL for resumes. Vercel will print a unique deployment URL on every deploy, but the stable resume URL remains:
+Set PORTFOLIO_TEST_URL to change the test origin. Screenshots, reports and the WebM walkthrough are generated in ignored output/qa. The first journey load is progressive. Use World overview to jump to a scene, the left and right arrows to move one stop, and Escape to close exhibits. Rendering quality includes a reading option. Quick review is available independently at /about. The printable CV is /cv.
 
-```text
-https://portfolio-os-orpin.vercel.app
+## Update content
+
+| File | Content and evidence |
+| --- | --- |
+| data/profile.ts | Approved contact and social information |
+| data/journey.ts | Chapter copy, scene IDs, personal memories, awards, AI Shots episode link, later prototype examples and sitemap |
+| lib/career.ts | Education, employment, expertise, evidence notes and optional portfolio CV URL |
+| data/portfolioKnowledge.ts | Offline answers and citations |
+| lib/projectCases.ts | Four checked repositories, screenshots and live URLs |
+| lib/studies.ts | Accessible summaries, cover descriptions, PDF and archive URLs |
+| components/ResearchExhibit.tsx | Chart inputs and calculator assumptions |
+| components/LeadershipHub.tsx | Volkswagen exhibits and the family letter reflection |
+
+Keep the order of chapters aligned with the scene dispatch in components/world/render.ts. Use the existing IDs to keep shared links working. Replace pdfUrl or archiveUrl with a checked HTTPS link for external hosting. Never copy a master CV, unredacted letters, certificates or credential files into public. Only set cvUrl when a separately approved portfolio CV is available. The print layout is derived from the public summary.
+
+## Full-length HTML editions
+
+The study index, individual study summaries and FruitLocal project link to both HTML and the supplied PDF. The /read routes render the manuscript on the server. A contents rail follows the current page. The reader includes a larger type option, paper and dark modes, direct figure links, original source links, PDF page anchors, downloads and print styles. The PDF viewer determines whether #page is honoured.
+
+The four JSON files in data/readers and the original figures in public/studies/figures are committed build inputs. The editable archive and the master CV stay outside the repository. To reproduce the conversion with Python 3.12 and pypdf installed, run the following command with a local path to the supplied archive.
+
+```sh
+python scripts/import-studies.py /path/to/Sahoo_Frozen_Portfolio_Studies.zip
 ```
 
-If Vercel ever asks to link the project again, link it to the existing `portfolio-os` project. Do not create a new Vercel project unless you intentionally want a new URL.
+The importer checks the archive manifest and the exact public PDF files. It matches manuscript text against each corresponding page after excluding running headers, list markers, line breaks and spacing differences. It exports 35 pages with 16 figures, 17 tables and 47 source links. New document layouts require review of the style rules and header extraction. Always review the source and permissions before adding any files. Run scripts/check-readers.mjs against the production preview to check that the served PDF bytes, text, images and links match.
 
-## GitHub workflow
+## Assets and licences
 
-```bash
-git add -A
-git commit -m "describe your change"
-git push
-vercel deploy --prod --yes
-```
+- scripts/avatars.mjs defines hair, complexion, clothing, facial geometry, proportions and named joints. Run `node scripts/avatars.mjs` to regenerate public/models/stage-0.glb through stage-5.glb. The runtime articulates rigid parts, so keep the torso, head, eye, arm and leg joint names when replacing models. The likeness is stylised, using the existing MS-1 portrait as a visual reference.
+- components/world contains the editable original geometry for the neighbourhood, campus, factory, library, studio, labs, workshop and observatory. Run `node scripts/render-posters.mjs` against a local production server after changing geometry, then rebuild. Stills and the social image are renders of this project.
+- The three WebP covers under public/studies are original AI-generated editorial illustrations. The author-supplied PDFs and MathDial ZIP are unchanged. Their respective authors and cited works retain their rights. No employer video or private certificate is embedded. Existing project screenshots and profile photos come from the original portfolio repository.
+- Three.js, React, Next.js and Sharp use their upstream licences (MIT for Three.js, React and Next.js, Apache-2.0 for Sharp). Manrope and Instrument Serif use the SIL Open Font License. Lucide uses ISC with additional notices for Feather-derived icons. See installed package licence files for notices.
 
-GitHub repository:
+## Evidence and release review
 
-```text
-https://github.com/mrisahoo1/Portfolio-OS
-```
+Career and education follow the academic master CV, pages 1–2, the owner’s brief and Volkswagen amendment, with the subsequent AI Shots correction. The linked Volkswagen post corroborates the series name and theme. The owner confirmed the first presentation and Q2 2024 Debutant Award. The family story is a supplied reflection. The printed CV is a summary. Check final permission for photos, email, project links and distribution of the supplied public studies before release. Confirm any new childhood memory or named prototype with the owner first.
 
-## Assets to replace
+The MathDial results come from study 01 figure 5 and the included reproducibility archive. Study 02 figures 6–7 give five fictional policies. Study 03 gives the store series and the ₹91 to 86% share scenario. FruitLocal’s engineering brief gives the proposed reservation sequence. Local demo scores and synthetic examples do not establish product performance. Live URLs were checked on 28 December 2026. Recheck them before publishing.
 
-- Avatar/photo: replace files in `public/images/`, especially `avatar-placeholder.png`, `MS-1.jpg`, `MS-2.jpg`, and `MS-3.jpg`.
-- Resume PDF: replace `public/resume/Mrityunjay-Sahoo-Resume.pdf` with the latest resume using the same filename so buttons keep working.
-- Demo links: add public-safe demos in `data/projects.ts` under `publicShowcaseProjects`. Company/client project cards intentionally avoid public demos.
-- Volkswagen LinkedIn video link: currently wired in `components/Leadership.tsx`; replace it there if the post URL changes.
-- Project screenshots: add screenshots to `public/images/` and wire them into `data/projects.ts` or project cards.
+## Verification
 
-## Editing content
+See [the QA and performance report](PERFORMANCE.md) for the test environment, measured results and limitations. The local screenshots and browser recording are excluded from deployments.
 
-Most portfolio content lives in local data files:
+## Deployment
 
-- `data/profile.ts` for identity, links, SEO person schema data, badges, and system status.
-- `data/projects.ts` for featured projects, protected company/client summaries, and public showcase/demo projects.
-- `data/portfolioKnowledge.ts` for the simulated Ask My Portfolio responses.
-- `data/skills.ts` for the AI stack and filter cards.
-- `data/experience.ts` for timeline entries.
-- `data/impact.ts` for animated metrics.
-- `data/notes.ts` for Field Notes placeholders.
-
-## Ask My Portfolio live LLM integration
-
-The current chat is frontend-only and uses curated static responses from `data/portfolioKnowledge.ts`.
-
-A commented API integration stub exists at `app/api/ask/route.ts`. To make it live later:
-
-1. Add an environment variable such as `OPENAI_API_KEY`, `AZURE_OPENAI_API_KEY`, `GEMINI_API_KEY`, or a Bedrock configuration in Vercel.
-2. Implement provider logic in `app/api/ask/route.ts`.
-3. Send the user question plus curated portfolio context to the model.
-4. Return grounded answers and keep confidential project details out of the prompt and response.
-
-## Navigation and demo strategy
-
-- `components/PortfolioOS.tsx` is the compact outcome strip below the hero.
-- `components/SectionRail.tsx` is the desktop quick-jump rail.
-- `components/DemoLab.tsx` is reserved for public-safe demos and links.
-- Keep copyrighted company/client work summarized in `featuredProjects` or `moreProjects` with `source: "company"`.
-- Add linkable personal/showcase projects to `publicShowcaseProjects` with `source: "public"`.
-
-## Adding blog posts later
-
-The unfinished Field Notes section is not mounted on the homepage. Publish it only after adding real articles. For a full blog later, add MDX support and create a `content/notes` folder, or keep using `data/notes.ts` for simple local cards.
-
-## Future upgrades
-
-- Real LLM-powered Ask My Portfolio with grounded citations.
-- Dedicated project case-study pages with safe public architecture diagrams.
-- MDX blog and notes system.
-- Privacy-friendly analytics.
-- GitHub project auto-sync for selected public repositories.
-- Dynamic Open Graph image generation.
-
-## Navigation and project refresh (September 2026)
-
-The portfolio uses the original flowing single-page experience: section navigation,
-a real-app hero showcase, four-step guided tour, and public project cards.
-The temporary /projects, /experience, /about, and /contact routes redirect to
-the matching homepage sections so previously shared links still work.
-
-Edit public project summaries and links in data/projects.ts. The first two entries
-form the featured demo row; the remaining entries form the newer GitHub projects
-grid. Only include an Open app link when a published URL is known. Source-only
-projects show View code. livePublicProjects supplies the shortcuts and app counts.
-
-Repository review: https://github.com/mrisahoo1 on 2026-09-21.
-Added DealSignal Radar (fictional-data research prototype), RupeeLens (spending
-dashboard), and BBPS Alumni Portal. Job Search Engine includes the README's
-Tavily discovery and RemoteOK source support. Descriptions were checked against
-the public repository READMEs; no runtime GitHub API or credentials are required.
-
-## September design refinement
-
-- `data/projectPreviews.ts` maps project titles to local app screenshots and visual accents.
-- `public/images/rag-arena.jpg`, `job-search.jpg`, and `alumni.jpg` are anonymous public-app captures, not confidential employer screenshots. Refresh them when the apps change.
-- `components/NavigationContext.tsx` shares active-section state between navigation and the desktop rail.
-- `components/ProofDeck.tsx` provides a manual four-step tour with a scrollable body and fixed controls.
-- The stack starts with eight core tools. Categories and show-all controls expose the rest.
-- Production stays at https://portfolio-os-orpin.vercel.app. Push reviewed changes to main in the existing Portfolio-OS repo; its Vercel integration updates that same project. Do not create a new Vercel project or use a deployment-specific URL on resumes.
-
-## Browser regression check
-
-`node scripts/verify-portfolio.cjs` runs the responsive and interaction checks against
-`http://localhost:3001` (start a production build with `npm run start -- --port 3001`).
-The script uses Playwright as optional test tooling, not a production dependency.
-Install it locally without changing the manifest using
-`npm install --no-save --package-lock=false playwright`, then `npx playwright install chromium`.
-Alternatively set `PLAYWRIGHT_MODULE` to an existing Playwright installation.
-`PLAYWRIGHT_CHROMIUM_EXECUTABLE` optionally selects an existing Chromium executable;
-`PORTFOLIO_TEST_URL` changes the target. Screenshots go to the OS temporary directory.
-The check covers 320/390/768/1024/1440px layouts, project previews, tour controls,
-active navigation, mobile menu, chat scrolling, tool disclosures, reduced motion,
-resume/image availability, and browser runtime errors.
+Leave the current production URL in place during review. Confirm .vercel/project.json points to the existing portfolio-os project using `vercel project inspect portfolio-os`. Check preview access protection with the owner before uploading a preview. With permission, deploy the reviewed branch using `vercel deploy`. Only promote an approved build after checking the preview, attachments, production alias and linked Git branch. Merging to main may trigger production deployment. Never commit .env.local, .vercel or output.

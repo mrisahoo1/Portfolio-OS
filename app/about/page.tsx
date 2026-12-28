@@ -1,2 +1,10 @@
-import { redirect } from "next/navigation";
-export default function Page() { redirect("/#leadership"); }
+import { CareerReview } from "@/components/CareerReview";
+
+export const metadata = {
+  title: "Quick review",
+  alternates: { canonical: "/about" },
+};
+
+export default function About() {
+  return <CareerReview />;
+}

@@ -1,20 +1,20 @@
 const highlights = [
   {
-    value: "80%",
-    label: "less time searching",
+    value: "RAG",
+    label: "Regulatory search",
     detail: "Volkswagen Digital Library",
     href: "#projects",
   },
   {
-    value: "20%",
-    label: "less manual collection",
+    value: "ESG",
+    label: "Data collection",
     detail: "ESG data automation",
     href: "#projects",
   },
   {
-    value: "98%",
-    label: "AI adoption",
-    detail: "AIPowerX enablement",
+    value: "AI Shots",
+    label: "Inaugural presenter",
+    detail: "AI Centre of Excellence",
     href: "#leadership",
   },
 ];

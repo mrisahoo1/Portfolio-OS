@@ -146,14 +146,14 @@ export function ProofDeck() {
               </h3>
               <div className="mt-5 space-y-4">
                 {[
-                  ["80%", "Less search time", "Volkswagen Digital Library"],
+                  ["RAG", "Regulatory search", "Volkswagen Digital Library"],
                   ["20%", "Less manual data collection", "ESG automation"],
                   [
                     "15%",
                     "Better retrieval relevance",
                     "UK legal retrieval platform",
                   ],
-                  ["98%", "AI adoption", "AIPowerX at Volkswagen"],
+                  ["AI Shots", "Inaugural presenter", "Volkswagen"],
                 ].map(([value, label, source]) => (
                   <div
                     key={label}

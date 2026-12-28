@@ -1,54 +1,59 @@
-import { publicShowcaseProjects } from "./projects";
-export type PortfolioPrompt = {
-  prompt: string;
-  response: string;
-};
-
-export const portfolioKnowledge: PortfolioPrompt[] = [
+export const portfolioKnowledge = [
   {
-    prompt: "What are his latest public projects?",
-    response: publicShowcaseProjects.map(project => project.title + ": " + project.description).join("\n\n"),
-  },
-  ...publicShowcaseProjects.map(project => ({
-    prompt: "Tell me about " + project.title,
-    response: project.description + "\n\n" + project.impact.join(". ") + ". Find the app and source links in the Public Demos section.",
-  })),
-  {
-    prompt: "What kind of AI systems has Mrityunjay built?",
+    prompt: "What did Mrityunjay build at Volkswagen?",
     response:
-      "Mrityunjay builds enterprise AI systems where LLMs are part of a larger product workflow: multi-modal RAG for legal and automotive knowledge, agentic frameworks for BFSI, ESG automation with Azure Semantic Kernel, maintenance copilots for plant operations, and GenAI computer-vision demos. His work combines retrieval, orchestration, embeddings, backend APIs, and production-minded UX rather than isolated prompts.",
+      "At Volkswagen Group Digital Solutions (India), Mrityunjay built two production RAG applications. Maintenance Copilot used Azure to search technical manuals and SAP maintenance history for Audi stakeholders in Neckarsulm, Germany. Digital Library brought multimodal retrieval to regulatory documents for American clients.",
+    source: "/experience#volkswagen",
   },
   {
-    prompt: "Show me his best GenAI projects",
+    prompt: "What was his role in AI Shots and Tech Bytes?",
     response:
-      "Strong examples include Volkswagen Digital Library, a multi-modal RAG chatbot for legal document interpretation that reduced search time by over 80%; Agentic AI Framework + Spend Analyzer for BFSI using LangGraph, FastAPI, Hindsight, pgvector, Optuna, and CVXPY; ESG Data Collection using Azure Semantic Kernel with a 20% reduction in manual effort; and Cook Your Own Look, a GenAI avatar pipeline using diffusion and face-swap models.",
+      "He co-led AI Shots with Volkswagen’s AI Centre of Excellence. In episode one he covered the evolution from rule-based systems to large language models. He also hosted and led Tech Bytes, a weekly hour of technical talks. Colleagues typically presented for about twenty minutes each.",
+    source: "/experience#leadership",
   },
   {
-    prompt: "Why should we hire him as an AI Engineer?",
+    prompt: "What else did he contribute as a colleague and AOE member?",
     response:
-      "Hire Mrityunjay if you need an AI engineer who can move beyond prototypes. He has worked across RAG, agentic AI, enterprise automation, optimization, and AI enablement. He understands product outcomes, measurable impact, and adoption: 80% search-time reduction, 98% AIPowerX adoption, 20% ESG effort reduction, 15% retrieval relevance improvement, and 10% operational efficiency gains are all tied to practical systems.",
+      "He worked on smaller experimental projects for the AI research team, helped organise a hackathon and built an organisational website. He received the AOE badge as a member. Star AOE was a separate recognition, alongside the Debutant, Innovation, Achievers and Living the COOL Culture awards.",
+    source: "/about#leadership",
   },
   {
-    prompt: "What is his experience with RAG?",
+    prompt: "Why move into data engineering at Momentum?",
     response:
-      "His RAG experience spans multi-modal legal document interpretation, maintenance copilots over SAP history and manuals, graph-based retrieval for legal workflows, vector search, embeddings, and enterprise search UX. The important pattern is that he treats RAG as a full product system: ingestion, retrieval quality, grounding, user workflows, and measurable search or response-time improvements.",
+      "He chose Momentum Services for greater responsibility and hands-on work across the data lifecycle. Working from Navi Mumbai with a South African team, he built and deployed a multi-user AI assistant prototype on Databricks Apps and prototyped model access provisioning.",
+    source: "/experience#momentum",
   },
   {
-    prompt: "What has he done in Agentic AI?",
+    prompt: "What is his experience with AI agents?",
     response:
-      "Mrityunjay is currently focused on Agentic AI for BFSI, including reusable enterprise patterns with LangGraph, FastAPI, Hindsight, pgvector, and orchestrated agent workflows. He has also built agentic ESG data collection with Azure Semantic Kernel and contributed to agentic workflow integration in legal retrieval systems. His agentic work is positioned around planning, retrieval, tool use, memory, and explainable responses.",
+      "At SnapWork, he worked on financial workflows, including Spend Analyzer and portfolio rebalancing. His work involved tool routing, memory, structured outputs and validation of constraints with Python and agent frameworks such as LangGraph.",
+    source: "/experience#snapwork",
   },
   {
-    prompt: "Tell me about his Volkswagen AI initiatives",
+    prompt: "How does FruitLocal work?",
     response:
-      "At Volkswagen Group Technology Solutions, Mrityunjay worked on AI systems such as Digital Library and Maintenance Copilot, contributed to AIPowerX and AI Champions, delivered AI trainings and technical sessions, and solely started AI Shots. AI Shots was featured on Volkswagen LinkedIn, showing both technical contribution and community-building impact.",
+      "FruitLocal is a hyperlocal marketplace project using FastAPI, PostgreSQL and PostGIS. A reservation reduces available stock until a buyer completes the purchase or the hold expires. The project uses simulated payments.",
+    source: "/projects/fruitlocal",
   },
   {
-    prompt: "What makes him different from other candidates?",
+    prompt: "What did the MathDial analysis find?",
     response:
-      "Mrityunjay combines hands-on engineering with product thinking and community leadership. He can discuss LangGraph, RAG, Semantic Kernel, FastAPI, pgvector, optimization, and deployment concerns, but he also thinks about adoption, training, demos, and how people actually use AI systems. That mix makes him useful for teams turning AI prototypes into shipped enterprise products.",
+      "318 of 394 unique test question IDs were also present in training. The audit shows question overlap, which matters when designing an evaluation. It cannot establish model pretraining contamination or how people learn with AI.",
+    source: "/research/productivity-learning",
+  },
+  {
+    prompt: "How has he worked with international teams?",
+    response:
+      "Working from India, he collaborated with German colleagues on industrial retrieval, American clients on document intelligence and a South African team on data and AI systems.",
+    source: "/experience#international",
+  },
+  {
+    prompt: "What are his research interests and career goals?",
+    response:
+      "He wants to pursue advanced study in AI and data engineering and investigate intelligent agents, language technologies, computer vision and robotics. His long-term goal is to develop trustworthy systems for practical problems with international teams.",
+    source: "/about#expertise",
   },
 ];
 
 export const fallbackResponse =
-  "I can answer from curated portfolio data about Mrityunjay's AI engineering work, RAG systems, agentic AI, Volkswagen initiatives, BFSI work, tools, impact metrics, and leadership. Try one of the suggested prompts or ask a focused recruiter-style question.";
+  "I couldn’t find an answer in the public portfolio. Try a project or employer name.";

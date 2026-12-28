@@ -12,7 +12,7 @@ const systemAreas = [
 
 const domains = ["BFSI", "Legal AI", "Industrial AI", "Sustainability", "Career AI"];
 
-const metrics = ["80% search time reduction", "98% AI adoption", "20% manual effort reduction", "15% retrieval relevance improvement"];
+const metrics = ["Industrial search", "AI Shots", "Tech Bytes", "Graph-RAG"];
 
 export function CommandCenter() {
   return (

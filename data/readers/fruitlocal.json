@@ -1,0 +1,103 @@
+[
+  [
+    {
+      "kind": "title",
+      "runs": [
+        {
+          "text": "FruitLocal and the last available pack"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Two shoppers want the same fruit. The seller can see ten packs, but how many can the app promise? I built FruitLocal to explore that question in a neighbourhood marketplace prototype."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "A stock rule that can be checked"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Start with ten packs. Two fail inspection and three eligible packs are already reserved. That leaves five available. Each hold reduces availability until the seller fulfils the order or the hold expires."
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "file": "fruitlocal-1.png",
+      "width": 1848,
+      "height": 624,
+      "caption": [
+        {
+          "text": "Illustrative ledger in packs. These are expected states for a proposed test, not merchant records or an application run."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Customer A reserves four of the five available packs. B’s request for two must fail without changing the ledger. When A’s hold expires, B can retry. A repeated confirmation of B’s order must leave three available. Any second deduction exposes a defect even if both screens show a success message."
+        }
+      ]
+    },
+    {
+      "kind": "sub",
+      "runs": [
+        {
+          "text": "What the prototype implements"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The backend checks quality and expiry, ranks nearby sellers and conditionally reserves stock with earlier expiry dates first. Tests cover targeted recalls and simulated refunds. Fulfilment and reliability scores are neutral placeholders. Payments and logistics are simulated. No live pilot has measured changes in seller income."
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Inspect the implementation    "
+        },
+        {
+          "text": "Discovery",
+          "href": "https://github.com/mrisahoo1/FruitLocal/blob/main/backend/app/discovery.py"
+        },
+        {
+          "text": "  Quality checks",
+          "href": "https://github.com/mrisahoo1/FruitLocal/blob/main/backend/app/quality.py"
+        },
+        {
+          "text": "  Reservations",
+          "href": "https://github.com/mrisahoo1/FruitLocal/blob/main/backend/app/commerce.py"
+        },
+        {
+          "text": "  Recall tests",
+          "href": "https://github.com/mrisahoo1/FruitLocal/blob/main/backend/tests/test_dispatch_and_recalls.py"
+        }
+      ]
+    },
+    {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Next test   /   Give two buyers a single eligible pack and submit both requests at once. Check that only one hold succeeds and that retrying it leaves the stock unchanged."
+        }
+      ]
+    }
+  ]
+]
