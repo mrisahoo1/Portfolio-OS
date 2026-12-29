@@ -233,9 +233,9 @@ export default function Evidence({
         </Link>
         <div className={styles.related}>
           {index === 2 && (
-            <Link href="/work/nano-award.jpg" target="_blank">
+            <a href="/work/nano-award.jpg" target="_blank" rel="noreferrer">
               Certificate ↗
-            </Link>
+            </a>
           )}
           {evidence[index]
             .filter(([, href]) => href !== url)
