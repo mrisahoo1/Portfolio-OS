@@ -56,7 +56,7 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
       {!printable && (
         <details open className={css.intro} id="early-years">
           <summary>Before engineering · Navi Mumbai to Neemrana</summary>
-          <Link href="/#nano-epl">Nano EPL 2019 · Winning project ↗</Link>
+          <Link href="/nano-epl">Nano EPL 2019 · Winning project ↗</Link>
           <p>
             My story began in 2001 in Kharghar, Navi Mumbai. I love football and
             the conversations that start around a game. These days the same
@@ -99,9 +99,13 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
           {education.degree} · {education.place}.
         </p>
         <p>
-          My industry practice project (NU 402) covered client requests, assessment blueprints, assessment creation, report configuration and data analysis for Mettl.
+          My industry practice project (NU 402) covered client requests,
+          assessment blueprints, assessment creation, report configuration and
+          data analysis for Mettl.
         </p>
-        <p><b>Coursework</b> · {education.coursework.join(", ")}.</p>
+        <p>
+          <b>Coursework</b> · {education.coursework.join(", ")}.
+        </p>
       </section>
       <section id="expertise">
         <h2>Technical expertise</h2>
@@ -148,15 +152,16 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
       <section id="leadership">
         <h2>Leadership & recognition</h2>
         <p>
-          At Volkswagen I co-led AI Shots with the AI Centre of Excellence
-          team. In the first episode, I presented how AI evolved from rule-based systems to large language models. I led and hosted Tech Bytes,
-          a weekly hour of talks by colleagues, each typically around twenty
+          At Volkswagen I co-led AI Shots with the AI Centre of Excellence team.
+          In the first episode, I presented how AI evolved from rule-based
+          systems to large language models. I led and hosted Tech Bytes, a
+          weekly hour of talks by colleagues, each typically around twenty
           minutes.
         </p>
         <p>
           As an AOE member I received an AOE badge. I helped organise a
-          hackathon, built the team website and developed smaller
-          experimental projects for the AI research team.
+          hackathon, built the team website and developed smaller experimental
+          projects for the AI research team.
         </p>
         <p>
           Volkswagen recognised my work with the Debutant Award (Q2 2024),
@@ -166,7 +171,8 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
         <Link href="/experience#leadership">Visit the leadership hub →</Link>
         <p>
           My team won the 2019 Nano-Electronics Premier League (Nano EPL). NIIT
-          University’s Nano-Electronics Project, co-funded by Erasmus+, inspired the competition.
+          University’s Nano-Electronics Project, co-funded by Erasmus+, inspired
+          the competition.
         </p>
         <p>
           I joined the TEDxNIITUniversity CEM team in 2019 and became Lead

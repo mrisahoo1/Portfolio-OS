@@ -1,0 +1,130 @@
+.row {
+  display: flex;
+  width: min(43vw, 100%);
+  gap: clamp(5px, 0.7vw, 12px);
+  pointer-events: auto;
+}
+.row .card {
+  --accent: #ff9e90;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 200px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 102px;
+  text-decoration: none;
+  color: #fff;
+  background: #171b24;
+  border: 1px solid #ffffff35;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px #0002;
+}
+.card:nth-child(2) {
+  --accent: #8de5df;
+  animation-delay: 140ms;
+}
+.card:nth-child(3) {
+  --accent: #ffd290;
+  animation-delay: 280ms;
+}
+.card:nth-child(4) {
+  --accent: #bfb9ff;
+  animation-delay: 420ms;
+}
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--accent);
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    transparent
+  );
+  border-radius: 11px 11px 0 0;
+}
+.art img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+}
+.art img[src*="scene-"],
+.art img[src*="rider"] {
+  object-fit: contain;
+}
+.arrow {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  padding: 2px;
+  width: 17px;
+  height: 17px;
+  color: white;
+  background: #11151ecc;
+  border-radius: 100%;
+}
+.title {
+  font: 700 clamp(11px, 0.93vw, 14px)/1.13 var(--sans);
+  letter-spacing: -0.015em;
+  padding: 5px 4px;
+  text-align: center;
+  align-self: center;
+  text-wrap: balance;
+}
+.card:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+@media (max-width: 900px), (max-height: 700px) {
+  .row {
+    width: min(90vw, 100%);
+  }
+  .row .card {
+    height: 78px;
+  }
+  .title {
+    font-size: 11px;
+  }
+  .arrow {
+    right: 2px;
+    top: 2px;
+    width: 14px;
+    height: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    animation: arrive 0.5s cubic-bezier(0.2, 0.82, 0.4, 1.18) backwards;
+    transition:
+      transform 0.25s,
+      border-color 0.25s;
+  }
+  .art img,
+  .art svg {
+    transition: transform 0.45s;
+  }
+  .card:is(:hover, :focus-visible) {
+    transform: translateY(-4px);
+  }
+  .card:is(:hover, :focus-visible) .art > :first-child {
+    transform: scale(1.12);
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.9);
+    }
+  }
+}
+.row .card[data-current="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row .card[data-current="true"] {
+    transform: translateY(-4px);
+  }
+}

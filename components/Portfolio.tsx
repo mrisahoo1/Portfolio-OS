@@ -1,94 +1,11 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { projects } from "@/lib/projectCases";
-import { chapters, episodes } from "@/data/journey";
-import type { Frame } from "./world/render";
+
 import s from "./Portfolio.module.css";
-export function Board() {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const root = canvas.current!.closest("section")!;
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const panels = [...root.querySelectorAll<HTMLElement>("[data-stop]")];
-    let frame = 0;
-    function update() {
-      frame = 0;
-      const range = root.offsetHeight - root.firstElementChild!.clientHeight;
-      const p =
-        motion.matches || range < 20
-          ? 0
-          : Math.min(
-              2,
-              Math.max(0, (-root.getBoundingClientRect().top / range) * 2.36),
-            );
-      const ease = (n: number) => {
-        const x = Math.max(0, Math.min(1, (n - 0.08) / 0.78));
-        return x * x * (3 - 2 * x);
-      };
-      const a = ease(p),
-        b = ease(p - 1);
-      root.style.setProperty("--a", String(a));
-      root.style.setProperty("--b", String(b));
-      root.style.setProperty("--track", String(p));
-      canvas
-        .current!.parentElement!.querySelectorAll("a")
-        .forEach((a) => (a.inert = p > 0.5));
-      panels.forEach((panel, i) => {
-        panel.inert = i !== Math.round(p);
-      });
-    }
-    function schedule() {
-      if (!frame) frame = requestAnimationFrame(update);
-    }
-    update();
-    window.addEventListener("scroll", schedule);
-    window.addEventListener("resize", schedule);
-    motion.addEventListener("change", schedule);
-    let cancelled = false,
-      stop: (() => void) | undefined;
-    import("./world/flight")
-      .then(({ fly }) => {
-        if (!cancelled && canvas.current) stop = fly(canvas.current);
-      })
-      .catch(() => {});
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      motion.removeEventListener("change", schedule);
-      cancelAnimationFrame(frame);
-      cancelled = true;
-      stop?.();
-    };
-  }, []);
-  return (
-    <div className={s.flight}>
-      <div className={s.sun} />
-      <canvas aria-hidden="true" ref={canvas} />
-      <Link className={s.product} href="/projects/fruitlocal">
-        <Image
-          src="/work/fruitlocal.webp"
-          alt="FruitLocal"
-          unoptimized
-          width={1366}
-          height={860}
-          priority
-        />
-      </Link>
-      <Link className={s.product} href="/projects/rag-battle-arena">
-        <Image
-          src="/work/rag.webp"
-          alt="RAG Battle Arena"
-          unoptimized
-          width={1366}
-          height={860}
-        />
-      </Link>
-    </div>
-  );
-}
 const screens = [
   [
     "fruitlocal",
@@ -209,6 +126,31 @@ export function Gallery({ standalone = false }) {
             );
           })}
       </div>
+      <section className={s.lab} aria-label="Volkswagen projects">
+        <span className={s.label}>Volkswagen · Production work</span>
+        <div id="maintenance-copilot">
+          <h3>Maintenance Copilot</h3>
+          <p>
+            I worked with Audi’s Neckarsulm team to connect SAP maintenance
+            histories and technical manuals in Azure. An engineer could check
+            the records behind an answer before deciding whether a past incident
+            applied to a new one.
+          </p>
+          <Link href="/experience#volkswagen">My role at Volkswagen ↗</Link>
+        </div>
+        <div id="digital-library">
+          <h3>Digital Library</h3>
+          <p>
+            For American clients, I combined OCR, Azure AI Search, hybrid
+            retrieval and reranking to search regulatory documents. I traced
+            errors back through the pipeline to check whether a table had been
+            misread or the wrong page had been retrieved.
+          </p>
+          <Link href="/experience#library">
+            How I traced answers to sources ↗
+          </Link>
+        </div>
+      </section>
       <aside className={s.lab}>
         <span className={s.label}>From the lab · Prototype</span>
         <h3>DealSignal Radar</h3>
@@ -224,109 +166,6 @@ export function Gallery({ standalone = false }) {
           Explore the source ↗
         </a>
       </aside>
-    </section>
-  );
-}
-const moments = [2, 3, 4, 5, 6, 7, 8, 9];
-function Scene({ index }: { index: number }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const frame = useRef<Frame>({
-    position: index,
-    light: true,
-    zoom: 1,
-    overview: false,
-    letter: false,
-    kick: 0,
-    still: false,
-    centered: true,
-  });
-  useEffect(() => {
-    frame.current.position = index;
-  }, [index]);
-  useEffect(() => {
-    const node = canvas.current!;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let disposed = false,
-      loading = false,
-      stop: (() => void) | undefined;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        frame.current.paused = !entry.isIntersecting;
-        if (!entry.isIntersecting || loading) return;
-        loading = true;
-        import("./world/render")
-          .then(({ start }) => {
-            if (!disposed)
-              stop = start(
-                node,
-                () => frame.current,
-                () => (node.style.opacity = "0"),
-                () => (node.style.opacity = "1"),
-              );
-          })
-          .catch(() => {});
-      },
-      { rootMargin: "180px" },
-    );
-    observer.observe(node);
-    return () => {
-      disposed = true;
-      observer.disconnect();
-      stop?.();
-    };
-  }, []);
-  return (
-    <div className={s.stage}>
-      <Image
-        unoptimized
-        width={900}
-        height={900}
-        src={"/images/scene-" + index + ".webp"}
-        alt=""
-      />
-      <canvas aria-hidden="true" ref={canvas} />
-    </div>
-  );
-}
-export function Timeline() {
-  const [step, show] = useState(4);
-  const index = moments[step],
-    ch = chapters[index];
-  return (
-    <section className={s.timeline}>
-      <Scene index={index} />
-      <div>
-        <div className={s.steps}>
-          <button
-            aria-label="Earlier milestone"
-            onClick={() => show((step + 7) % 8)}
-          >
-            <ArrowLeft />
-          </button>
-          <span>{step + 1} / 8</span>
-          <button
-            aria-label="Later milestone"
-            onClick={() => show((step + 1) % 8)}
-          >
-            <ArrowRight />
-          </button>
-        </div>
-        <div aria-live="polite">
-          <span className={s.label}>
-            {ch.period} · {ch.place}
-          </span>
-          <h2>{ch.title}</h2>
-          <p>{ch.story}</p>
-        </div>
-        <div className={s.links}>
-          <Link href={"/journey#" + ch.id}>
-            Full journey <ArrowUpRight />
-          </Link>
-          <a href={index === 6 ? episodes[0].url : ch.href}>
-            {index === 6 ? "Watch AI Shots" : "Full story"} ↗
-          </a>
-        </div>
-      </div>
     </section>
   );
 }

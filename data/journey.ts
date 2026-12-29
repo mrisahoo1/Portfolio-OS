@@ -25,7 +25,7 @@ export const chapters = [
     "Finding my voice",
     "My team won the Nano-Electronics Premier League in 2019. A year later I became Lead Curator at TEDxNIITUniversity, helping speakers shape their talks.",
     "Campus highlights",
-    "/#nano-epl",
+    "/nano-epl",
   ],
   [
     "mettl",
@@ -143,7 +143,7 @@ export const academicMemories: string[] = [];
 export const prototypes: string[] = [];
 export const routes = [
   "",
-  "journey",
+  "nano-epl",
   "about",
   "experience",
   "projects",

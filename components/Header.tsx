@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -13,7 +13,7 @@ export function Header() {
         if (e.key === "Escape") set(false);
       }}
     >
-      <Link className="brand" href="/" onClick={() => set(false)}>
+      <Link className="brand" href="/#intro" onClick={() => set(false)}>
         <span>
           MS<i>.</i>
         </span>
@@ -29,10 +29,16 @@ export function Header() {
             <Link
               key={name}
               aria-current={
-                path.split("/")[1] === name.toLowerCase() ? "page" : undefined
+                (
+                  name === "Journey"
+                    ? path === "/"
+                    : path.split("/")[1] === name.toLowerCase()
+                )
+                  ? "page"
+                  : undefined
               }
               onClick={() => set(false)}
-              href={"/" + name.toLowerCase()}
+              href={name === "Journey" ? "/#intro" : "/" + name.toLowerCase()}
             >
               {name}
             </Link>

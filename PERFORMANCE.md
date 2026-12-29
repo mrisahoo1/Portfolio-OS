@@ -1,15 +1,15 @@
-# A Life in Motion · release review
+﻿# A Life in Motion · release review
 
 Windows Chromium, local production build, 29 December 2026.
 
-The homepage uses a separately loaded Three.js keyboard, articulated avatar and football. The career scene loads near the viewport. Hidden scenes pause drawing. Reading mode uses static renders. Homepage filters are stored in the URL.
+The homepage uses MJ, an animated SVG guide, alongside the Three.js journey. Narration uses browser voices on request. Highlight timing depends on word boundary events. MJ’s guided tour recorded first contentful paint of 328 ms desktop and 756 ms in a reduced-motion mobile viewport with 4× CPU throttling, 100 ms latency and 200,000 bytes/s download. Reading mode uses static renders. Homepage filters are stored in the URL.
 
 ## Browser checks
 
-- First contentful paint in one journey-suite run was 404 ms on desktop and 1,132 ms in a reduced-motion mobile viewport with 4× CPU throttling, 100 ms latency and 200,000 bytes/s download. A separate visible Chrome run measured 2,112 ms. These local observations do not measure WebGL readiness or deployed performance.
+- These local observations do not measure WebGL readiness or deployed performance.
 - Visually inspected 1440 × 900, 1920 × 1080, 1366 × 768, 1024 × 768, 390 × 844, 430 × 932 and 360 × 800. Used desktop Chrome viewport emulation. Physical phone performance and a sustained 60 FPS remain unverified.
 - The walkthrough covered pointer response, scrolling both ways, project navigation, back navigation, gallery filters, chapter selection, leadership, recognition, the fallback and mobile controls. The reader suite checked the four HTML readers and PDF links.
-- The secondary route suite covered 13 pages and 56 internal links with no reported issues after fixing the recognition letter contrast. Automated axe checks cover serious and critical findings on tested states. They cannot certify full accessibility.
+- The secondary route suite covered 14 pages and 59 internal links with no reported issues after fixing the recognition letter contrast. Automated axe checks cover serious and critical findings on tested states. They cannot certify full accessibility.
 - The original published portfolio and all seven primary reference URLs were opened in Chrome. Awwwards loads more results dynamically. The Prezi embed and Phiboux onboarding limited the interaction review. The design uses original models and actual application screens.
 
 ## External evidence

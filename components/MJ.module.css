@@ -1,0 +1,141 @@
+﻿.mj {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 7px #10102322);
+}
+.head {
+  transform-origin: 160px 160px;
+  transform: rotate(var(--lean, -4deg));
+  transition: transform 0.32s ease-out;
+}
+.look {
+  transform: var(--look, translate(0));
+  transition: transform 0.2s ease-out;
+}
+.eyes,
+.shadow,
+.bar {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.eyes {
+  filter: drop-shadow(0 0 5px #42fbe868);
+}
+.wave {
+  transform-origin: 251px 225px;
+}
+.antenna {
+  transform-origin: 160px 56px;
+}
+.hand {
+  transform-origin: 95px 200px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hover {
+    animation: float 3.9s ease-in-out infinite;
+  }
+  .shadow {
+    animation: shadow 3.9s ease-in-out infinite;
+  }
+  .hand {
+    animation: swing 3.9s ease-in-out infinite;
+  }
+  .wave {
+    animation: wave 8s ease-in-out infinite;
+  }
+  .eyes {
+    animation: blink 5.7s linear infinite;
+  }
+  .beacon {
+    animation: light 1.6s ease-in-out infinite alternate;
+  }
+  .bar {
+    animation: talk 0.34s ease-in-out infinite alternate;
+  }
+  .mj[data-speaking="true"] .antenna {
+    animation: signal 0.8s ease-in-out infinite alternate;
+  }
+  .mj[data-speaking="true"] .hand {
+    animation: explain 2.2s ease-in-out infinite;
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes shadow {
+  50% {
+    transform: scaleX(0.78);
+    opacity: 0.5;
+  }
+}
+@keyframes swing {
+  50% {
+    transform: rotate(14deg);
+  }
+}
+@keyframes signal {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+@keyframes light {
+  to {
+    opacity: 0.38;
+  }
+}
+@keyframes talk {
+  from {
+    transform: scaleY(0.08);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes blink {
+  0%,
+  24%,
+  27%,
+  81%,
+  84%,
+  100% {
+    transform: scaleY(1);
+  }
+  25.5%,
+  82.5% {
+    transform: scaleY(0.09);
+  }
+}
+@keyframes wave {
+  0%,
+  8%,
+  16% {
+    transform: rotate(-17deg);
+  }
+  4%,
+  12%,
+  20%,
+  98% {
+    transform: rotate(15deg);
+  }
+  30%,
+  89% {
+    transform: translate(-16px, 4px) rotate(133deg);
+  }
+}
+@keyframes explain {
+  40% {
+    transform: rotate(39deg);
+  }
+  70% {
+    transform: rotate(24deg);
+  }
+}

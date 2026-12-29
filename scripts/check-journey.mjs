@@ -1,6 +1,7 @@
 import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdir, writeFile } from "node:fs/promises";
+import { tour } from "../data/host.ts";
 import { chapters } from "../data/journey.ts";
 const baseURL = process.env.PORTFOLIO_TEST_URL || "http://127.0.0.1:3210";
 const dir = "output/qa";
@@ -36,24 +37,17 @@ async function audit(page) {
 try {
   p.setDefaultTimeout(45000);
   await p.goto("/");
-  await p.locator('canvas[style*="opacity: 1"]').waitFor();
+  await p.locator(".ready canvas").waitFor();
   await shot("desktop");
   timing.desktop = await p.evaluate(() =>
     performance.getEntriesByType("paint").map((e) => [e.name, e.startTime]),
   );
   await audit(p);
-  await p.mouse.wheel(0, 640);
-  await expect(p.locator("[data-stop]").nth(1)).not.toHaveAttribute(
-    "inert",
-    "",
-  );
-  await p.mouse.wheel(0, 1100);
-  await expect(p.locator("[data-stop]").nth(2)).not.toHaveAttribute(
-    "inert",
-    "",
-  );
-  await p.locator("#work").scrollIntoViewIfNeeded();
-  await expect(p.locator("#work")).toBeInViewport();
+  await expect(p.locator("h1")).toContainText("MJ");
+  await p.mouse.wheel(0, 900);
+  await expect(p.locator("h1")).toHaveText(tour[0][0]);
+  await shot("childhood");
+  await p.goto("/projects");
   await button("Platforms").click();
   await expect(p.locator("#work article")).toHaveCount(2);
   await button("All").click();
@@ -63,13 +57,13 @@ try {
   await button("World overview").click();
   await shot("overview");
   await p.locator(".pin").nth(2).click();
-  await expect(p.locator("h1")).toHaveText("Finding my voice");
+  await expect(p.locator("h1")).toHaveText("Finding his voice");
   await p.locator(".ready canvas").waitFor();
   await shot("university");
   await button("Campus highlights").click();
-  await expect(p.locator(".chapter")).toContainText("Erasmus+");
+  await expect(p.locator("main section")).toContainText("Erasmus+");
   await button("TEDx stage").click();
-  await expect(p.locator(".chapter")).toContainText("Lead Curator");
+  await expect(p.locator("main section")).toContainText("Lead Curator");
   await button("World overview").click();
   await p.waitForTimeout(1400);
   await p.locator(".pin").nth(4).click();
@@ -88,20 +82,21 @@ try {
   await p.goBack();
   await expect(p.locator("h1")).toHaveText("Digital Library");
   await p.goForward();
-  await expect(p.locator("h1")).toHaveText("AI Shots & Tech Bytes");
+  await expect(p.locator("h1")).toHaveText("Behind the mic");
   for (let j = 7; j < chapters.length; j++) {
     await button("Next chapter").click();
-    await expect(p.locator("h1")).toHaveText(chapters[j].title);
+    await expect(p.locator("h1")).toHaveText(tour[j][0]);
     await shot(chapters[j].id);
   }
   await button("Replay journey").click();
+  await button("Start the journey").click();
   await button("Kick the ball").click();
   await expect(p.getByRole("status")).toContainText("moving object");
   await p.goto("/");
   await p.setViewportSize({ width: 390, height: 844 });
   await p.locator("canvas").first().waitFor();
   await shot("mobile");
-  await p.getByText("Explore my journey").click();
+  await p.getByText("Start the journey").click();
   await p.locator(".ready canvas").waitFor();
   await button("World overview").click();
   await p.locator(".pin").nth(4).click();
@@ -130,14 +125,14 @@ try {
   });
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   await f.goto("/");
-  await f.locator("#work").waitFor();
+  await f.locator("h1").waitFor();
   timing.mobile = await f.evaluate(() =>
     performance.getEntriesByType("paint").map((e) => [e.name, e.startTime]),
   );
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
   await f.goto("/journey#research");
   await expect(f.locator("canvas")).toHaveCount(0);
-  await expect(f.locator("h1")).toHaveText("Questions I keep asking");
+  await expect(f.locator("h1")).toHaveText("Questions he keeps asking");
   await audit(f);
   await f.emulateMedia({ reducedMotion: "no-preference" });
   await f.addInitScript(() => {
@@ -145,8 +140,10 @@ try {
   });
   await f.goto("/journey#momentum");
   await f.locator(".plain").waitFor();
-  await expect(f.locator("h1")).toHaveText("Behind the assistant");
-  await expect(f.locator('a[href="/experience#momentum"]')).toBeVisible();
+  await expect(f.locator("h1")).toHaveText("The data behind AI");
+  await expect(
+    f.locator('a[href="/experience#momentum"]').first(),
+  ).toBeVisible();
   await fallback.close();
 } finally {
   await browser.close();

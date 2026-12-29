@@ -6,6 +6,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 
 const baseURL = process.env.PORTFOLIO_TEST_URL || "http://127.0.0.1:3210";
 const pages = [
+  "/nano-epl",
   "/about",
   "/projects",
   "/research",
@@ -219,7 +220,11 @@ try {
   }
   for (const link of linked) {
     const [path, fragment] = link.split("#");
-    if(path==="/journey" && chapters.some(ch=>ch.id===fragment)) continue;
+    if (
+      (path === "/journey" || path === "/") &&
+      (fragment === "intro" || chapters.some((ch) => ch.id === fragment))
+    )
+      continue;
     if (!ids.has(path)) {
       const response = await context.request.get(path);
       if (!response.ok()) issue(link, response.status());

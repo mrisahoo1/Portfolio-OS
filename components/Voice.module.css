@@ -1,0 +1,30 @@
+.voice {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.95rem;
+  background: #191920;
+  color: #fff8ef;
+  border: 1px solid #ffffff4a;
+  border-radius: 999px;
+  font-size: 0.825rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.voice svg {
+  color: #ff907e;
+}
+
+.voice:disabled {
+  opacity: 1;
+  color: #d7d7de;
+  cursor: default;
+}
+
+.voice:focus-visible {
+  outline: 3px solid #ffad79;
+  outline-offset: 3px;
+}

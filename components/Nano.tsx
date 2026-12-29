@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import Image from "next/image";
 import { useState } from "react";
 import { Trophy } from "lucide-react";
@@ -28,18 +28,18 @@ export function Nano() {
     <section id="nano-epl" className={s.nano}>
       <div>
         <span className={s.label}>NIIT University · Neemrana · 2019</span>
-        <h2>
+        <h1>
           Nano EPL
           <br />
           <em>Winners.</em>
-        </h2>
+        </h1>
         <p>
           In my first year, eleven of us formed Healistic Technologies. We asked
           how a wristband could help someone monitor their health from home. Our
           answer was the <strong>Healistic H1</strong>, a wearable concept
           paired with a mobile app.
         </p>
-        <h3>My role as Workflow Manager</h3>
+        <h2>My role as Workflow Manager</h2>
         <p>
           I coordinated the sensor research. Each teammate investigated a sensor
           and shared their findings in our meetings. I made sure everyone

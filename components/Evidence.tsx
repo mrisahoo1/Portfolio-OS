@@ -1,0 +1,155 @@
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  BadgeCheck,
+  BookOpen,
+  Bot,
+  ChartColumn,
+  ClipboardList,
+  Database,
+  Eye,
+  FileSearch,
+  Globe,
+  GraduationCap,
+  MapPin,
+  Mic,
+  Network,
+  Play,
+  Radio,
+  Route,
+  Sparkles,
+  Wallet,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
+import { chapters, episodes } from "@/data/journey";
+import styles from "./Evidence.module.css";
+
+type Exhibit = [label: string, href: string, art: LucideIcon | string];
+const maintenance: Exhibit = [
+  "Maintenance Copilot",
+  "/projects#maintenance-copilot",
+  Wrench,
+];
+const library: Exhibit = [
+  "Digital Library",
+  "/projects#digital-library",
+  FileSearch,
+];
+const evidence: Exhibit[][] = [
+  [
+    ["Navi Mumbai", "/about#early-years", MapPin],
+    ["Meet Mrityunjay", "/about", "/work/rider.webp"],
+  ],
+  [
+    ["Football", "/about#early-years", "/images/scene-1.webp"],
+    ["Machine vision", "/research/humanoid-perception", Eye],
+  ],
+  [
+    ["Nano EPL win", chapters[2].href, "/work/h1.jpg"],
+    ["TEDx curator", "/about#early-years", Mic],
+    ["Coursework", "/about#education", GraduationCap],
+  ],
+  [
+    ["Assessment design", "/experience#mettl", ClipboardList],
+    ["Industry practice", "/about#education", BookOpen],
+  ],
+  [maintenance, library, ["Global teams", "/experience#international", Globe]],
+  [
+    library,
+    ["Retrieval skills", "/about#expertise", Database],
+    ["RAG Battle Arena", "/projects/rag-battle-arena", "/work/compare.webp"],
+  ],
+  [
+    ["Watch AI Shots", episodes[0].url, Play],
+    ["Tech Bytes", "/about#leadership", Radio],
+    ["Recognition", "/cv#leadership", BadgeCheck],
+  ],
+  [
+    ["Legal Graph-RAG", "/experience#latent", Network],
+    ["Semantic Kernel", "/about#expertise", Sparkles],
+  ],
+  [
+    ["Financial agents", "/experience#snapwork", Wallet],
+    ["Agent workflows", "/about#expertise", Route],
+  ],
+  [
+    ["AI assistant", "/experience#momentum", Bot],
+    ["Data engineering", "/about#expertise", ChartColumn],
+    ["Global teams", "/experience#international", Globe],
+  ],
+  [
+    [
+      "AI & learning",
+      "/research/productivity-learning",
+      "/studies/productivity-learning.webp",
+    ],
+    [
+      "Humanoid vision",
+      "/research/humanoid-perception",
+      "/studies/humanoid-perception.webp",
+    ],
+    [
+      "Quick commerce",
+      "/research/quick-commerce",
+      "/studies/quick-commerce.webp",
+    ],
+  ],
+  [
+    ["FruitLocal", "/projects/fruitlocal", "/work/fruitlocal.webp"],
+    ["RAG Battle Arena", "/projects/rag-battle-arena", "/work/rag.webp"],
+    ["Job Search Engine", "/projects/job-search-engine", "/work/job.webp"],
+    ["RupeeLens", "/projects/rupeelens", "/work/rupeelens.webp"],
+  ],
+  [
+    ["Case studies", "/research", "/studies/humanoid-perception.webp"],
+    ["Projects", "/projects", "/work/fruitlocal.webp"],
+    ["Experience", "/experience", "/images/scene-4.webp"],
+  ],
+];
+
+export default function Evidence({
+  index,
+  spoken,
+}: {
+  index: number;
+  spoken: string;
+}) {
+  const cues: Record<number, string[]> = {
+    2: ["Nano", "speakers"],
+    4: ["Maintenance"],
+    5: ["scanned", "trace"],
+    6: ["AI Shots", "Tech Bytes", "letter"],
+    7: ["relationships", "sustainability"],
+    8: ["spending", "compare"],
+    9: ["assistant", "data", "South Africa"],
+    10: ["learning", "robot", "shops"],
+    11: ["FruitLocal", "Battle", "job", "RupeeLens"],
+    12: ["study", "project", "timeline"],
+  };
+  const cue = (cues[index] ?? []).map((term) => spoken.indexOf(term));
+  const highlight = cue.indexOf(Math.max(0, ...cue));
+  return (
+    <nav key={index} aria-label="Chapter highlights" className={styles.row}>
+      {evidence[index]?.map(([title, href, Art], i) => (
+        <Link
+          className={styles.card}
+          data-current={highlight === i}
+          key={title}
+          href={href}
+        >
+          <span className={styles.art}>
+            {typeof Art === "string" ? (
+              <Image src={Art} alt="" width={200} height={100} unoptimized />
+            ) : (
+              <Art size={24} aria-hidden />
+            )}
+            <ArrowUpRight size={14} className={styles.arrow} aria-hidden />
+          </span>
+          <span className={styles.title}>{title}</span>
+        </Link>
+      ))}
+    </nav>
+  );
+}

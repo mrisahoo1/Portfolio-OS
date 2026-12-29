@@ -1,11 +1,11 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import "@fontsource-variable/manrope/index.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./globals.css";
 import { site } from "@/data/journey";
 import { Header } from "@/components/Header";
-const title = "Mrityunjay Sahoo — A Journey Through Curiosity";
+const title = "Mrityunjay Sahoo — A Life in Motion";
 const description =
   "Machine Learning Engineer working on data systems and intelligent agents. Explore production RAG for industrial and regulatory search at Volkswagen, independent projects and research.";
 export const metadata: Metadata = {

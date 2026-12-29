@@ -26,7 +26,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Set PORTFOLIO_TEST_URL to change the test origin. Screenshots, reports and the WebM walkthrough are generated in ignored output/qa. The homepage scrolls from the interactive keyboard into the project gallery and career timeline. The project screenshots in public/work come from the deployed RAG and job search apps and local builds of FruitLocal and RupeeLens. The first journey load is progressive. Use World overview to jump to a scene, the left and right arrows to move one stop, and Escape to close exhibits. Rendering quality includes a reading option. Quick review is available independently at /about. The printable CV is /cv.
+Set PORTFOLIO_TEST_URL to change the test origin. Screenshots, reports and the WebM walkthrough are generated in ignored output/qa. The homepage is a single guided tour. MJ introduces each chapter with visible text and optional speech synthesis. Update the narration in data/host.ts, scene data in data/journey.ts and the linked cards in components/Evidence.tsx. /journey redirects to / and the browser retains chapter fragments. The Nano EPL archive is at /nano-epl. The project screenshots in public/work come from the deployed RAG and job search apps and local builds of FruitLocal and RupeeLens. The first journey load is progressive. Use World overview to jump to a scene, the left and right arrows to move one stop, and Escape to close exhibits. Rendering quality includes a reading option. Quick review is available independently at /about. The printable CV is /cv.
 
 ## Update content
 
