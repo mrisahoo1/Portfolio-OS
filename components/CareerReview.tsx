@@ -56,6 +56,7 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
       {!printable && (
         <details open className={css.intro} id="early-years">
           <summary>Before engineering · Navi Mumbai to Neemrana</summary>
+          <Link href="/#nano-epl">Nano EPL 2019 · Winning project ↗</Link>
           <p>
             My story began in 2001 in Kharghar, Navi Mumbai. I love football and
             the conversations that start around a game. These days the same

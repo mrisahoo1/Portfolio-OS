@@ -55,21 +55,34 @@ export default async function Project(route: Route) {
       </div>
       {project.slug === "fruitlocal" && <EditionLinks slug="fruitlocal" />}
       <figure className="appCapture">
-        <Image
-          unoptimized
-          className={styles.screen}
-          src={"/work/" + project.image}
-          width={1366}
-          height={860}
-          alt={project.title + " application interface"}
-        />
+        {["fruitlocal", "rupeelens"].includes(project.slug) ? (
+          <video
+            aria-label={project.title + " demo with synthetic data"}
+            controls
+            playsInline
+            muted
+            preload="none"
+            poster={"/work/" + project.image}
+            className={styles.screen}
+            src={"/work/" + project.slug + ".webm"}
+          />
+        ) : (
+          <Image
+            unoptimized
+            className={styles.screen}
+            src={"/work/" + project.image}
+            width={1366}
+            height={860}
+            alt={project.title + " application interface"}
+          />
+        )}
         <figcaption>
           {project.slug === "fruitlocal"
             ? "Local prototype · Simulated payments · No verified merchant pilot"
             : project.slug === "rag-battle-arena"
               ? "Retrieval comparison in demo mode · Illustrative scores"
               : project.slug === "rupeelens"
-                ? "Local sign-in screen · File imports only"
+                ? "Synthetic spending data · Dashboard, transactions, insights and budgets"
                 : "Public search workspace"}
         </figcaption>
       </figure>

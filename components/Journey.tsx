@@ -316,7 +316,12 @@ export default function Journey() {
                     className={index > 2 ? "button maincta" : ""}
                     href={c.href}
                   >
-                    {index < 3 ? "Read more" : c.action} ↗
+                    {index === 2
+                      ? "Nano EPL win"
+                      : index < 3
+                        ? "Read more"
+                        : c.action}{" "}
+                    ↗
                   </Link>
                 )}
               </div>

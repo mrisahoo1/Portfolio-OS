@@ -10,6 +10,43 @@ import s from "./Portfolio.module.css";
 export function Board() {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
+    const root = canvas.current!.closest("section")!;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const panels = [...root.querySelectorAll<HTMLElement>("[data-stop]")];
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const range = root.offsetHeight - root.firstElementChild!.clientHeight;
+      const p =
+        motion.matches || range < 20
+          ? 0
+          : Math.min(
+              2,
+              Math.max(0, (-root.getBoundingClientRect().top / range) * 2.36),
+            );
+      const ease = (n: number) => {
+        const x = Math.max(0, Math.min(1, (n - 0.08) / 0.78));
+        return x * x * (3 - 2 * x);
+      };
+      const a = ease(p),
+        b = ease(p - 1);
+      root.style.setProperty("--a", String(a));
+      root.style.setProperty("--b", String(b));
+      root.style.setProperty("--track", String(p));
+      canvas
+        .current!.parentElement!.querySelectorAll("a")
+        .forEach((a) => (a.inert = p > 0.5));
+      panels.forEach((panel, i) => {
+        panel.inert = i !== Math.round(p);
+      });
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    update();
+    window.addEventListener("scroll", schedule);
+    window.addEventListener("resize", schedule);
+    motion.addEventListener("change", schedule);
     let cancelled = false,
       stop: (() => void) | undefined;
     import("./world/flight")
@@ -18,6 +55,10 @@ export function Board() {
       })
       .catch(() => {});
     return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      motion.removeEventListener("change", schedule);
+      cancelAnimationFrame(frame);
       cancelled = true;
       stop?.();
     };

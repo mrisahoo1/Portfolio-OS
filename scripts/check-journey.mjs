@@ -1,4 +1,4 @@
-﻿import { chromium, expect } from "@playwright/test";
+import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdir, writeFile } from "node:fs/promises";
 import { chapters } from "../data/journey.ts";
@@ -43,6 +43,16 @@ try {
   );
   await audit(p);
   await p.mouse.wheel(0, 640);
+  await expect(p.locator("[data-stop]").nth(1)).not.toHaveAttribute(
+    "inert",
+    "",
+  );
+  await p.mouse.wheel(0, 1100);
+  await expect(p.locator("[data-stop]").nth(2)).not.toHaveAttribute(
+    "inert",
+    "",
+  );
+  await p.locator("#work").scrollIntoViewIfNeeded();
   await expect(p.locator("#work")).toBeInViewport();
   await button("Platforms").click();
   await expect(p.locator("#work article")).toHaveCount(2);

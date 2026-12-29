@@ -1,4 +1,4 @@
-﻿# A Life in Motion · release review
+# A Life in Motion · release review
 
 Windows Chromium, local production build, 29 December 2026.
 
@@ -16,6 +16,6 @@ The homepage uses a separately loaded Three.js keyboard, articulated avatar and 
 
 The four linked GitHub project repositories, profile, DealSignal Radar, two live app URLs, MathDial, PMLR and AI Shots post returned HTTP 200. The LinkedIn profile returned 999 to automated requests. These checks do not establish ongoing availability or authenticated access.
 
-FruitLocal and RupeeLens captures use locally rendered public UI. The inventory service and demo dashboard were unavailable during capture. RAG Battle Arena includes a genuine comparison screen. The job tool shows its public workspace. A full transaction recording, private employer screens, family correspondence and award scans are excluded. The CV PDF is generated from the public page. The private master CV is excluded.
+FruitLocal and RupeeLens captures use locally rendered public UI. The recordings use fresh, isolated SQLite demo data. FruitLocal shows catalogue and item details. RupeeLens shows spending, transactions, insights and budgets. RAG Battle Arena includes a genuine comparison screen. The job tool shows its public workspace. Payment completion, private employer screens, family correspondence and award scans are excluded. The Nano EPL section uses original team renders, the app design, the S9 workflow role description and the award wording. The CV PDF is generated from the public page. The private master CV is excluded.
 
 The ignored output/qa directory contains screenshots, walkthrough.webm, journey.json, links.json, v3.json, readers.json and secondary-pages.json. See README.md for local testing and deployment.

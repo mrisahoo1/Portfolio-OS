@@ -469,3 +469,279 @@
     border-width: 2px;
   }
 }
+.band,
+.reel {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 690px) and (min-width: 900px),
+  (prefers-reduced-motion: no-preference) and (min-height: 790px) and (max-width: 600px) {
+  .sky {
+    height: 335svh;
+    --a: 0;
+    --b: 0;
+    --track: 0;
+  }
+  .hero {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #142d28, #081916);
+    opacity: var(--a);
+    z-index: -2;
+  }
+  .hero:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #101119;
+    opacity: var(--b);
+    z-index: -1;
+  }
+  .copy {
+    opacity: calc(1 - var(--a) * 1.32);
+    transform: translateY(calc(-35vh * var(--a))) rotate(calc(-9deg * var(--a)));
+  }
+  .flight {
+    z-index: 3;
+    transform: translate(calc(-13vw * var(--a)), calc(29vh * var(--a)))
+      scale(calc(1 - 0.62 * var(--a)));
+    pointer-events: none;
+  }
+  .flight canvas,
+  .flight .product {
+    pointer-events: auto;
+  }
+  .flight .product,
+  .flight .sun {
+    opacity: calc(1 - var(--a) * 1.8);
+  }
+  .flight .product {
+    visibility: visible;
+  }
+  .sky:has(.copy[inert]) .flight .product {
+    visibility: hidden;
+  }
+  .band {
+    display: block;
+    position: absolute;
+    top: 39%;
+    left: 0;
+    white-space: nowrap;
+    font-size: 10vw;
+    font-weight: 800;
+    letter-spacing: -0.065em;
+    transform: translateX(calc(-135vw * var(--track))) rotate(-6deg);
+    opacity: calc(var(--a) * 0.075);
+    color: white;
+    pointer-events: none;
+  }
+  .reel {
+    position: absolute;
+    inset: 90px 6vw 8vh;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 39% 57%;
+    gap: 4%;
+    color: #fffbeb;
+    opacity: calc(var(--a) - var(--b));
+    --shift: calc(1 - var(--a) - var(--b));
+    transform: translateY(calc(70vh * var(--shift)));
+  }
+  .reel:last-child {
+    opacity: var(--b);
+    --shift: calc(1 - var(--b));
+  }
+  .reel h2 {
+    font-size: clamp(44px, 5.6vw, 110px);
+    letter-spacing: -0.062em;
+    line-height: 1;
+  }
+  .reel p {
+    font-size: clamp(15px, 1.2vw, 20px);
+    max-width: 36ch;
+  }
+  .reel a {
+    font-weight: 750;
+    color: #ffd199;
+  }
+  .monitor {
+    transform: perspective(1100px) rotateY(calc(-15deg + 36deg * var(--shift)))
+      rotateX(calc(35deg * var(--shift))) rotateZ(-3deg);
+    transition: scale 0.35s;
+  }
+  .monitor:hover {
+    scale: 1.05;
+  }
+  .monitor img {
+    width: 100%;
+    display: block;
+    height: auto;
+    border-radius: 16px;
+    border: 6px solid #302f30;
+    box-shadow:
+      4px 7px #78726b,
+      0 40px 90px #0007;
+  }
+  .reel:last-child .monitor {
+    transform: perspective(1100px) rotateY(calc(10deg - 40deg * var(--shift)))
+      rotateZ(3deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 790px) and (max-width: 600px) {
+  .reel {
+    grid-template-columns: 100%;
+    align-content: center;
+    gap: 6vh;
+    inset: 80px 7vw 10vh;
+  }
+  .reel h2 {
+    font-size: 12vw;
+  }
+  .reel p {
+    margin: 1em 0;
+  }
+  .flight {
+    transform: translate(calc(-32vw * var(--a)), calc(17vh * var(--a)))
+      scale(calc(1 - 0.66 * var(--a)));
+  }
+}
+.nano {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6vw;
+  background: #e7ecd9;
+  color: #192723;
+  padding: 8vw var(--edge);
+}
+.nano h2 {
+  font-size: clamp(54px, 7.5vw, 146px);
+}
+.nano h2 em {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  color: #9f3228;
+}
+.nano p {
+  font-size: clamp(16px, 1.23vw, 21px);
+  max-width: 56ch;
+  margin: 1em 0;
+}
+.nano figure {
+  margin: 1.35em 0;
+  line-height: 1.55;
+}
+.nano figure div {
+  aspect-ratio: 1.6;
+  position: relative;
+  background: #272c43;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 1.2rem;
+}
+.nano figure img {
+  object-fit: contain;
+}
+.nano small {
+  font-weight: 650;
+}
+.nano button{color:white}
+.nano button[aria-pressed="true"] {
+  background: #9f3228;
+  color: white;
+}
+.award {
+  display: flex;
+  gap: 18px;
+  border-top: 1px solid #19272355;
+  padding-top: 1.5em;
+  margin-top: 2em;
+}
+.award svg {
+  flex: none;
+  color: #9f3228;
+}
+.award p {
+  font-size: 15px;
+}
+@media (max-width: 850px) {
+  .nano {
+    grid-template-columns: 1fr;
+    padding-block: 72px;
+  }
+  .nano .filters button {
+    padding: 10px 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero:focus-within .spark {display:none}
+  .spark {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+    background: #141317;
+    animation: openIris 1.22s cubic-bezier(0.72, 0, 0.21, 1) forwards;
+  }
+  .spark:after {
+    content: "";
+    display: block;
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ff493d;
+    left: calc(50% - 9px);
+    top: 50%;
+    animation: drop 0.92s forwards;
+  }
+  @keyframes drop {
+    0% {
+      transform: translateY(-18vh);
+    }
+    35% {
+      transform: scale(1.4, 0.65);
+    }
+    58% {
+      transform: translateY(-6vh);
+    }
+    78% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(5);
+    }
+  }
+  @keyframes openIris {
+    0%,
+    58% {
+      clip-path: circle(150%);
+    }
+    75% {
+      clip-path: circle(14px);
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      clip-path: circle(0px);
+      visibility: hidden;
+    }
+  }
+  .nano figure div {
+    animation: show 0.45s both;
+  }
+}
+@media (max-width: 600px) {
+  .social {
+    gap: 8px 12px;
+    font-size: 12px;
+  }
+}

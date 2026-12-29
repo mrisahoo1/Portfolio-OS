@@ -522,7 +522,8 @@ export function start(
     target
       .copy(focus)
       .add(new T.Vector3(campusX, 1.12, state.letter ? 1.43 : 0));
-    const travelLift = 1 + 0.38 * Math.sin(frac * Math.PI);
+    const crossing = Math.sin(frac * Math.PI) ** 2;
+    const travelLift = 1 + 0.28 * crossing;
     const dist =
       travelLift *
       ((state.centered
@@ -555,6 +556,10 @@ export function start(
     );
     camera.position.copy(eye);
     camera.lookAt(target);
+    if (!state.still)
+      camera.rotateZ(
+        0.042 * Math.sin(position * Math.PI) * crossing * (1 - map),
+      );
     camera.setViewOffset(
       width,
       height,

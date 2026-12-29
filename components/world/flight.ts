@@ -144,7 +144,8 @@ export function fly(canvas: HTMLCanvasElement) {
     visible = entry.isIntersecting;
   });
   observer.observe(canvas);
-  let last = -1;
+  let previousTime = 0,
+    last = -1;
   function draw(now: number) {
     frame = requestAnimationFrame(draw);
     if (!visible || !person) return;
@@ -152,9 +153,14 @@ export function fly(canvas: HTMLCanvasElement) {
       t = quiet ? 0 : now / 1000;
     if (quiet && last === canvas.width + canvas.height) return;
     last = quiet ? canvas.width + canvas.height : -1;
-    x += ((quiet ? 0 : dx) - x) * 0.08;
-    y += ((quiet ? 0 : dy) - y) * 0.08;
-    const scroll = quiet ? 0 : Math.min(1, scrollY / innerHeight),
+    const damping = 1 - Math.exp(-Math.min(100, now - previousTime) * 0.006);
+    previousTime = now;
+    x += ((quiet ? 0 : dx) - x) * damping;
+    y += ((quiet ? 0 : dy) - y) * damping;
+    const track = Number(
+      display.closest("section")?.style.getPropertyValue("--track") || 0,
+    );
+    const scroll = quiet ? 0 : Math.sin(track * Math.PI),
       hop = quiet
         ? 0
         : Math.sin(Math.PI * Math.min(1, Math.max(0, (now - jump) / 870)));
@@ -168,7 +174,7 @@ export function fly(canvas: HTMLCanvasElement) {
     prev = scroll;
     craft.rotation.set(
       0.105 - y * 0.095 + scroll * 0.4,
-      -0.38 + x * 0.105 + scroll * 2.1 + selected * 0.17,
+      -0.38 + x * 0.105 + scroll * 0.56 + selected * 0.17,
       -0.11 + x * 0.09 + velocity * 3 + 0.04 * Math.sin(t * 1.8) + hop * 0.26,
     );
     craft.position.set(
@@ -176,7 +182,8 @@ export function fly(canvas: HTMLCanvasElement) {
       0.05 + 0.13 * Math.sin(t * 2) + hop * 0.37 + scroll * 0.68,
       0,
     );
-    person.position.y = 0.14 + hop * 0.46;
+    person.position.y = 0.14;
+    person.getObjectByName("leg1")!.rotation.set(-hop * 0.48, 0, hop * 0.38);
     person.rotation.y = 0.15 + x * 0.18;
     person
       .getObjectByName("head")!
@@ -190,9 +197,10 @@ export function fly(canvas: HTMLCanvasElement) {
         s *
         (s === 1
           ? 0.39 +
+            Math.max(0, selected) * 0.78 +
             1.74 * Math.pow(0.5 + 0.5 * Math.cos(t * 0.92), 4) +
             0.11 * Math.sin(t * 4)
-          : 0.48 + hop);
+          : 0.48 + hop + Math.max(0, -selected) * 0.96);
       person.getObjectByName("eye" + s)!.scale.y = t % 4 > 3.87 ? 0.1 : 1;
     }
     keys.forEach(
@@ -200,8 +208,8 @@ export function fly(canvas: HTMLCanvasElement) {
         (k.position.y =
           0.035 - 0.065 * Math.pow(Math.max(0, Math.sin(t * 4 - i * 0.6)), 8)),
     );
-    const distance = 0.91 + scroll * 1.08 + 0.17 * Math.sin(t * 1.4);
-    football.position.set(distance, 0.48 + hop * 0.83, 0.52);
+    const distance = 1.13 + scroll * 0.39 + 0.17 * Math.sin(t * 1.4);
+    football.position.set(distance, 0.48 + hop * hop * 0.94, 0.52);
     football.rotation.z = -distance / 0.34 - hop * 2;
     person.getObjectByName("torso")!.scale.y = 1 + Math.sin(t * 2.4) * 0.009;
     person.rotation.z = 0.025 * Math.sin(t * 1.2) + selected * 0.05;
