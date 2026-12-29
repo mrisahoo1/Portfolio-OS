@@ -117,6 +117,7 @@ export default function Journey() {
       );
     };
     setup();
+    const journeyPath = location.pathname;
     let active = -1;
     function sync() {
       const id = location.hash.slice(1),
@@ -142,6 +143,8 @@ export default function Journey() {
       map(id === "overview");
     }
     function scroll() {
+      // Next can scroll the destination before this listener is removed.
+      if (location.pathname !== journeyPath) return;
       const offset = Math.min(
         last,
         Math.max(-1, window.scrollY / innerHeight - 1),
