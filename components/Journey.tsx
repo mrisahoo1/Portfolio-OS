@@ -64,7 +64,9 @@ export default function Journey() {
       ? "Mrityunjay Sahoo"
       : index === 2 && campus === 2
         ? "TEDx curator"
-        : tour[index][0],
+        : index === 2 && !campus && cue === 0
+          ? "B.Tech at NIIT University"
+          : tour[index][0],
     speech = intro
       ? welcome
       : index === 2 && campus

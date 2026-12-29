@@ -200,7 +200,9 @@ export default function Evidence({
     ],
   };
   if (features[index]) {
-    const active = index === 2 && campus ? 2 : step;
+    // The university introduction precedes the three Nano EPL cues.
+    const active =
+      index === 2 ? (campus ? 2 : Math.max(0, Math.min(2, cue - 1))) : step;
     const [name, detail, url, photo] = features[index][active];
     if (index === 2 && campus === 2)
       return (
