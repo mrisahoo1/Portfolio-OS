@@ -6,8 +6,8 @@ export const tour = [
     "That’s Mrityunjay, a little before he built me. His story starts in 2001 in Kharghar, Navi Mumbai. See the football? That’s going to stick around.",
   ],
   [
-    "Eyes on the ball",
-    "He loves football. Here’s a question he likes to ask. When a player blocks your view of the ball, you still know where to look. How would you teach a robot to do that?",
+    "Leading Kanishka House",
+    "Mrityunjay studied here from nursery through Class XII. He was elected House Captain in Class XI. On 18 April 2026, he returned for the school’s second alumni meet and was elected Vice President of its newly formed Alumni Association.",
   ],
   [
     "Nano EPL winners",

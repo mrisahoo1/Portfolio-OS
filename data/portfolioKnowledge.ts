@@ -48,6 +48,13 @@ export const portfolioKnowledge = [
     source: "/experience#international",
   },
   {
+    prompt:
+      "What leadership roles did Mrityunjay hold at Bal Bharati Public School in Kharghar?",
+    response:
+      "He served Kanishka House as Assistant Discipline Captain in Class IX, Assistant House Captain in Class X and House Captain in Class XI. On 18 April 2026 he was elected Vice President of the founding Executive Committee of the school’s Alumni Association.",
+    source: "/about#school",
+  },
+  {
     prompt: "What are his research interests and career goals?",
     response:
       "He wants to pursue advanced study in AI and data engineering and investigate intelligent agents, language technologies, computer vision and robotics. His long-term goal is to develop trustworthy systems for practical problems with international teams.",

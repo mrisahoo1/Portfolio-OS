@@ -12,11 +12,11 @@ export const chapters = [
   [
     "school",
     "School years",
-    "Navi Mumbai",
-    "On the pitch",
-    "I love football. Following a ball through a crowd is easy to take for granted. How would a machine keep track of it?",
+    "Bal Bharati Public School · Kharghar, Navi Mumbai",
+    "Leading Kanishka House",
+    "I went from Kanishka House Captain to Vice President of my school’s first Alumni Association.",
     "Kick the ball",
-    "/research/humanoid-perception",
+    "/about#school",
   ],
   [
     "university",

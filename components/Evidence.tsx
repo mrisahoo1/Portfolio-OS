@@ -8,7 +8,7 @@ import {
   ChartColumn,
   ClipboardList,
   Database,
-  Eye,
+  Trophy,
   FileSearch,
   Globe,
   GraduationCap,
@@ -44,7 +44,8 @@ const evidence: Exhibit[][] = [
   ],
   [
     ["Football", "/about#early-years", "/images/scene-1.webp"],
-    ["Machine vision", "/research/humanoid-perception", Eye],
+    ["Kanishka House", "/about#school", Trophy],
+    ["Vice President", "/about#alumni", "/work/alumni-2026.webp"],
   ],
   [
     ["Nano EPL win", chapters[2].href, "/work/nano-band-thumb.webp"],
@@ -121,6 +122,7 @@ export default function Evidence({
   campus: number;
 }) {
   const cues: Record<number, string[]> = {
+    1: ["football", "Kanishka", "alumni"],
     2: ["Nano", "speakers"],
     4: ["Maintenance"],
     5: ["scanned", "trace"],

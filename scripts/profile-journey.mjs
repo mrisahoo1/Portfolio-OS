@@ -52,7 +52,7 @@ try {
     console.log(width, result.fps, result.gpu);
     await page.mouse.move(width / 2, height / 2);
     await page.mouse.wheel(0, height);
-    await expect(page.locator("h1")).toHaveText("On the pitch", {
+    await expect(page.locator("h1")).toHaveText("Leading Kanishka House", {
       timeout: 12000,
     });
     await page.mouse.wheel(0, -height);
@@ -68,7 +68,7 @@ try {
     );
     await page.locator(".plain").waitFor();
     await page.getByRole("button", { name: "Next chapter" }).click();
-    await expect(page.locator("h1")).toHaveText("On the pitch");
+    await expect(page.locator("h1")).toHaveText("Leading Kanishka House");
     await page.close();
   }
 } finally {

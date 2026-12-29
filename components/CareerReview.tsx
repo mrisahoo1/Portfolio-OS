@@ -24,6 +24,56 @@ export function ContactLinks() {
   );
 }
 
+function SchoolLeadership() {
+  return (
+    <section className={css.school} id="school">
+      <div>
+        <p className="eyebrow">
+          Bal Bharati Public School · Kharghar, Navi Mumbai
+        </p>
+        <h2>From House Captain to Vice President</h2>
+        <p>
+          I joined Bal Bharati in nursery and stayed through Class XII, taking
+          both my Class X and XII board exams under the Central Board of
+          Secondary Education (CBSE).
+        </p>
+        <h3>Kanishka House</h3>
+        <ol>
+          {[
+            "Assistant Discipline Captain",
+            "Assistant House Captain",
+            "House Captain",
+          ].map((role, i) => (
+            <li key={role}>
+              <span>Class {["IX", "X", "XI"][i]}</span>
+              {role}
+            </li>
+          ))}
+        </ol>
+      </div>
+      <figure id="alumni">
+        <Image
+          width={1100}
+          height={544}
+          src="/work/alumni-2026.webp"
+          alt="Group photograph from Bal Bharati Public School’s 2026 Alumni Meet"
+          unoptimized
+        />
+        <figcaption>
+          <strong>18 April 2026 · Alumni Meet</strong>
+          <p>
+            I returned to school for our second alumni meet. That evening, we
+            formed the school’s first Alumni Association, and I was elected Vice
+            President of its founding Executive Committee.
+          </p>
+          <a href="/Alumni-Meet-2026.pdf" target="_blank" rel="noreferrer">
+            Read the school circular (PDF) ↗
+          </a>
+        </figcaption>
+      </figure>
+    </section>
+  );
+}
 export function CareerReview({ printable = false }: { printable?: boolean }) {
   return (
     <main className={"page " + css.review}>
@@ -90,6 +140,7 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
           </Link>
         </div>
       )}
+      {!printable && <SchoolLeadership />}
       {!printable && (
         <details open className={css.intro} id="early-years">
           <summary>Before engineering · Navi Mumbai to Neemrana</summary>
@@ -144,6 +195,13 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
         <p>
           <b>Coursework</b> · {education.coursework.join(", ")}.
         </p>
+        {printable && (
+          <p>
+            <b>Bal Bharati Public School, Kharghar, Navi Mumbai</b> · Nursery to
+            Class XII · CBSE Class X and XII board examinations.{" "}
+            <Link href="/about#school">Kanishka House Captain, Class XI ↗</Link>
+          </p>
+        )}
       </section>
       <section id="expertise">
         <h2>Technical expertise</h2>
@@ -192,6 +250,15 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
       ))}
       <section id="leadership">
         <h2>Leadership & recognition</h2>
+        <p>
+          <b>Vice President · Founding Executive Committee</b>
+          <br />
+          Bal Bharati Public School Alumni Association, Navi Mumbai · Elected 18
+          April 2026.{" "}
+          <a href="/Alumni-Meet-2026.pdf" target="_blank" rel="noreferrer">
+            School circular (PDF) ↗
+          </a>
+        </p>
         <p>
           At Volkswagen I co-led AI Shots with the AI Centre of Excellence team.
           In the first episode, I presented how AI evolved from rule-based
