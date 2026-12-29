@@ -13,6 +13,9 @@ export type Frame = {
   letter: boolean;
   light: boolean;
   still: boolean;
+  centered?: boolean;
+  campus?: number;
+  paused?: boolean;
 };
 const points = chapters.map(
   (_, i) =>
@@ -154,6 +157,16 @@ export function start(
       }),
     ),
   );
+  const moving = stages.map(() => [] as T.Object3D[]);
+  const cursor = new T.Vector2(),
+    aim = new T.Vector2();
+  function pan(e: PointerEvent) {
+    aim.set(
+      (e.clientX / window.innerWidth) * 2 - 1,
+      (e.clientY / window.innerHeight) * 2 - 1,
+    );
+  }
+  window.addEventListener("pointermove", pan);
   function build(i: number) {
     const stage = stages[i],
       id = chapters[i].id;
@@ -279,7 +292,13 @@ export function start(
       cyl(stage, -0xffd17c, x, 1.55, z, 0.113, 0.284, 0.15, 6);
       cyl(stage, ink, x, 1.755, z, 0.227, 0.173, 0.028, 6);
     }
+    stage.traverse((node) => {
+      if (node.name) moving[i].push(node);
+    });
+    const parents = moving[i].map((node) => node.parent!);
+    moving[i].forEach((node) => node.removeFromParent());
     k.batch(stage);
+    moving[i].forEach((node, n) => parents[n].add(node));
   }
   const shadow = ball(scene, 0x211a2c, 0, 0, 0, 0.53, 0.012, 0.36);
   shadow.material = new T.MeshBasicMaterial({
@@ -329,11 +348,13 @@ export function start(
   const target = new T.Vector3(),
     eye = new T.Vector3(),
     mapTarget = new T.Vector3(25, 0, -14);
+  let campusX = 0;
   function draw(now: number) {
     if (stopped) return;
     frame = requestAnimationFrame(draw);
     const state = read(),
       mobile = width < 760 && window.innerHeight > window.innerWidth;
+    if (state.paused) return;
     if (state.overview && mapRendered) return;
     if (!state.overview) mapRendered = false;
     const delta = Math.min(0.45, (now - last) / 1000);
@@ -414,12 +435,23 @@ export function start(
     const kick = state.kick ? Math.min(1, (now - state.kick) / 1400) : 1;
     const bounce = Math.sin(kick * Math.PI);
     const joint = (name: string) => rig.getObjectByName(name);
+    if (!state.still) cursor.lerp(aim, dt);
+    moving[i].forEach((obj, n) => {
+      if (obj.name === "meter")
+        obj.scale.y = 0.57 + 0.44 * Math.sin(t * 7 + n * 2);
+      if (obj.name === "cup") obj.position.y = 2.54 + 0.12 * Math.sin(t * 3);
+      if (obj.name === "robot")
+        obj.rotation.z = -0.135 * (1 + Math.sin(t * 2 + n * 2));
+      if (obj.name === "page")
+        obj.rotation.z =
+          0.28 + 2.44 * Math.pow(0.5 + 0.5 * Math.sin(t * 1.8), 3);
+    });
     const torso = joint("torso"),
       head = joint("head");
     if (torso && head) {
       torso.scale.y = 1 + Math.sin(t * 2.7) * 0.015;
-      head.rotation.y = Math.sin(t * 1.5) * 0.19;
-      head.rotation.x = Math.cos(t * 1.25) * 0.05;
+      head.rotation.y = Math.sin(t * 1.5) * 0.19 + cursor.x * 0.45;
+      head.rotation.x = Math.cos(t * 1.25) * 0.05 + cursor.y * 0.23;
       for (const s of [-1, 1]) {
         joint("eye" + s)!.scale.y = blink;
         joint("leg" + s)!.rotation.x =
@@ -461,7 +493,7 @@ export function start(
     page.rotation.z = Math.PI * bookTurn;
     hinge.scale.setScalar(2.8 * Math.sin(Math.PI * bookTurn));
     avatar.scale.setScalar(age === 0 ? 1.23 : 1);
-    ballObj.visible = i < 3;
+    ballObj.visible = i < 3 || i === 12;
     ballObj.position
       .copy(avatar.position)
       .add(
@@ -471,7 +503,7 @@ export function start(
           0.33 + bounce * 0.43,
         ),
       );
-    ballObj.rotation.z = -bounce * 7;
+    ballObj.rotation.z = -bounce * 7 - position * 24;
     mail.visible = i === 6;
     mail.position.lerp(
       avatar.position
@@ -484,18 +516,35 @@ export function start(
       dt,
     );
     mail.rotation.y = 0.37;
-    target.copy(focus).add(new T.Vector3(0, 1.12, state.letter ? 1.43 : 0));
+    campusX +=
+      ((state.campus === 1 ? -1.2 : state.campus === 2 ? 1.74 : 0) - campusX) *
+      dt;
+    target
+      .copy(focus)
+      .add(new T.Vector3(campusX, 1.12, state.letter ? 1.43 : 0));
     const travelLift = 1 + 0.38 * Math.sin(frac * Math.PI);
     const dist =
       travelLift *
-      ((mobile
-        ? Math.max(15, 19.7 / camera.aspect)
-        : Math.max(19.45, 32 / camera.aspect)) /
+      ((state.centered
+        ? Math.max(17, 17 / camera.aspect)
+        : mobile
+          ? Math.max(15, 19.7 / camera.aspect)
+          : Math.max(19.45, 32 / camera.aspect)) /
         zoom) *
       (1 + (state.still ? 0 : 0.13 * Math.exp(-elapsed * 2.8)));
     eye
       .copy(target)
-      .add(new T.Vector3(0.345, 0.385, 0.856).normalize().multiplyScalar(dist));
+      .add(
+        new T.Vector3(
+          0.345 +
+            (slow > 50 ? 0 : cursor.x * 0.28) +
+            Math.sin(position * 2) * 0.21,
+          0.385 + (slow > 50 ? 0 : cursor.y * 0.13),
+          0.856,
+        )
+          .normalize()
+          .multiplyScalar(dist),
+      );
     target.lerp(mapTarget, map);
     const overviewHeight = Math.max(41, 76 / camera.aspect);
     eye.lerp(
@@ -509,7 +558,7 @@ export function start(
     camera.setViewOffset(
       width,
       height,
-      -width * (mobile ? 0 : 0.214) * (1 - map),
+      -width * (mobile || state.centered ? 0 : 0.214) * (1 - map),
       height * (mobile ? 0.015 : 0.022),
       width,
       height,
@@ -530,7 +579,7 @@ export function start(
       state.zoom === 1 &&
       Math.abs(zoom - 1) < 0.0001 &&
       (elapsed > 1.8 || state.still);
-    if (slow > 50 && stationary) {
+    if (slow > 50 && stationary && !moving[i].length) {
       if (cachedStage !== i) {
         scenery.setSize(canvas.width, canvas.height);
         const foreground = [avatar, ballObj, shadow, mail, particles];
@@ -559,6 +608,7 @@ export function start(
   draw(performance.now());
   return () => {
     stopped = true;
+    window.removeEventListener("pointermove", pan);
     cancelAnimationFrame(frame);
     canvas.removeEventListener("click", pickLetter, true);
     observer.disconnect();

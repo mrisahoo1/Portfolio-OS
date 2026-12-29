@@ -54,7 +54,7 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
       </div>
 
       {!printable && (
-        <details className={css.intro} id="early-years">
+        <details open className={css.intro} id="early-years">
           <summary>Before engineering · Navi Mumbai to Neemrana</summary>
           <p>
             My story began in 2001 in Kharghar, Navi Mumbai. I love football and

@@ -90,7 +90,7 @@ export function neighbourhood(stage: Parent, k: Kit, index: number) {
     for (let i = 0; i < 4; i++)
       cyl(stage, cream, -2.09 + i * 0.58, 1, -0.39, 0.097, 1.9);
     box(stage, cream, -1.23, 2, -0.43, 2.47, 0.17, 0.66);
-    cyl(stage, gold, -1.2, 2.42, -0.38, 0.29, 0.48, 0.41);
+    cyl(stage, gold, -1.2, 2.42, -0.38, 0.29, 0.48, 0.41).name='cup';
     cyl(stage, gold, -1.2, 2.17, -0.38, 0.067, 0.34);
     box(stage, 0x386e52, -1.69, 0.027, 1.06, 2.38, 0.045, 1.54);
     for (const s of [-1, 1])
@@ -132,7 +132,7 @@ export function neighbourhood(stage: Parent, k: Kit, index: number) {
         0.155,
         1.2 - Math.abs(j - 3) * 0.27,
         0.07,
-      );
+      ).name='meter';
     box(theatre, 0x965630, 0, 0.62, 0.1, 0.47, 0.79, 0.34);
     rod(theatre, ink, [0, 1, 0.1], [0, 1.22, 0.23], 0.022);
     ball(theatre, ink, 0, 1.22, 0.23, 0.05);

@@ -7,7 +7,7 @@ export const careerEvidence = {
   pending:
     "Public portfolio CV file and publication approval. Personal reflections follow the owner’s brief.",
   verifiedOn: "2026-12-28",
-  cvUrl: null as string | null,
+  cvUrl: "/Mrityunjay-Sahoo-CV.pdf",
 };
 
 export const education = {

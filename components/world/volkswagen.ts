@@ -26,7 +26,7 @@ function manual(p: Parent, k: Kit, x: number, y: number, z: number) {
   const book = group(p, x, y, z);
   book.rotation.x = .24;
   for (const side of [-1, 1]) {
-    const page = group(book);
+    const page = group(book);if(side===1)page.name='page';
     page.rotation.z = side * .24;
     k.box(page, red, .44 * side, 0, 0, .88, .07, 1.1);
     k.box(page, porcelain, .43 * side, .11, 0, .82, .18, 1);
@@ -73,15 +73,16 @@ function factory(p: Parent, k: Kit) {
     if (side < 0) arm.rotation.y = Math.PI;
     k.cyl(arm, dark, 2.62, .76, -.6, .46, .28);
     k.cyl(arm, orange, 2.62, 1.04, -.6, .37, .4, .24);
+    const pivot=group(arm,2.62,1.25,-.6);pivot.name='robot';const link=group(pivot,-2.62,-1.25,.6);
     const joints = [[2.62, 1.25, -.6], [2.98, 2.65, -.6], [1.31, 2.38, -.6], [.96, 1.99, -.6]];
     joints.forEach(([x, y, z], i) => {
       const r = i > 1 ? .19 : .27;
-      if (i) k.rod(arm, orange, joints[i - 1], joints[i], r * .74);
-      k.cyl(arm, ink, x, y, z, r, .47).rotation.x = Math.PI / 2;
-      k.cyl(arm, gold, x, y, z + .25, r * .66, .04).rotation.x = Math.PI / 2;
+      if (i) k.rod(link, orange, joints[i - 1], joints[i], r * .74);
+      k.cyl(link, ink, x, y, z, r, .47).rotation.x = Math.PI / 2;
+      k.cyl(link, gold, x, y, z + .25, r * .66, .04).rotation.x = Math.PI / 2;
     });
-    k.rod(arm, dark, [.96, 1.99, -.6], [.80, 1.82, -.6], .07);
-    k.tube(arm, ink, [[2.59, 1, -.84], [3.28, 2.66, -.84], [2.25, 2.94, -.84], [1.31, 2.38, -.84]], .044);
+    k.rod(link, dark, [.96, 1.99, -.6], [.80, 1.82, -.6], .07);
+    k.tube(link, ink, [[2.59, 1, -.84], [3.28, 2.66, -.84], [2.25, 2.94, -.84], [1.31, 2.38, -.84]], .044);
   }
   const car = group(p, 0, .62, -.64);
   k.box(car, red, 0, .51, 0, 3.08, .62, 1.36, .2);
@@ -144,7 +145,7 @@ function studio(p: Parent, k: Kit) {
   // A waveform with a large play symbol marks the recording studio.
   for (let i = -10; i <= 10; i++) {
     if (Math.abs(i) < 4) continue;
-    k.box(p, -cyan, .19 * i, 1.98, -1.91, .08, .24 + Math.abs(Math.sin(i * 1.9)), .05);
+    k.box(p, -cyan, .19 * i, 1.98, -1.91, .08, .24 + Math.abs(Math.sin(i * 1.9)), .05).name='meter';
   }
   k.cyl(p, red, 0, 1.98, -1.88, .72, .11).rotation.x = Math.PI / 2;
   k.cyl(p, -porcelain, .08, 1.98, -1.8, .39, .05, .39, 3).rotation.set(Math.PI / 2, Math.PI / 2, 0);

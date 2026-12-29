@@ -1,4 +1,4 @@
-import { chromium, expect } from "@playwright/test";
+﻿import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdir, writeFile } from "node:fs/promises";
 import { chapters } from "../data/journey.ts";
@@ -36,32 +36,41 @@ async function audit(page) {
 try {
   p.setDefaultTimeout(45000);
   await p.goto("/");
-  await p.locator(".ready canvas").waitFor();
+  await p.locator('canvas[style*="opacity: 1"]').waitFor();
   await shot("desktop");
   timing.desktop = await p.evaluate(() =>
     performance.getEntriesByType("paint").map((e) => [e.name, e.startTime]),
   );
   await audit(p);
+  await p.mouse.wheel(0, 640);
+  await expect(p.locator("#work")).toBeInViewport();
+  await button("Platforms").click();
+  await expect(p.locator("#work article")).toHaveCount(2);
+  await button("All").click();
+  await expect(p.locator("#work article")).toHaveCount(4);
+  await p.goto("/journey#home");
+  await p.locator(".ready canvas").waitFor();
   await button("World overview").click();
   await shot("overview");
   await p.locator(".pin").nth(2).click();
   await expect(p.locator("h1")).toHaveText("Finding my voice");
   await p.locator(".ready canvas").waitFor();
   await shot("university");
-  await button("Explore campus").click();
-  await p.getByText(/Nano-Electronics Premier League/).click();
-  await p.keyboard.press("Escape");
+  await button("Campus highlights").click();
+  await expect(p.locator(".chapter")).toContainText("Erasmus+");
+  await button("TEDx stage").click();
+  await expect(p.locator(".chapter")).toContainText("Lead Curator");
   await button("World overview").click();
   await p.waitForTimeout(1400);
   await p.locator(".pin").nth(4).click();
   await shot("factory");
-  await button("Inspect the machine").click();
-  await button("Ask Maintenance Copilot").click();
-  await p.keyboard.press("Escape");
+  await expect(
+    p.getByText("My Volkswagen role", { exact: false }),
+  ).toBeVisible();
   await button("Next chapter").click();
   await shot("library");
   await button("Next chapter").click();
-  await button("Visit the studio").click();
+  await button("Studio stories").click();
   await button("Recognition").click();
   await button("A letter home").click();
   await shot("recognition");
@@ -69,7 +78,7 @@ try {
   await p.goBack();
   await expect(p.locator("h1")).toHaveText("Digital Library");
   await p.goForward();
-  await expect(p.locator("h1")).toHaveText("Beyond the code");
+  await expect(p.locator("h1")).toHaveText("AI Shots & Tech Bytes");
   for (let j = 7; j < chapters.length; j++) {
     await button("Next chapter").click();
     await expect(p.locator("h1")).toHaveText(chapters[j].title);
@@ -80,7 +89,7 @@ try {
   await expect(p.getByRole("status")).toContainText("moving object");
   await p.goto("/");
   await p.setViewportSize({ width: 390, height: 844 });
-  await p.locator(".ready canvas").waitFor();
+  await p.locator("canvas").first().waitFor();
   await shot("mobile");
   await p.getByText("Explore my journey").click();
   await p.locator(".ready canvas").waitFor();
@@ -111,7 +120,7 @@ try {
   });
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   await f.goto("/");
-  await f.locator(".plain").waitFor();
+  await f.locator("#work").waitFor();
   timing.mobile = await f.evaluate(() =>
     performance.getEntriesByType("paint").map((e) => [e.name, e.startTime]),
   );
@@ -127,8 +136,7 @@ try {
   await f.goto("/journey#momentum");
   await f.locator(".plain").waitFor();
   await expect(f.locator("h1")).toHaveText("Behind the assistant");
-  await f.getByText("Compare two users").click();
-  await expect(f.getByText("Ask as Dev")).toBeVisible();
+  await expect(f.locator('a[href="/experience#momentum"]')).toBeVisible();
   await fallback.close();
 } finally {
   await browser.close();

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ContactLinks } from "@/components/CareerReview";
 
 export const metadata = {
@@ -9,6 +10,14 @@ export default function Contact() {
   return (
     <main className="page">
       <p className="eyebrow">Mrityunjay Sahoo · India</p>
+      <Image
+        className="goodbye"
+        unoptimized
+        width={490}
+        height={490}
+        src="/work/rider.webp"
+        alt=""
+      />{" "}
       <h1>Get in touch</h1>
       <p>
         I’m interested in research collaborations and engineering opportunities

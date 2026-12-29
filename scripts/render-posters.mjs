@@ -1,4 +1,4 @@
-﻿import { chromium } from "@playwright/test";
+import { chromium } from "@playwright/test";
 import sharp from "sharp";
 import { chapters } from "../data/journey.ts";
 const browser = await chromium.launch({
@@ -32,7 +32,7 @@ try {
     console.log(i);
   }
   await p.goto("/");
-  await p.locator(".ready canvas").waitFor();
+  await p.locator('canvas[style*="opacity: 1"]').waitFor();
   await p.waitForTimeout(2200);
   await p.screenshot({ path: "public/images/journey.jpg", quality: 90 });
 } finally {

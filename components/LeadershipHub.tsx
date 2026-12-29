@@ -27,10 +27,24 @@ export function LeadershipHub({
   onLetter?: (value: boolean) => void;
 }) {
   const [active, set] = useState(initial === 6 ? 5 : initial),
-    [slot, choose] = useState(0),
     [letter, read] = useState(initial === 6);
   return (
     <div className="hub">
+      <div
+        key={active}
+        className={"broadcast broadcast" + active}
+        aria-hidden="true"
+      >
+        {Array.from({ length: 35 }, (_, i) => (
+          <i
+            key={i}
+            style={{
+              height: 18 + Math.abs(Math.sin(i * 32)) * 81 + "%",
+              animationDelay: -i * 0.17 + "s",
+            }}
+          />
+        ))}
+      </div>
       <div className="actions">
         {names.map((n, i) => {
           const Icon = icons[i];
@@ -73,32 +87,6 @@ export function LeadershipHub({
             I led and hosted Tech Bytes every week. Colleagues had around twenty
             minutes each to share an experiment or discovery. Someone else’s
             curiosity could give me a whole new subject to explore.
-          </p>
-          <p>Illustrative programme · 60 min</p>
-          <div className="actions">
-            {["Reading a scan", "Ranking results", "Testing citations"].map(
-              (s, i) => (
-                <button
-                  key={s}
-                  aria-pressed={i === slot}
-                  onClick={() => choose(i)}
-                >
-                  {20 * i} min · {s}
-                </button>
-              ),
-            )}
-          </div>
-          <div className="timebar">
-            <i style={{ transform: "translateX(" + slot * 100 + "%)" }} />
-          </div>
-          <p>
-            {
-              [
-                "Where can OCR lose a row of a table?",
-                "Does changing a search term change the first result?",
-                "Can a reader find the exact claim in the cited text?",
-              ][slot]
-            }
           </p>
         </>
       )}

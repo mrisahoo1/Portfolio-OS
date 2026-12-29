@@ -12,29 +12,23 @@ import {
   ArrowRight,
   ArrowLeft,
   Map as Atlas,
-  ArrowUpRight,
   Plus,
   Minus,
   SlidersHorizontal,
   X,
   RotateCcw,
   MapPin,
-  Mouse,
   ChevronRight,
 } from "lucide-react";
 import { chapters, academicMemories } from "@/data/journey";
-import { studyLinks, workLinks } from "@/lib/career";
-import { profile } from "@/data/profile";
+import { episodes } from "@/data/journey";
 import type { Frame } from "./world/render";
-const CareerDemo = dynamic(() =>
-  import("./CareerDemo").then((m) => m.CareerDemo),
-);
 const Hub = dynamic(() =>
   import("./LeadershipHub").then((m) => m.LeadershipHub),
 );
 const last = chapters.length - 1;
 const modes = ["Cinematic", "Mobile 3D", "Reading"];
-export default function Journey({ landing = false }: { landing?: boolean }) {
+export default function Journey() {
   const canvas = useRef<HTMLCanvasElement>(null),
     dialog = useRef<HTMLDialogElement>(null);
   const state = useRef<Frame>({
@@ -46,6 +40,7 @@ export default function Journey({ landing = false }: { landing?: boolean }) {
     kick: 0,
     letter: false,
   });
+  const [campus, focusCampus] = useState(0);
   const [hubTab, setHubTab] = useState(-1);
   const [letter, showLetter] = useState(false);
   const [index, select] = useState(0),
@@ -64,18 +59,16 @@ export default function Journey({ landing = false }: { landing?: boolean }) {
   const go = useCallback(
     (j: number) => {
       map(false);
-      if (landing) {
-        window.location.assign("/journey#" + chapters[j].id);
-        return;
-      }
       history.pushState(null, "", "#" + chapters[j].id);
       window.scrollTo({ top: j * window.innerHeight, behavior: "instant" });
       state.current.position = j;
       select(j);
       state.current.zoom = 1;
       kick(false);
+      focusCampus(0);
+      state.current.campus = 0;
     },
-    [landing, map],
+    [map],
   );
   useEffect(() => {
     const setup = () => {
@@ -92,21 +85,6 @@ export default function Journey({ landing = false }: { landing?: boolean }) {
       );
     };
     setup();
-    if (landing) {
-      const explore = (e: WheelEvent) => {
-        if (!document.querySelector(".theatre")?.matches(":hover")) return;
-        if (
-          e.deltaY > 12 &&
-          !e.ctrlKey &&
-          !state.current.overview &&
-          innerWidth >= 760 &&
-          !document.querySelector(".options")
-        )
-          window.location.assign("/journey#home");
-      };
-      window.addEventListener("wheel", explore, { passive: true });
-      return () => window.removeEventListener("wheel", explore);
-    }
     function sync() {
       const id = location.hash.slice(1),
         i = chapters.findIndex((ch) => ch.id === id);
@@ -122,6 +100,8 @@ export default function Journey({ landing = false }: { landing?: boolean }) {
       const j = Math.round(offset);
       if (j !== Math.round(state.current.position)) {
         kick(false);
+        focusCampus(0);
+        state.current.campus = 0;
         state.current.zoom = 1;
       }
       state.current.position = offset;
@@ -152,7 +132,7 @@ export default function Journey({ landing = false }: { landing?: boolean }) {
       window.removeEventListener("scroll", settle);
       window.removeEventListener("popstate", sync);
     };
-  }, [landing, map]);
+  }, [map]);
   useEffect(() => {
     if (plain || quality === -1) return;
     state.current.light = quality === 1;
@@ -191,12 +171,12 @@ export default function Journey({ landing = false }: { landing?: boolean }) {
         map(false);
         settings(false);
       }
-      if (!landing && e.key === "ArrowRight" && index < last) go(index + 1);
-      if (!landing && e.key === "ArrowLeft" && index > 0) go(index - 1);
+      if (e.key === "ArrowRight" && index < last) go(index + 1);
+      if (e.key === "ArrowLeft" && index > 0) go(index - 1);
     };
     window.addEventListener("keydown", keyboard);
     return () => window.removeEventListener("keydown", keyboard);
-  }, [go, index, landing, map]);
+  }, [go, index, map]);
   function activate() {
     setHubTab(0);
     if (overview) return;
@@ -205,25 +185,19 @@ export default function Journey({ landing = false }: { landing?: boolean }) {
       kick(true);
       return;
     }
+    if (index === 2) {
+      const next = (campus + 1) % 3;
+      focusCampus(next);
+      state.current.campus = next;
+      state.current.zoom = next ? 1.62 : 1;
+      return;
+    }
     dialog.current?.showModal();
   }
-  const reviewLinks = (
-    <div className="social">
-      <a href={profile.github}>
-        GitHub <ArrowUpRight />
-      </a>
-      <a href={profile.linkedIn}>
-        LinkedIn <ArrowUpRight />
-      </a>
-      <Link href="/contact">
-        Contact <ArrowUpRight />
-      </Link>
-    </div>
-  );
   return (
     <main
-      className={"journey " + (landing ? "intro" : "story")}
-      style={{ height: landing ? undefined : chapters.length * 100 + "vh" }}
+      className="journey story"
+      style={{ height: chapters.length * 100 + "vh" }}
     >
       <div
         className={
@@ -237,7 +211,7 @@ export default function Journey({ landing = false }: { landing?: boolean }) {
         <div
           className="visual"
           style={
-            plain
+            plain || !ready
               ? ({
                   "--poster": "url(/images/scene-" + index + ".webp)",
                 } as CSSProperties)
@@ -248,6 +222,9 @@ export default function Journey({ landing = false }: { landing?: boolean }) {
             <canvas
               ref={canvas}
               aria-hidden="true"
+              style={{
+                cursor: index < 3 || index === 6 ? "pointer" : "default",
+              }}
               onClick={(event) => {
                 if (index === 6 && !overview) {
                   const rect = event.currentTarget.getBoundingClientRect();
@@ -263,7 +240,7 @@ export default function Journey({ landing = false }: { landing?: boolean }) {
                     state.current.letter = true;
                   }
                   dialog.current?.showModal();
-                } else activate();
+                } else if (index < 3) activate();
               }}
             />
           )}
@@ -275,7 +252,7 @@ export default function Journey({ landing = false }: { landing?: boolean }) {
               </button>
             ))}
           </div>
-          {!overview && !plain && !landing && (
+          {!overview && !plain && (
             <div className="zoom">
               {[1, -1].map((n) => (
                 <button
@@ -303,76 +280,61 @@ export default function Journey({ landing = false }: { landing?: boolean }) {
           </div>
         ) : (
           <section className="narrative">
-            {landing ? (
-              <>
-                <div className="kicker">
-                  <i /> Machine Learning Engineer
-                </div>
-                <h1>
-                  Hi, I’m
-                  <br />
-                  <em>
-                    Mrityunjay<b>.</b>
-                  </em>
-                </h1>
-                <p>
-                  Curious about how intelligence
-                  <br className="desktop" /> becomes action.
-                </p>
-                <div className="actions">
-                  <Link href="/journey#home" className="button maincta">
-                    Explore my journey <ArrowRight />
-                  </Link>
-                  <Link href="/projects" className="button">
-                    View my work <ArrowUpRight />
-                  </Link>
-                </div>
-                {reviewLinks}
-              </>
-            ) : (
-              <div key={c.id} className="chapter" aria-live="polite">
-                <div className="kicker">
-                  <i />
-                  {c.period}
-                </div>
-                <h1>{c.title}</h1>
-                <span className="location">
-                  <MapPin size={15} />
-                  {c.place}
-                </span>
-                <p>{c.story}</p>
-                {index === 0 && academicMemories.map((m) => <p key={m}>{m}</p>)}
-                <div className="actions">
+            <div key={c.id} className="chapter" aria-live="polite">
+              <div className="kicker">
+                <i />
+                {c.period}
+              </div>
+              <h1>{c.title}</h1>
+              <span className="location">
+                <MapPin size={15} />
+                {c.place}
+              </span>
+              <p>
+                {index === 2 && campus
+                  ? campus === 1
+                    ? "In 2019 my team won the Nano-Electronics Premier League, inspired by NIIT University’s Erasmus+ Nano-Electronics Project. I studied computer science there and specialised in AI."
+                    : "I joined TEDxNIITUniversity in 2019 and became Lead Curator in 2020. I reviewed each talk with the speaker, balancing what they wanted to say with what the audience needed to hear."
+                  : c.story}
+              </p>
+              {index === 0 && academicMemories.map((m) => <p key={m}>{m}</p>)}
+              <div className="actions">
+                {(index < 3 || index === 6) && (
                   <button className="maincta" onClick={activate}>
-                    {c.action} <ArrowRight />
+                    {index === 2
+                      ? ["Campus highlights", "TEDx stage", "Campus view"][
+                          campus
+                        ]
+                      : c.action}{" "}
+                    <ArrowRight />
                   </button>
-                  <Link href={c.href}>
-                    {index === last
-                      ? "Contact me"
-                      : index === 10
-                        ? "Research"
-                        : index === 11
-                          ? "Projects"
-                          : "Read more"}{" "}
-                    ↗
-                  </Link>
-                </div>
-                {index < 2 && kicked && (
-                  <p role="status">
-                    How do we track a moving object?{" "}
-                    <Link href="/research/humanoid-perception">
-                      Explore perception ↗
-                    </Link>
-                  </p>
                 )}
-                {index === last && (
-                  <button className="replay" onClick={() => go(0)}>
-                    <RotateCcw />
-                    Replay journey
-                  </button>
+                {index === 6 ? (
+                  <a href={episodes[0].url}>Watch AI Shots ↗</a>
+                ) : (
+                  <Link
+                    className={index > 2 ? "button maincta" : ""}
+                    href={c.href}
+                  >
+                    {index < 3 ? "Read more" : c.action} ↗
+                  </Link>
                 )}
               </div>
-            )}
+              {index < 2 && kicked && (
+                <p role="status">
+                  How do we track a moving object?{" "}
+                  <Link href="/research/humanoid-perception">
+                    Explore perception ↗
+                  </Link>
+                </p>
+              )}
+              {index === last && (
+                <button className="replay" onClick={() => go(0)}>
+                  <RotateCcw />
+                  Replay journey
+                </button>
+              )}
+            </div>
           </section>
         )}
         {!overview && (
@@ -381,48 +343,36 @@ export default function Journey({ landing = false }: { landing?: boolean }) {
               <Atlas />
               World overview
             </button>
-            {landing ? (
-              <>
-                <Link href="/journey#home" className="begin">
-                  <Mouse />
-                  Scroll to explore
-                </Link>
-                <span className="caption">
-                  <MapPin /> Kharghar, India <span>·</span> 2001
-                </span>
-              </>
-            ) : (
-              <div className="progress">
-                <button
-                  aria-label="Previous chapter"
-                  disabled={!index}
-                  onClick={() => go(index - 1)}
-                >
-                  <ArrowLeft />
-                </button>
-                <span>
-                  {String(index + 1).padStart(2, "0")} / {chapters.length}
-                </span>
-                <div className="rail">
-                  {chapters.map((ch, i) => (
-                    <button
-                      key={ch.id}
-                      title={ch.title}
-                      aria-label={ch.title}
-                      aria-current={i === index ? "step" : undefined}
-                      onClick={() => go(i)}
-                    />
-                  ))}
-                </div>
-                <button
-                  aria-label="Next chapter"
-                  disabled={index === last}
-                  onClick={() => go(index + 1)}
-                >
-                  <ArrowRight />
-                </button>
+            <div className="progress">
+              <button
+                aria-label="Previous chapter"
+                disabled={!index}
+                onClick={() => go(index - 1)}
+              >
+                <ArrowLeft />
+              </button>
+              <span>
+                {String(index + 1).padStart(2, "0")} / {chapters.length}
+              </span>
+              <div className="rail">
+                {chapters.map((ch, i) => (
+                  <button
+                    key={ch.id}
+                    title={ch.title}
+                    aria-label={ch.title}
+                    aria-current={i === index ? "step" : undefined}
+                    onClick={() => go(i)}
+                  />
+                ))}
               </div>
-            )}
+              <button
+                aria-label="Next chapter"
+                disabled={index === last}
+                onClick={() => go(index + 1)}
+              >
+                <ArrowRight />
+              </button>
+            </div>
             <button
               className="quality"
               aria-label="Rendering quality"
@@ -478,26 +428,7 @@ export default function Journey({ landing = false }: { landing?: boolean }) {
             <X />
           </button>
           <h2 id="exhibit-title">{c.title}</h2>
-          {index === 2 ? (
-            <>
-              <details open>
-                <summary>Computer science & AI</summary>I studied Computer
-                Science and Engineering at NIIT University, specialising in
-                Artificial Intelligence.
-              </details>
-              <details>
-                <summary>Nano-Electronics Premier League · 2019</summary>My team
-                won the competition inspired by NIIT University’s Erasmus+
-                Nano-Electronics Project.
-              </details>
-              <details>
-                <summary>TEDxNIITUniversity</summary>I joined CEM in 2019 and
-                became Lead Curator in 2020. I reviewed each talk with the
-                speaker’s intent, the audience and university expectations in
-                mind.
-              </details>
-            </>
-          ) : index === 6 ? (
+          {index === 6 ? (
             <Hub
               key={hubTab}
               initial={Math.max(0, hubTab)}
@@ -506,40 +437,9 @@ export default function Journey({ landing = false }: { landing?: boolean }) {
                 showLetter(v);
               }}
             />
-          ) : index === 10 || index === 11 ? (
-            <div className="actions">{chaptersLinks(index === 10)}</div>
-          ) : index === last ? (
-            <>
-              <p>
-                I want to pursue advanced study in AI and data engineering and
-                work with international teams on autonomous agents, language,
-                computer vision, multimodal systems and interactive robotics. My
-                goal is to help technology companies build trustworthy systems
-                that solve real problems.
-              </p>
-              <h3>The next chapter is still being written.</h3>
-              <div className="actions">
-                {["Research", "Projects", "CV"].map((n) => (
-                  <Link className="button" key={n} href={"/" + n.toLowerCase()}>
-                    {n}
-                  </Link>
-                ))}
-              </div>
-              {reviewLinks}
-            </>
-          ) : index > 2 ? (
-            <CareerDemo id={c.id} />
           ) : null}
         </dialog>
       </div>
     </main>
   );
-}
-function chaptersLinks(research: boolean) {
-  const paths = research ? studyLinks : workLinks;
-  return paths.map(([title, s]) => (
-    <Link key={s} className="button" href={s}>
-      {title} ↗
-    </Link>
-  ));
 }

@@ -1,4 +1,5 @@
 // Run against a local production build. Set PORTFOLIO_TEST_URL to override the port.
+import { chapters } from "../data/journey.ts";
 import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -127,34 +128,15 @@ const demos = {
       "volkswagen",
       "mettl",
     ]) {
-      await page
-        .locator("#" + id + " summary")
-        .filter({ hasText: /^Explore/ })
-        .first()
-        .click();
+      await expect(page.locator("#" + id + " .workScene")).toHaveAttribute(
+        "href",
+        "/journey#" + id,
+      );
     }
-    await button("Ask as Dev").click();
-    const answer = page.locator("#momentum [aria-live]").first();
-    await expect(answer).toContainText("no test details");
-    await page.getByRole("checkbox", { name: /Allow Dev/ }).check();
-    await button("Ask as Dev").click();
-    await expect(answer).toContainText("pending load test");
-    await slider(/Savings goal/).press("End");
-    await expect(page.getByText(/Validation failed/)).toBeVisible();
-    await slider(/Savings goal/).press("Home");
-    await expect(page.getByText(/nearest whole/)).toBeVisible();
-    await button("Annex A").click();
-    await expect(page.getByText(/Materials schedule/)).toBeVisible();
-    await button("Packing cell").click();
-    await button("Ask Maintenance Copilot").click();
-    await page.locator("#library summary").first().click();
-    await button("6. Answer").click();
-    await page.getByRole("button", { name: /Inspect citation/ }).click();
-    await expect(page.locator("#library blockquote")).toContainText(
-      "six months",
-    );
-    await page.locator("#mettl select").selectOption({ label: "Data science" });
-    await expect(page.getByText(/Ask for a model comparison/)).toBeVisible();
+    await expect(page.locator("#library")).toContainText("OCR");
+    await button("Recognition").click();
+    await button("A letter home").click();
+    await expect(page.locator(".letter")).toBeVisible();
   },
 };
 
@@ -170,12 +152,10 @@ async function checkLayout(path, width, height) {
   if (overflow > 1) issue(path, { width, overflow });
   if (width === 390 || width === 1366) {
     if (path.startsWith("/projects/"))
-      await page
-        .locator("main .demo")
-        .screenshot({
-          path: output + "/" + path.split("/").pop() + "-" + width + ".png",
-          animations: "disabled",
-        });
+      await page.locator("main .demo").screenshot({
+        path: output + "/" + path.split("/").pop() + "-" + width + ".png",
+        animations: "disabled",
+      });
     const report = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
@@ -239,10 +219,11 @@ try {
   }
   for (const link of linked) {
     const [path, fragment] = link.split("#");
+    if(path==="/journey" && chapters.some(ch=>ch.id===fragment)) continue;
     if (!ids.has(path)) {
       const response = await context.request.get(path);
       if (!response.ok()) issue(link, response.status());
-      if(!fragment) continue;
+      if (!fragment) continue;
       const markup = await response.text();
       ids.set(
         path,

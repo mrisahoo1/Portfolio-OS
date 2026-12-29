@@ -9,13 +9,14 @@ export type EngineeringProject = {
   next: string;
   related: [string, string];
   live?: string;
-  image?: string;
+  image: string;
 };
 
 // README, repository tree and deployment checks, 28 December 2026.
 export const projects: EngineeringProject[] = [
   {
     slug: "fruitlocal",
+    image: "fruitlocal.webp",
     title: "FruitLocal",
     repo: "FruitLocal",
     field: "Geospatial systems",
@@ -45,7 +46,7 @@ export const projects: EngineeringProject[] = [
       "Why the choice of test questions matters",
     ],
     live: "https://rag-battle-arena.vercel.app/",
-    image: "rag-arena.jpg",
+    image: "compare.webp",
   },
   {
     slug: "job-search-engine",
@@ -63,10 +64,11 @@ export const projects: EngineeringProject[] = [
       "When ambiguous evidence calls for clarification",
     ],
     live: "https://job-search-curation-agent.vercel.app/",
-    image: "job-search.jpg",
+    image: "job.webp",
   },
   {
     slug: "rupeelens",
+    image: "rupeelens.webp",
     title: "RupeeLens",
     repo: "rupeelens",
     field: "Financial data",

@@ -1,5 +1,7 @@
 import { roles } from "@/lib/career";
-import { CareerDemo } from "@/components/CareerDemo";
+import Image from "next/image";
+import Link from "next/link";
+import { chapters } from "@/data/journey";
 import { CareerMap } from "@/components/CareerMap";
 import { LeadershipHub } from "@/components/LeadershipHub";
 import css from "@/components/Career.module.css";
@@ -30,20 +32,25 @@ export default function Experience() {
           </p>
           <h2>{role.company}</h2>
           <h3>{role.title}</h3>
-          <p>{role.intro}</p>
-          <details>
-            <summary>What I worked on</summary>
-            <p>{role.story}</p>
-          </details>
-          <details>
-            <summary>Explore {role.demo}</summary>
-            <p>{role.detail}</p>
-            <CareerDemo id={role.id} />
-          </details>
+          <Link href={"/journey#" + role.id} className="workScene">
+            <Image
+              unoptimized
+              width={540}
+              height={540}
+              src={
+                "/images/scene-" +
+                chapters.findIndex((ch) => ch.id === role.id) +
+                ".webp"
+              }
+              alt=""
+            />
+            View in 3D ↗
+          </Link>
+          <p>{role.story}</p>
           {role.id === "volkswagen" && (
             <>
-              <details id="library">
-                <summary>Explore Digital Library</summary>
+              <section id="library">
+                <h3>Digital Library</h3>
                 <p>
                   I worked with American clients on a production multimodal RAG
                   application for regulatory documents. Scanned pages, tables
@@ -56,13 +63,11 @@ export default function Experience() {
                   error began in extraction, retrieval, ranking or generation.
                   That’s what drew me to retrieval evaluation.
                 </p>
-                <CareerDemo id="library" />
-              </details>
+              </section>
               <div id="leadership">
                 <h3>Innovation and leadership at Volkswagen</h3>
                 <LeadershipHub />
               </div>
-
             </>
           )}
         </article>

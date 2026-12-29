@@ -54,6 +54,25 @@ export default async function Project(route: Route) {
         )}
       </div>
       {project.slug === "fruitlocal" && <EditionLinks slug="fruitlocal" />}
+      <figure className="appCapture">
+        <Image
+          unoptimized
+          className={styles.screen}
+          src={"/work/" + project.image}
+          width={1366}
+          height={860}
+          alt={project.title + " application interface"}
+        />
+        <figcaption>
+          {project.slug === "fruitlocal"
+            ? "Local prototype · Simulated payments · No verified merchant pilot"
+            : project.slug === "rag-battle-arena"
+              ? "Retrieval comparison in demo mode · Illustrative scores"
+              : project.slug === "rupeelens"
+                ? "Local sign-in screen · File imports only"
+                : "Public search workspace"}
+        </figcaption>
+      </figure>
       <ProjectsLab slug={project.slug} />
       <div className={styles.notes}>
         <h2>Architecture</h2>
@@ -66,16 +85,6 @@ export default async function Project(route: Route) {
           {project.related[1]} →
         </Link>
       </div>
-      {project.image && (
-        <Image
-          className={styles.screen}
-          src={"/images/" + project.image}
-          width={1280}
-          height={720}
-          sizes="(max-width: 900px) 100vw, 900px"
-          alt={project.title + " application interface"}
-        />
-      )}
     </main>
   );
 }

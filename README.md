@@ -1,6 +1,6 @@
 # Mrityunjay Sahoo · A Journey Through Curiosity
 
-This redesign lives on `feature/curiosity-journey`. The existing production project is `portfolio-os`. The journey uses original Three.js miniatures, local fonts, a native scrolling timeline, six articulated GLBs and server-rendered review routes. All examples run locally on fictional or explicitly attributed data. The guide at /about#ask searches curated answers in the browser.
+This redesign lives on `feature/motion-portfolio`. The existing production project is `portfolio-os`. The journey uses original Three.js miniatures, local fonts, a native scrolling timeline, six articulated GLBs and server-rendered review routes. All examples run locally on fictional or explicitly attributed data. The guide at /about#ask searches curated answers in the browser.
 
 ## Run locally
 
@@ -26,7 +26,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Set PORTFOLIO_TEST_URL to change the test origin. Screenshots, reports and the WebM walkthrough are generated in ignored output/qa. The first journey load is progressive. Use World overview to jump to a scene, the left and right arrows to move one stop, and Escape to close exhibits. Rendering quality includes a reading option. Quick review is available independently at /about. The printable CV is /cv.
+Set PORTFOLIO_TEST_URL to change the test origin. Screenshots, reports and the WebM walkthrough are generated in ignored output/qa. The homepage scrolls from the interactive keyboard into the project gallery and career timeline. The project screenshots in public/work come from the deployed RAG and job search apps and local builds of FruitLocal and RupeeLens. The first journey load is progressive. Use World overview to jump to a scene, the left and right arrows to move one stop, and Escape to close exhibits. Rendering quality includes a reading option. Quick review is available independently at /about. The printable CV is /cv.
 
 ## Update content
 
@@ -41,7 +41,7 @@ Set PORTFOLIO_TEST_URL to change the test origin. Screenshots, reports and the W
 | components/ResearchExhibit.tsx | Chart inputs and calculator assumptions |
 | components/LeadershipHub.tsx | Volkswagen exhibits and the family letter reflection |
 
-Keep the order of chapters aligned with the scene dispatch in components/world/render.ts. Use the existing IDs to keep shared links working. Replace pdfUrl or archiveUrl with a checked HTTPS link for external hosting. Never copy a master CV, unredacted letters, certificates or credential files into public. Only set cvUrl when a separately approved portfolio CV is available. The print layout is derived from the public summary.
+Keep the order of chapters aligned with the scene dispatch in components/world/render.ts. Use the existing IDs to keep shared links working. Replace pdfUrl or archiveUrl with a checked HTTPS link for external hosting. Never copy a master CV, unredacted letters, certificates or credential files into public. The downloadable PDF is a print export of the public /cv summary. Regenerate it from that route when the public summary changes.
 
 ## Full-length HTML editions
 
@@ -66,7 +66,7 @@ The importer checks the archive manifest and the exact public PDF files. It matc
 
 Career and education follow the academic master CV, pages 1–2, the owner’s brief and Volkswagen amendment, with the subsequent AI Shots correction. The linked Volkswagen post corroborates the series name and theme. The owner confirmed the first presentation and Q2 2024 Debutant Award. The family story is a supplied reflection. The printed CV is a summary. Check final permission for photos, email, project links and distribution of the supplied public studies before release. Confirm any new childhood memory or named prototype with the owner first.
 
-The MathDial results come from study 01 figure 5 and the included reproducibility archive. Study 02 figures 6–7 give five fictional policies. Study 03 gives the store series and the ₹91 to 86% share scenario. FruitLocal’s engineering brief gives the proposed reservation sequence. Local demo scores and synthetic examples do not establish product performance. Live URLs were checked on 28 December 2026. Recheck them before publishing.
+The MathDial results come from study 01 figure 5 and the included reproducibility archive. Study 02 figures 6–7 give five fictional policies. Study 03 gives the store series and the ₹91 to 86% share scenario. FruitLocal’s engineering brief gives the proposed reservation sequence. Local demo scores and synthetic examples do not establish product performance. See PERFORMANCE.md for link and demo coverage.
 
 ## Verification
 
