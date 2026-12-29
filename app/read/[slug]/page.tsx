@@ -1,3 +1,4 @@
+import { readingGuide } from "@/lib/readingGuide";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import Image from "next/image";
@@ -167,6 +168,7 @@ function section(blocks: Block[], first: boolean) {
 }
 export default async function Reader(route: Route) {
   const e = await getEdition(route);
+  const guide = readingGuide[e.slug];
   const pages: Block[][] = JSON.parse(
     await readFile(
       path.join(process.cwd(), "data", "readers", e.slug + ".json"),
@@ -196,6 +198,26 @@ export default async function Reader(route: Route) {
       <div className={css.spread}>
         <Controls titles={titles} />
         <article>
+          <div className={css.brief}>
+            <div>
+              <b>{guide.approach}</b>
+              <p>{guide.observation}</p>
+              <small>{guide.boundary}</small>
+              <a href={"#page-" + guide.page}>{guide.action} ↓</a>
+            </div>
+            <a
+              href={"/studies/figures/" + guide.figure + ".png"}
+              aria-label="Enlarge the original figure"
+            >
+              <Image
+                alt=""
+                src={"/studies/figures/" + guide.figure + ".png"}
+                width={340}
+                height={232}
+                unoptimized
+              />
+            </a>
+          </div>
           {pages.map((blocks, index) => (
             <section
               data-sheet={index + 1}
@@ -211,7 +233,7 @@ export default async function Reader(route: Route) {
                   PDF page {index + 1} of {pages.length} ↗
                 </a>
                 {index < pages.length - 1 && (
-                  <a href={"#page-" + (index + 2)}>Next section ↓</a>
+                  <a href={"#page-" + (index + 2)}>{titles[index + 1]} ↓</a>
                 )}
               </footer>
             </section>

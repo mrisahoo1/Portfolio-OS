@@ -1,3 +1,4 @@
+import times from "../data/narration.json" with { type: "json" };
 import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -70,11 +71,19 @@ try {
   await shot("factory");
   await button("Listen to MJ").click();
   await expect(p.locator("audio")).toHaveJSProperty("paused", false);
-  await p.locator("audio").evaluate((a) => {
-    a.currentTime = 11;
-  });
+  await p.locator("audio").evaluate((a, t) => {
+    a.currentTime = t;
+  }, times[5][2] + 0.2);
   await expect(p.locator("nav[aria-label='Chapter highlights']")).toContainText(
     "SAP repairs",
+  );
+  await button("Manual").click();
+  await expect(p.locator("main section")).toContainText(
+    "You picked the manual",
+  );
+  await button("Repair log").click();
+  await expect(p.locator("main section")).toContainText(
+    "straight to the repair log",
   );
   await button("Pause MJ").click();
   await button("Resume MJ").click();

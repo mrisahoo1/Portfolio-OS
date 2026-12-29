@@ -298,3 +298,60 @@
     min-width: 0;
   }
 }
+
+.brief {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 1.3rem;
+  border-block: 1px solid var(--rule);
+  margin: 0 0 2rem;
+  padding: 1.35rem 0;
+  font: 500 0.94em/1.44 var(--sans);
+}
+.brief b {
+  font-size: 0.83em;
+  color: var(--link);
+}
+.brief p {
+  margin: 0.55rem 0;
+  font-weight: 700;
+}
+.brief small {
+  display: block;
+  color: var(--subtle);
+}
+.brief img {
+  width: 100%;
+  height: auto;
+  display: block;
+  box-shadow: 0 4px 16px #19132014;
+}
+.brief a {
+  display: block;
+  font-size: 0.87em;
+  margin-top: 0.8rem;
+  font-weight: 700;
+}
+.reader footer a:last-child {
+  text-align: right;
+  max-width: 58%;
+}
+@media (max-width: 660px) {
+  .brief {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+  .brief img {
+    max-height: 170px;
+    object-fit: contain;
+  }
+}
+@media print {
+  .brief {
+    display: none;
+  }
+  .reader article section:first-of-type {
+    break-before: auto;
+  }
+}

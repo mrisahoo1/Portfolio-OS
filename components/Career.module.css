@@ -327,3 +327,39 @@
     font-size: 11pt !important;
   }
 }
+
+.academic {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 4vw;
+  margin: 2rem 0;
+  padding: 2rem 0;
+  border-block: 1px solid #ffffff30;
+  align-items: center;
+}
+.academic > a {
+  display: grid;
+  gap: 0.7rem;
+  text-decoration: none;
+  line-height: 1.5;
+}
+.academic > a span {
+  font-size: 0.94rem;
+  color: #d4dae4;
+}
+.academic img {
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+  box-shadow: 0 10px 28px #0004;
+}
+.academic h2 {
+  font: 500 clamp(2.1rem, 4vw, 4rem)/1.06 var(--serif);
+  margin: 0.4em 0;
+}
+@media (max-width: 720px) {
+  .academic {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}

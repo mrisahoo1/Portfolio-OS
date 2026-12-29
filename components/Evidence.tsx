@@ -125,12 +125,12 @@ export default function Evidence({
     4: ["Maintenance"],
     5: ["scanned", "trace"],
     6: ["AI Shots", "Tech Bytes", "letter"],
-    7: ["relationships", "sustainability"],
-    8: ["spending", "compare"],
-    9: ["assistant", "data", "South Africa"],
-    10: ["learning", "robot", "shops"],
-    11: ["FruitLocal", "Battle", "job", "RupeeLens"],
-    12: ["study", "project", "timeline"],
+    7: ["company", "Semantic Kernel"],
+    8: ["Rent", "Spend Analyzer"],
+    9: ["assistant", "access", "South Africa"],
+    10: ["Seventy-six", "robot", "shop"],
+    11: ["FruitLocal", "Battle", "job", "dashboard"],
+    12: ["case studies", "project", "timeline"],
   };
   const matches = (cues[index] ?? []).map((term) => spoken.indexOf(term));
   const highlight = matches.indexOf(Math.max(0, ...matches));
@@ -139,18 +139,23 @@ export default function Evidence({
   const features: Record<number, [string, string, string, string?][]> = {
     2: [
       [
-        "Healistic H1",
-        "Winning wearable concept · 2019",
+        "Winning certificate",
+        "NIIT University · 2019",
         "/nano-epl",
-        "/work/h1.jpg",
+        "/work/nano-award.jpg",
       ],
       [
-        "Sensor research",
-        "Five measurements, one mobile app",
+        "Erasmus+ connection",
+        "View the university’s certificate",
         "/nano-epl",
-        "/work/health.png",
+        "/work/nano-award.jpg",
       ],
-      ["TEDxNIITUniversity", "Lead curator · 2020", "/about#early-years"],
+      [
+        "Healistic H1",
+        "Five measurements, one mobile app",
+        "/nano-epl#wristband",
+        "/work/h1.jpg",
+      ],
     ],
     4: [
       [
@@ -193,8 +198,15 @@ export default function Evidence({
     ],
   };
   if (features[index]) {
-    const active = index === 2 && campus ? (campus === 2 ? 2 : 0) : step;
+    const active = index === 2 && campus ? 2 : step;
     const [name, detail, url, photo] = features[index][active];
+    if (index === 2 && campus === 2)
+      return (
+        <Link className={styles.feature} href="/about#early-years">
+          <Mic />
+          TEDxNIITUniversity · Lead curator ↗
+        </Link>
+      );
     const Symbol =
       index === 2
         ? Mic
@@ -206,7 +218,7 @@ export default function Evidence({
     return (
       <nav aria-label="Chapter highlights">
         <Link className={styles.feature} href={url}>
-          <span key={active}>
+          <span key={active} data-award={index === 2 && active !== 2}>
             {photo ? (
               <Image width={116} height={76} src={photo} alt="" unoptimized />
             ) : (
@@ -220,6 +232,11 @@ export default function Evidence({
           <ArrowUpRight size={20} />
         </Link>
         <div className={styles.related}>
+          {index === 2 && (
+            <Link href="/work/nano-award.jpg" target="_blank">
+              Certificate ↗
+            </Link>
+          )}
           {evidence[index]
             .filter(([, href]) => href !== url)
             .map(([label, href]) => (

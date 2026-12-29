@@ -1,10 +1,15 @@
 "use client";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Trophy } from "lucide-react";
 import s from "./Portfolio.module.css";
 
 const archive = [
+  [
+    "Certificate",
+    "nano-award.jpg",
+    "NIIT University · Certificate of Recognition · 2019. The handwritten name reads Mrityunjay Manoj Kumar.",
+  ],
   [
     "Wristband",
     "h1.jpg",
@@ -21,8 +26,18 @@ const archive = [
     "Our app concept showed readings over time. In my pitch slides, I traced the proposed path from the wristband to the phone and on to a chosen emergency contact.",
   ],
 ];
+function subscribe(change: () => void) {
+  window.addEventListener("hashchange", change);
+  return () => window.removeEventListener("hashchange", change);
+}
 export function Nano() {
-  const [index, set] = useState(0);
+  const [choice, set] = useState<number | null>(null);
+  const start = useSyncExternalStore(
+    subscribe,
+    () => (location.hash === "#wristband" ? 1 : 0),
+    () => 0,
+  );
+  const index = choice ?? start;
   const [, src, text] = archive[index];
   return (
     <section id="nano-epl" className={s.nano}>
@@ -63,6 +78,7 @@ export function Nano() {
           {archive.map(([label], i) => (
             <button
               key={label}
+              id={label.toLowerCase()}
               aria-pressed={i === index}
               onClick={() => set(i)}
             >
@@ -75,16 +91,26 @@ export function Nano() {
             <Image
               fill
               unoptimized
-              alt={archive[index][0] + " design from the Healistic H1 archive"}
+              alt={
+                index === 0
+                  ? "NIIT University certificate recognising Mrityunjay Manoj Kumar as a winner of Nano-EL Premiere League 2019"
+                  : archive[index][0] + " design from the Healistic H1 archive"
+              }
               src={"/work/" + src}
             />
           </div>
           <figcaption>{text}</figcaption>
         </figure>
-        <small>
-          Student design concept · Illustrative readings · No clinical
-          validation claimed
-        </small>
+        {index === 0 ? (
+          <a href="/work/nano-award.jpg" target="_blank" rel="noreferrer">
+            Open full-size certificate ↗
+          </a>
+        ) : (
+          <small>
+            Student design concept · Illustrative readings · No clinical
+            validation claimed
+          </small>
+        )}
       </div>
     </section>
   );

@@ -11,7 +11,7 @@ export const tour = [
   ],
   [
     "Nano EPL winners",
-    "At NIIT University, his team of eleven won Nano EPL with the Healistic H1. Mrityunjay coordinated sensor research for a wristband that could send readings to a phone. A year later, he became lead curator at TEDx.",
+    "In his first year, Mrityunjay’s team won Nano EPL at NIIT University. The university’s Erasmus+ funded Nano-Electronics Project inspired the competition. He coordinated sensor research for the Healistic H1, a wristband concept paired with a phone app.",
   ],
   [
     "What does a score tell you?",
@@ -23,7 +23,7 @@ export const tour = [
   ],
   [
     "Digital Library",
-    "At Volkswagen, he built Digital Library for American clients. His search system could read scanned regulations, including the tables. Each result led back to the page it came from.",
+    "At Volkswagen, he built Digital Library for American clients. He combined optical character recognition with hybrid search to find text and tables in scanned regulations. He ranked the results and linked each answer to its source page.",
   ],
   [
     "Behind the mic",
@@ -31,19 +31,19 @@ export const tour = [
   ],
   [
     "Connecting clauses",
-    "At Latent Bridge, he built and evaluated a search system that followed relationships across legal documents. He also automated sustainability data collection.",
+    "At Latent Bridge, he built and evaluated a system that followed relationships between entities in legal documents. He also automated sustainability data collection with Semantic Kernel.",
   ],
   [
     "Making a budget work",
-    "At SnapWork, he worked on AI agents that could turn a spending goal into a plan, respect fixed expenses and let people compare their options.",
+    "At SnapWork, he built financial agents and traced their tool calls. For Spend Analyzer, he used mathematical optimisation to compare spending plans within a budget.",
   ],
   [
     "The data behind AI",
-    "Today he’s a Machine Learning Engineer at Momentum Services. Working with colleagues in South Africa, he’s exploring how an assistant can give useful answers while respecting who can see the data.",
+    "At Momentum Services, he deployed a prototype AI assistant on Databricks with a team in South Africa. He kept each user’s session separate and logged access checks.",
   ],
   [
     "Questions he keeps asking",
-    "Does learning with AI stick? When should a robot ask for help? What happens to neighbourhood shops when groceries arrive in minutes? These are his three independent studies.",
+    "In his study of AI and learning, he found that 318 of 394 test questions also appeared in training. He also reviewed how clutter affects robot vision and analysed the growth of quick commerce.",
   ],
   [
     "Built after hours",

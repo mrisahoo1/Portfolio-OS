@@ -1,3 +1,4 @@
+import { readingGuide } from "@/lib/readingGuide";
 import Link from "next/link";
 import { EditionLinks } from "@/components/EditionLinks";
 import Image from "next/image";
@@ -16,6 +17,10 @@ export default function Research() {
     <main className="page">
       <p className="eyebrow">Independent case studies</p>
       <h1>Research</h1>
+      <p className="muted">
+        Three independent, unpublished studies. Start with a finding, explore
+        the evidence, or open the full manuscript.
+      </p>
       {studies.map((study) => (
         <article className={styles.story} key={study.slug}>
           <Image
@@ -30,7 +35,14 @@ export default function Research() {
             <h2>
               <Link href={`/research/${study.slug}`}>{study.title}</Link>
             </h2>
-            <p>{study.question}</p>
+            <p>{readingGuide[study.slug].observation}</p>
+            <Link
+              href={
+                "/read/" + study.slug + "#page-" + readingGuide[study.slug].page
+              }
+            >
+              {readingGuide[study.slug].action} →
+            </Link>
             <EditionLinks slug={study.slug} />
             <Link href={`/research/${study.slug}`}>
               <span>Interactive overview →</span>

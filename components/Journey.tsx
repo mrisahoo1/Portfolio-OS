@@ -21,6 +21,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { chapters } from "@/data/journey";
+import script from "@/data/script.json";
 import { tour, welcome } from "@/data/host";
 import Surface from "./Surface";
 import Voice from "./Voice";
@@ -44,6 +45,8 @@ export default function Journey() {
     kick: 0,
     letter: false,
   });
+  const [source, choose] = useState(0);
+  const [auto, setAuto] = useState(false);
   const [campus, focusCampus] = useState(0);
   const [hubTab, setHubTab] = useState(-1);
   const [letter, showLetter] = useState(false);
@@ -69,8 +72,13 @@ export default function Journey() {
           ? "The competition drew inspiration from an Erasmus+ funded Nano-Electronics Project. Mrityunjay coordinated the research of eleven students designing the Healistic H1 wristband."
           : "In 2020 he became Lead Curator at TEDxNIITUniversity. He worked with speakers to find the idea they most wanted the audience to take home."
         : tour[index][1],
-    track = index === 2 && campus ? 13 + campus : index + 1,
-    sentences = speech.split(/(?<=[.?]) /),
+    track =
+      index === 4 && source
+        ? 15 + source
+        : index === 2 && campus
+          ? 13 + campus
+          : index + 1,
+    sentences = script[track],
     plain = quality === 2 || error;
   const map = useCallback((on: boolean) => {
     state.current.overview = on;
@@ -89,6 +97,7 @@ export default function Journey() {
       state.current.zoom = 1;
       kick(false);
       focusCampus(0);
+      choose(0);
       state.current.campus = 0;
     },
     [map],
@@ -127,6 +136,7 @@ export default function Journey() {
         state.current.zoom = 1;
         state.current.campus = 0;
         focusCampus(0);
+        choose(0);
         select(i);
       }
       map(id === "overview");
@@ -141,6 +151,7 @@ export default function Journey() {
         active = j;
         kick(false);
         focusCampus(0);
+        choose(0);
         state.current.campus = 0;
         state.current.zoom = 1;
       }
@@ -331,7 +342,19 @@ export default function Journey() {
             <section className={styles.script} aria-label="MJ’s tour">
               <div className={styles.meta}>
                 {!intro && <span>{c.period}</span>}
-                <Voice track={track} onCue={setCue} />
+                <Voice
+                  track={track}
+                  onCue={setCue}
+                  onFinish={() => {
+                    if (
+                      auto &&
+                      index < last &&
+                      !dialog.current?.open &&
+                      !document.hidden
+                    )
+                      go(index + 1);
+                  }}
+                />
               </div>
               <div key={track} className={styles.words}>
                 {intro ? (
@@ -344,32 +367,72 @@ export default function Journey() {
                       <button onClick={() => go(0)}>
                         Start the journey <ArrowDown />
                       </button>
+                      <label className={styles.auto}>
+                        <input
+                          type="checkbox"
+                          checked={auto}
+                          onChange={(e) => setAuto(e.target.checked)}
+                        />{" "}
+                        Auto-advance with narration
+                      </label>
                     </div>
                     <p>
                       {cue < 0
                         ? "Hi, I’m MJ. I’ll be your guide."
                         : sentences[cue]}
                     </p>
+                    <Link className={styles.academic} href="/about">
+                      Academic profile ↗
+                    </Link>
                     <Link href="/projects">Browse work ↗</Link>
                   </>
                 ) : (
                   <>
                     <h1>{title}</h1>
                     <strong>{c.place}</strong>
-                    <p aria-live="polite">
-                      {sentences.map((line, i) => (
-                        <span key={i} data-live={i === cue}>
-                          {line}{" "}
-                        </span>
-                      ))}
+                    <p
+                      className={cue >= 0 ? styles.caption : undefined}
+                      aria-live="polite"
+                    >
+                      {cue >= 0
+                        ? sentences[cue]
+                        : index === 4 && source
+                          ? sentences.join(" ")
+                          : speech}
                     </p>
+                    {index === 4 && (
+                      <div
+                        className={styles.choices}
+                        aria-label="Which source would you check first?"
+                      >
+                        {["Manual", "Repair log"].map((v, i) => (
+                          <button
+                            key={v}
+                            aria-pressed={source === i + 1}
+                            onClick={() => choose(source === i + 1 ? 0 : i + 1)}
+                          >
+                            {v}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                     <Evidence
                       index={index}
-                      cue={cue}
+                      cue={index === 4 && source ? 2 : cue}
                       campus={campus}
                       spoken={sentences.slice(0, cue + 1).join(" ")}
                     />
                     <div className={styles.extras}>
+                      {auto && (
+                        <button onClick={() => setAuto(false)}>
+                          Stop auto-advance
+                        </button>
+                      )}
+                      {index === 10 && (
+                        <Link href="/read/productivity-learning#page-8">
+                          MathDial analysis ↗
+                        </Link>
+                      )}
                       {[0, 1, 2, 6].includes(index) && (
                         <button onClick={activate}>
                           {index === 2

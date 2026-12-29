@@ -1,5 +1,5 @@
 ﻿"use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Pause, Play, Volume2 } from "lucide-react";
 import times from "@/data/narration.json";
 import styles from "./Voice.module.css";
@@ -7,10 +7,13 @@ import styles from "./Voice.module.css";
 export default function Voice({
   track,
   onCue,
+  onFinish,
 }: {
   track: number;
+  onFinish: () => void;
   onCue: (cue: number) => void;
 }) {
+  const next = useEffectEvent(onFinish);
   const audio = useRef<HTMLAudioElement>(null);
   const enabled = useRef(false);
   const [mode, setMode] = useState<
@@ -18,7 +21,9 @@ export default function Voice({
   >("off");
   useEffect(() => {
     const a = audio.current!;
+    let timer: number | undefined;
     const stop = () => {
+      clearTimeout(timer);
       enabled.current = false;
       a.pause();
       setMode("paused");
@@ -27,6 +32,7 @@ export default function Voice({
       if (document.hidden && enabled.current) stop();
     };
     const update = () =>
+      !a.paused &&
       onCue(times[track].filter((t) => t <= a.currentTime).length - 1);
     const play = () => {
       setMode("playing");
@@ -34,6 +40,9 @@ export default function Voice({
     };
     const done = () => {
       setMode("ready");
+      timer = window.setTimeout(() => {
+        if (enabled.current && a.ended) next();
+      }, 1250);
       onCue(-1);
     };
     const pause = () => {
@@ -45,7 +54,7 @@ export default function Voice({
     a.addEventListener("pause", pause);
     document.addEventListener("visibilitychange", hide);
     window.addEventListener("pagehide", stop);
-    a.src = "/mj/" + track + ".mp3";
+    a.src = "/mj/" + track + ".mp3?v=2";
     onCue(-1);
     let active = true;
     if (enabled.current)
@@ -58,6 +67,7 @@ export default function Voice({
     else setMode("off");
     return () => {
       active = false;
+      clearTimeout(timer);
       a.removeEventListener("timeupdate", update);
       a.removeEventListener("playing", play);
       a.removeEventListener("pause", pause);

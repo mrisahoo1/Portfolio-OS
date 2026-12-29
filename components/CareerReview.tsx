@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   education,
@@ -31,9 +32,10 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
       <h1>Mrityunjay Sahoo</h1>
       <h2>Machine Learning Engineer</h2>
       <p>
-        I build AI systems that retrieve evidence, work within permissions and
-        turn preferences into decisions. At Momentum Services I’m following the
-        data further upstream, from how it enters a system to who can use it.
+        At Volkswagen, I wanted Audi engineers to be able to check an answer
+        against a repair record. In my independent research, I ask a related
+        question. How do we know an AI system can handle a problem it hasn’t
+        seen before?
       </p>
       <ContactLinks />
       <div className="actions">
@@ -54,9 +56,43 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
       </div>
 
       {!printable && (
+        <div className={css.academic}>
+          <div>
+            <p className="eyebrow">Independent research · MathDial</p>
+            <h2>How many test problems were new?</h2>
+            <p>
+              With AI assistance, I compared question IDs across training and
+              test dialogues. Of 394 distinct test problems, 76 appeared only in
+              the test set. That distinction changes what we can infer from a
+              new conversation.
+            </p>
+            <div className={css.links}>
+              <Link href="/read/productivity-learning#page-8">
+                Inspect the analysis →
+              </Link>
+              <Link href="/research">All case studies →</Link>
+            </div>
+          </div>
+          <Link href="/nano-epl">
+            <Image
+              width={1190}
+              height={820}
+              src="/work/nano-award.jpg"
+              alt="NIIT University winning certificate, Nano-EL Premiere League 2019"
+              unoptimized
+            />
+            <b>Nano EPL winner · 2019 ↗</b>
+            <span>
+              NIIT University’s Erasmus+ funded Nano-Electronics Project
+              inspired the competition.
+            </span>
+          </Link>
+        </div>
+      )}
+      {!printable && (
         <details open className={css.intro} id="early-years">
           <summary>Before engineering · Navi Mumbai to Neemrana</summary>
-          <Link href="/nano-epl">Nano EPL 2019 · Winning project ↗</Link>
+
           <p>
             My story began in 2001 in Kharghar, Navi Mumbai. I love football and
             the conversations that start around a game. These days the same
