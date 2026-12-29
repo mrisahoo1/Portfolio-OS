@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { chapters } from "@/data/journey";
 import { tour, welcome } from "@/data/host";
-import MJ from "./MJ";
+import Surface from "./Surface";
 import Voice from "./Voice";
 import Evidence from "./Evidence";
 import styles from "./Guide.module.css";
@@ -47,8 +47,7 @@ export default function Journey() {
   const [campus, focusCampus] = useState(0);
   const [hubTab, setHubTab] = useState(-1);
   const [letter, showLetter] = useState(false);
-  const [word, setWord] = useState(-1);
-  const [speaking, speak] = useState(false);
+  const [cue, setCue] = useState(-1);
   const [index, select] = useState(-1),
     [overview, showMap] = useState(false),
     [quality, mode] = useState(-1),
@@ -58,7 +57,11 @@ export default function Journey() {
     [kicked, kick] = useState(false);
   const intro = index < 0,
     c = chapters[Math.max(index, 0)],
-    title = intro ? "Hi, I’m MJ." : tour[index][0],
+    title = intro
+      ? "Mrityunjay Sahoo"
+      : index === 2 && campus === 2
+        ? "TEDx curator"
+        : tour[index][0],
     speech = intro
       ? welcome
       : index === 2 && campus
@@ -66,6 +69,8 @@ export default function Journey() {
           ? "The competition drew inspiration from an Erasmus+ funded Nano-Electronics Project. Mrityunjay coordinated the research of eleven students designing the Healistic H1 wristband."
           : "In 2020 he became Lead Curator at TEDxNIITUniversity. He worked with speakers to find the idea they most wanted the audience to take home."
         : tour[index][1],
+    track = index === 2 && campus ? 13 + campus : index + 1,
+    sentences = speech.split(/(?<=[.?]) /),
     plain = quality === 2 || error;
   const map = useCallback((on: boolean) => {
     state.current.overview = on;
@@ -209,12 +214,14 @@ export default function Journey() {
         map(false);
         settings(false);
       }
+      if (intro && e.key === "Enter" && !e.repeat && e.target === document.body)
+        go(0);
       if (e.key === "ArrowRight" && index < last) go(index + 1);
       if (e.key === "ArrowLeft" && index >= 0) go(index - 1);
     };
     window.addEventListener("keydown", keyboard);
     return () => window.removeEventListener("keydown", keyboard);
-  }, [go, index, map]);
+  }, [go, index, map, intro]);
   function activate() {
     setHubTab(0);
     if (overview) return;
@@ -320,46 +327,52 @@ export default function Journey() {
           </div>
         ) : (
           <>
-            <div className={styles.host}>
-              <MJ speaking={speaking} />
-            </div>
             <section className={styles.script} aria-label="MJ’s tour">
               <div className={styles.meta}>
-                <span>{intro ? "Mrityunjay Sahoo" : c.period}</span>
-                <Voice
-                  text={title + " " + speech}
-                  onSpeaking={speak}
-                  onWord={setWord}
-                />
+                {!intro && <span>{c.period}</span>}
+                <Voice track={track} onCue={setCue} />
               </div>
-              <div key={index} className={styles.words}>
-                <h1>
-                  {intro ? (
-                    <>
-                      Hi, I’m <em>MJ.</em>
-                    </>
-                  ) : (
-                    title
-                  )}
-                </h1>
-                {!intro && <strong>{c.place}</strong>}
-                <p aria-live="polite">{speech}</p>
+              <div key={track} className={styles.words}>
                 {intro ? (
-                  <div className={styles.start}>
-                    <button onClick={() => go(0)}>
-                      Start the journey <ArrowDown />
-                    </button>
+                  <>
+                    <div className={styles.plate}>
+                      <Surface />
+                      <div className={styles.terminal}>
+                        <span /> MJ · ONLINE
+                      </div>
+                      <h1>
+                        Mrityunjay
+                        <br />
+                        <em>Sahoo</em>
+                      </h1>
+                      <strong>Machine Learning Engineer</strong>
+                      <button onClick={() => go(0)}>
+                        Start the journey <ArrowDown />
+                      </button>
+                    </div>
+                    <p>
+                      {cue < 0
+                        ? "Hi, I’m MJ. I’ll be your guide."
+                        : sentences[cue]}
+                    </p>
                     <Link href="/projects">Browse work ↗</Link>
-                  </div>
+                  </>
                 ) : (
                   <>
+                    <h1>{title}</h1>
+                    <strong>{c.place}</strong>
+                    <p aria-live="polite">
+                      {sentences.map((line, i) => (
+                        <span key={i} data-live={i === cue}>
+                          {line}{" "}
+                        </span>
+                      ))}
+                    </p>
                     <Evidence
                       index={index}
-                      spoken={
-                        speaking
-                          ? (title + " " + speech).slice(0, word + 1)
-                          : ""
-                      }
+                      cue={cue}
+                      campus={campus}
+                      spoken={sentences.slice(0, cue + 1).join(" ")}
                     />
                     <div className={styles.extras}>
                       {[0, 1, 2, 6].includes(index) && (
@@ -398,7 +411,7 @@ export default function Journey() {
             </section>
           </>
         )}
-        {!overview && (
+        {!intro && !overview && (
           <footer className="dock">
             <button className="overview" onClick={() => map(true)}>
               <Atlas />

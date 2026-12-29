@@ -112,9 +112,13 @@ const evidence: Exhibit[][] = [
 export default function Evidence({
   index,
   spoken,
+  cue,
+  campus,
 }: {
   index: number;
   spoken: string;
+  cue: number;
+  campus: number;
 }) {
   const cues: Record<number, string[]> = {
     2: ["Nano", "speakers"],
@@ -128,8 +132,105 @@ export default function Evidence({
     11: ["FruitLocal", "Battle", "job", "RupeeLens"],
     12: ["study", "project", "timeline"],
   };
-  const cue = (cues[index] ?? []).map((term) => spoken.indexOf(term));
-  const highlight = cue.indexOf(Math.max(0, ...cue));
+  const matches = (cues[index] ?? []).map((term) => spoken.indexOf(term));
+  const highlight = matches.indexOf(Math.max(0, ...matches));
+
+  const step = Math.max(0, Math.min(2, cue));
+  const features: Record<number, [string, string, string, string?][]> = {
+    2: [
+      [
+        "Healistic H1",
+        "Winning wearable concept · 2019",
+        "/nano-epl",
+        "/work/h1.jpg",
+      ],
+      [
+        "Sensor research",
+        "Five measurements, one mobile app",
+        "/nano-epl",
+        "/work/health.png",
+      ],
+      ["TEDxNIITUniversity", "Lead curator · 2020", "/about#early-years"],
+    ],
+    4: [
+      [
+        "Maintenance Copilot",
+        "Audi · Neckarsulm",
+        "/projects#maintenance-copilot",
+      ],
+      [
+        "Maintenance Copilot",
+        "Azure retrieval assistant · Audi",
+        "/projects#maintenance-copilot",
+      ],
+      [
+        "Maintenance Copilot",
+        "SAP repairs + manuals → cited answers",
+        "/projects#maintenance-copilot",
+      ],
+    ],
+    5: [
+      [
+        "Digital Library",
+        "Regulatory search · United States",
+        "/projects#digital-library",
+      ],
+      [
+        "Digital Library",
+        "Scanned documents + tables",
+        "/projects#digital-library",
+      ],
+      [
+        "Digital Library",
+        "Answers linked to the original page",
+        "/projects#digital-library",
+      ],
+    ],
+    6: [
+      ["AI Shots", "Co-lead · Watch the first episode", episodes[0].url],
+      ["Tech Bytes", "Weekly sessions for colleagues", "/about#leadership"],
+      ["Recognition", "A letter sent home", "/cv#leadership"],
+    ],
+  };
+  if (features[index]) {
+    const active = index === 2 && campus ? (campus === 2 ? 2 : 0) : step;
+    const [name, detail, url, photo] = features[index][active];
+    const Symbol =
+      index === 2
+        ? Mic
+        : index === 6
+          ? [Play, Radio, BadgeCheck][active]
+          : index === 5
+            ? [BookOpen, FileSearch, ClipboardList][active]
+            : [Wrench, Network, Database][active];
+    return (
+      <nav aria-label="Chapter highlights">
+        <Link className={styles.feature} href={url}>
+          <span key={active}>
+            {photo ? (
+              <Image width={116} height={76} src={photo} alt="" unoptimized />
+            ) : (
+              <Symbol size={36} />
+            )}
+            <span>
+              <b>{name}</b>
+              {detail}
+            </span>
+          </span>
+          <ArrowUpRight size={20} />
+        </Link>
+        <div className={styles.related}>
+          {evidence[index]
+            .filter(([, href]) => href !== url)
+            .map(([label, href]) => (
+              <Link key={href} href={href}>
+                {label} ↗
+              </Link>
+            ))}
+        </div>
+      </nav>
+    );
+  }
   return (
     <nav key={index} aria-label="Chapter highlights" className={styles.row}>
       {evidence[index]?.map(([title, href, Art], i) => (

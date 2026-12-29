@@ -1,183 +1,108 @@
-"use client";
-
+﻿"use client";
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { Pause, Play, Volume2 } from "lucide-react";
+import times from "@/data/narration.json";
 import styles from "./Voice.module.css";
 
-type Mode = "checking" | "off" | "playing" | "paused" | "ready" | "unavailable";
-
 export default function Voice({
-  text,
-  onSpeaking,
-  onWord,
+  track,
+  onCue,
 }: {
-  text: string;
-  onSpeaking: (active: boolean) => void;
-  onWord: (offset: number) => void;
+  track: number;
+  onCue: (cue: number) => void;
 }) {
-  const [mode, setMode] = useState<Mode>("checking");
-  const notify = useRef(onSpeaking);
-  const controller = useRef<{
-    toggle: () => void;
-    chapter: (script: string) => void;
-  } | null>(null);
-
+  const audio = useRef<HTMLAudioElement>(null);
+  const enabled = useRef(false);
+  const [mode, setMode] = useState<
+    "off" | "playing" | "paused" | "ready" | "retry"
+  >("off");
   useEffect(() => {
-    notify.current = onSpeaking;
-  }, [onSpeaking]);
-
-  useEffect(() => {
-    const synth = window.speechSynthesis;
-    if (!synth || !window.SpeechSynthesisUtterance) {
-      queueMicrotask(() => setMode("unavailable"));
-      return;
-    }
-
-    let current: SpeechSynthesisUtterance | null = null;
-    let script = "";
-    let enabled = false;
-    let started = false;
-    let disposed = false;
-    let timer: number | undefined;
-
-    function cancel() {
-      clearTimeout(timer);
-      if (!current) return;
-      current.onboundary = null;
-      current.onstart = current.onend = current.onerror = null;
-      current = null;
-      started = false;
-      synth.cancel();
-      if (synth.paused) synth.resume();
-      notify.current(false);
-    }
-
-    function failed() {
-      enabled = false;
-      cancel();
-      setMode("unavailable");
-    }
-
-    function read() {
-      if (!enabled || disposed || document.hidden || !script.trim()) return;
-      const line = new SpeechSynthesisUtterance(script);
-      line.lang = "en-IN";
-      line.onboundary = (e) =>
-        onWord(e.charIndex + Math.max(0, e.charLength || 0));
-      current = line;
+    const a = audio.current!;
+    const stop = () => {
+      enabled.current = false;
+      a.pause();
+      setMode("paused");
+    };
+    const hide = () => {
+      if (document.hidden && enabled.current) stop();
+    };
+    const update = () =>
+      onCue(times[track].filter((t) => t <= a.currentTime).length - 1);
+    const play = () => {
       setMode("playing");
-      line.onstart = () => {
-        clearTimeout(timer);
-        onWord(-1);
-        started = true;
-        notify.current(enabled);
-      };
-      line.onend = () => {
-        clearTimeout(timer);
-        current = null;
-        started = false;
-        notify.current(false);
-        setMode(enabled ? "ready" : "off");
-      };
-      line.onerror = failed;
-      timer = window.setTimeout(failed, 8000);
-      try {
-        if (synth.paused) synth.resume();
-        synth.speak(line);
-      } catch {
-        failed();
-      }
-    }
-
-    function stop() {
-      if (!enabled && !current) return;
-      enabled = false;
-      cancel();
-      setMode("off");
-    }
-
-    function visibility() {
-      if (document.hidden) stop();
-    }
-
-    controller.current = {
-      toggle() {
-        clearTimeout(timer);
-        enabled = !enabled;
-        if (!enabled) {
-          if (current && started) {
-            synth.pause();
-            notify.current(false);
-            setMode("paused");
-          } else {
-            cancel();
-            setMode("off");
-          }
-        } else if (current) {
-          synth.resume();
-          notify.current(true);
-          setMode("playing");
-        } else {
-          // The first utterance is started directly by a user gesture.
-          read();
-        }
-      },
-      chapter(next) {
-        if (script === next) return;
-        script = next;
-        cancel();
-        if (enabled) {
-          // Skip intermediate chapters during a fast scroll.
-          timer = window.setTimeout(read, 250);
-        } else {
-          setMode("off");
-        }
-      },
+      update();
     };
-    document.addEventListener("visibilitychange", visibility);
+    const done = () => {
+      setMode("ready");
+      onCue(-1);
+    };
+    const pause = () => {
+      if (!a.ended) setMode("paused");
+    };
+    a.addEventListener("timeupdate", update);
+    a.addEventListener("playing", play);
+    a.addEventListener("ended", done);
+    a.addEventListener("pause", pause);
+    document.addEventListener("visibilitychange", hide);
     window.addEventListener("pagehide", stop);
+    a.src = "/mj/" + track + ".mp3";
+    onCue(-1);
+    let active = true;
+    if (enabled.current)
+      a.play().catch(() => {
+        if (active) {
+          enabled.current = false;
+          setMode("retry");
+        }
+      });
+    else setMode("off");
     return () => {
-      disposed = true;
-      controller.current = null;
-      document.removeEventListener("visibilitychange", visibility);
+      active = false;
+      a.removeEventListener("timeupdate", update);
+      a.removeEventListener("playing", play);
+      a.removeEventListener("pause", pause);
+      a.removeEventListener("ended", done);
+      document.removeEventListener("visibilitychange", hide);
       window.removeEventListener("pagehide", stop);
-      cancel();
+      a.pause();
     };
-  }, [onWord]);
-
-  useEffect(() => {
-    controller.current?.chapter(text);
-  }, [text]);
-
-  const label = {
-    checking: "Listen to MJ",
-    off: "Listen to MJ",
-    playing: "Pause MJ",
-    paused: "Resume MJ",
-    ready: "Mute MJ",
-    unavailable: "Voice unavailable",
-  }[mode];
-  const Icon =
-    mode === "playing"
-      ? Pause
-      : mode === "unavailable"
-        ? VolumeX
-        : mode === "ready"
-          ? Volume2
-          : Play;
-
+  }, [track, onCue]);
+  const Icon = mode === "playing" ? Pause : mode === "ready" ? Volume2 : Play;
   return (
-    <button
-      type="button"
-      className={styles.voice}
-      disabled={!text.trim() || mode === "checking" || mode === "unavailable"}
-      onClick={() => controller.current?.toggle()}
-      title={
-        mode === "ready" ? "MJ will read the next chapter as you scroll" : label
-      }
-    >
-      <Icon aria-hidden="true" size={16} />
-      <span aria-live="polite">{label}</span>
-    </button>
+    <>
+      <audio ref={audio} preload="none" />
+      <button
+        type="button"
+        className={styles.voice}
+        onClick={() => {
+          const a = audio.current!;
+          if (enabled.current) {
+            enabled.current = false;
+            a.pause();
+            if (mode === "ready") setMode("off");
+          } else {
+            enabled.current = true;
+            if (mode === "retry") a.load();
+            a.play().catch((e) => {
+              if (e.name !== "AbortError") {
+                enabled.current = false;
+                setMode("retry");
+              }
+            });
+          }
+        }}
+      >
+        <Icon size={16} aria-hidden />
+        {
+          {
+            off: "Listen to MJ",
+            playing: "Pause MJ",
+            paused: "Resume MJ",
+            ready: "Mute MJ",
+            retry: "Retry audio",
+          }[mode]
+        }
+      </button>
+    </>
   );
 }

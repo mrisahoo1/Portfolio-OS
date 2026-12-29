@@ -37,13 +37,13 @@ async function audit(page) {
 try {
   p.setDefaultTimeout(45000);
   await p.goto("/");
-  await p.locator(".ready canvas").waitFor();
+  await p.locator("section canvas").waitFor();
   await shot("desktop");
   timing.desktop = await p.evaluate(() =>
     performance.getEntriesByType("paint").map((e) => [e.name, e.startTime]),
   );
   await audit(p);
-  await expect(p.locator("h1")).toContainText("MJ");
+  await expect(p.locator("h1")).toContainText("Mrityunjay");
   await p.mouse.wheel(0, 900);
   await expect(p.locator("h1")).toHaveText(tour[0][0]);
   await shot("childhood");
@@ -53,12 +53,12 @@ try {
   await button("All").click();
   await expect(p.locator("#work article")).toHaveCount(4);
   await p.goto("/journey#home");
-  await p.locator(".ready canvas").waitFor();
+  await p.locator(".ready .visual canvas").waitFor();
   await button("World overview").click();
   await shot("overview");
   await p.locator(".pin").nth(2).click();
-  await expect(p.locator("h1")).toHaveText("Finding his voice");
-  await p.locator(".ready canvas").waitFor();
+  await expect(p.locator("h1")).toHaveText("Nano EPL winners");
+  await p.locator(".ready .visual canvas").waitFor();
   await shot("university");
   await button("Campus highlights").click();
   await expect(p.locator("main section")).toContainText("Erasmus+");
@@ -68,6 +68,16 @@ try {
   await p.waitForTimeout(1400);
   await p.locator(".pin").nth(4).click();
   await shot("factory");
+  await button("Listen to MJ").click();
+  await expect(p.locator("audio")).toHaveJSProperty("paused", false);
+  await p.locator("audio").evaluate((a) => {
+    a.currentTime = 11;
+  });
+  await expect(p.locator("nav[aria-label='Chapter highlights']")).toContainText(
+    "SAP repairs",
+  );
+  await button("Pause MJ").click();
+  await button("Resume MJ").click();
   await expect(
     p.getByText("My Volkswagen role", { exact: false }),
   ).toBeVisible();
@@ -94,10 +104,10 @@ try {
   await expect(p.getByRole("status")).toContainText("moving object");
   await p.goto("/");
   await p.setViewportSize({ width: 390, height: 844 });
-  await p.locator("canvas").first().waitFor();
+  await p.locator("section canvas").waitFor();
   await shot("mobile");
   await p.getByText("Start the journey").click();
-  await p.locator(".ready canvas").waitFor();
+  await p.locator(".ready .visual canvas").waitFor();
   await button("World overview").click();
   await p.locator(".pin").nth(4).click();
   await shot("mobile-factory");

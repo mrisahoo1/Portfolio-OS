@@ -1,5 +1,5 @@
 ﻿export const welcome =
-  "Mrityunjay Sahoo built me. He’s a machine learning engineer, a football fan, and the person I’d like you to meet. Let me show you how he got here.";
+  "Hi, I’m MJ. Mrityunjay Sahoo built me. Let me show you what he’s been working on.";
 export const tour = [
   [
     "Where it began",
@@ -7,23 +7,23 @@ export const tour = [
   ],
   [
     "Eyes on the ball",
-    "He loves football. Here’s a question he likes to ask. When a player blocks your view of the ball, you still know where to look. How would a robot like me do that?",
+    "He loves football. Here’s a question he likes to ask. When a player blocks your view of the ball, you still know where to look. How would you teach a robot to do that?",
   ],
   [
-    "Finding his voice",
-    "At NIIT University, he studied computer science and AI. His team won Nano EPL with a wearable health concept. By 2020, he was helping speakers shape their talks as TEDx lead curator.",
+    "Nano EPL winners",
+    "At NIIT University, his team of eleven won Nano EPL with the Healistic H1. Mrityunjay coordinated sensor research for a wristband that could send readings to a phone. A year later, he became lead curator at TEDx.",
   ],
   [
     "What does a score tell you?",
     "At Mercer Mettl, he helped clients decide which coding and data science skills to test, then designed reports that explained what a candidate could do.",
   ],
   [
-    "On the factory floor",
-    "Working from Pune with Audi’s team in Germany, he built Maintenance Copilot. Engineers could look up repair histories and technical manuals together, then check the source of an answer.",
+    "Maintenance Copilot",
+    "When a machine breaks down, what fixed it last time? At Volkswagen, Mrityunjay built Maintenance Copilot with Audi’s team in Germany. He connected SAP repair records and technical manuals in Azure so engineers could check each answer against the original source.",
   ],
   [
     "Digital Library",
-    "For American clients, he built search across scanned regulations, tables and text. If an answer looked off, he could trace it back to the exact page.",
+    "At Volkswagen, he built Digital Library for American clients. His search system could read scanned regulations, including the tables. Each result led back to the page it came from.",
   ],
   [
     "Behind the mic",
