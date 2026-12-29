@@ -757,3 +757,7 @@
     font-size: 12px;
   }
 }
+
+.grid article {
+  position: relative;
+}

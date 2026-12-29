@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { TryProject } from "./Explore";
 import { projects } from "@/lib/projectCases";
 
 import s from "./Portfolio.module.css";
@@ -109,6 +110,7 @@ export function Gallery({ standalone = false }) {
                     <ArrowUpRight />
                   </h3>
                 </Link>
+                <TryProject slug={slug} title={project.title} />
                 <p>{line}</p>
                 {slug === "fruitlocal" && (
                   <>

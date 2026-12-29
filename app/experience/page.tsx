@@ -1,3 +1,4 @@
+import { CareerTimeline } from "@/components/Explore";
 import { roles } from "@/lib/career";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,13 +19,7 @@ export default function Experience() {
     <main className={"page " + css.review}>
       <p className="eyebrow">Professional journey · India</p>
       <h1>Experience</h1>
-      <nav className={css.links} aria-label="Employers">
-        {roles.map((role) => (
-          <a key={role.id} href={"#" + role.id}>
-            {role.company.split(" ")[0]}
-          </a>
-        ))}
-      </nav>
+      <CareerTimeline />
       {roles.map((role) => (
         <article className={css.role} key={role.id} id={role.id}>
           <p className="eyebrow">

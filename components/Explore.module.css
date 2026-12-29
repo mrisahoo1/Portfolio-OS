@@ -1,0 +1,201 @@
+﻿.timeline {
+  margin-top: 2rem;
+}
+.stops {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.stops button {
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  display: block;
+  border: 0;
+  color: #c9c9d5;
+  padding: 8px 0 18px;
+  border-bottom: 2px solid #464752;
+  position: relative;
+  font-size: clamp(13px, 1.3vw, 17px);
+}
+.stops button:after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  background: #808497;
+}
+.stops button[aria-pressed="true"],
+.stops button:hover {
+  color: #ffb690;
+  background: none;
+  border-color: currentColor;
+}
+.stops button[aria-pressed="true"]:after {
+  background: currentColor;
+  box-shadow: 0 0 14px #ffae81;
+}
+.stops small {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+.spotlight {
+  margin-top: 24px;
+  background:
+    radial-gradient(ellipse at 17% 52%, #463029, transparent 46%), #161820;
+  border-radius: 22px;
+}
+.spotlight > div {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  align-items: center;
+  gap: 3%;
+  padding: 1rem 4% 1rem 1%;
+}
+.spotlight img {
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: contain;
+}
+.spotlight small {
+  color: #ffbf93;
+  font-weight: 650;
+}
+.spotlight h2 {
+  font: 400 clamp(2rem, 3.4vw, 3.25rem)/1.05 var(--serif);
+  letter-spacing: -0.025em;
+}
+.spotlight a {
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-underline-offset: 5px;
+}
+.index {
+  position: sticky;
+  top: 82px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  overflow: auto;
+  gap: 0.4rem;
+  padding: 0.75rem 0;
+  background: #0b0d12f5;
+  scrollbar-width: thin;
+}
+.index a {
+  white-space: nowrap;
+  text-decoration: none;
+  padding: 0.7rem 1rem;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 700;
+  background: #191d26;
+}
+.index a[aria-current],
+.index a:hover {
+  background: #ffb58c;
+  color: #211712;
+}
+.try {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #10121bf5;
+  color: white;
+  border: 1px solid #ffffff54;
+  font-size: 0.83rem;
+  padding: 11px 16px;
+  box-shadow: 0 5px 18px #0003;
+}
+.try:hover {
+  background: #fff;
+  color: #191b24;
+}
+.demo {
+  width: min(1030px, 94vw);
+  padding: 0;
+  max-height: 89dvh;
+}
+.demoBar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #171a23;
+  border-bottom: 1px solid #ffffff30;
+  padding: 10px 20px;
+  z-index: 1;
+}
+.demoBar a {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 700;
+}
+.demo :global(.demo) {
+  border: 0;
+  margin: 0;
+  padding: clamp(14px, 3vw, 34px);
+}
+.demo :global(.demo) h2 {
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+}
+@media (max-width: 759px) {
+  .index {
+    top: 63px;
+  }
+  .index a {
+    font-size: 13px;
+    padding: 0.65rem 0.85rem;
+  }
+  .stops {
+    display: flex;
+    overflow: auto;
+    padding-block: 4px 9px;
+    scrollbar-width: thin;
+  }
+  .stops button {
+    min-width: max-content;
+    padding-right: 18px;
+  }
+  .spotlight > div {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+    gap: 8px;
+  }
+  .spotlight img {
+    height: 155px;
+  }
+  .try {
+    top: 8px;
+    right: 8px;
+    padding: 9px 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spotlight > div,
+  .demo[open] {
+    animation: arrive 0.4s both;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(9px);
+    }
+  }
+  .index a {
+    transition: background 0.2s;
+  }
+}
+@media print {
+  .index {
+    display: none;
+  }
+}

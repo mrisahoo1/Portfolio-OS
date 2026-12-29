@@ -1,3 +1,4 @@
+import { CvIndex } from "./Explore";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -107,6 +108,7 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
           </p>
         </details>
       )}
+      {printable && <CvIndex />}
       <section id="experience">
         <h2>Experience</h2>
         {roles.map((role) => (
@@ -174,7 +176,10 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
           ["Independent case studies", studyLinks],
         ] as const
       ).map(([title, links]) => (
-        <section key={title}>
+        <section
+          id={title === "Selected projects" ? "work" : "studies"}
+          key={title}
+        >
           <h2>{title}</h2>
           <div className={css.links}>
             {links.map(([label, href]) => (
@@ -206,9 +211,12 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
         </p>
         <Link href="/experience#leadership">Visit the leadership hub →</Link>
         <p>
-          My team won the 2019 Nano-Electronics Premier League (Nano EPL). NIIT
-          University’s Nano-Electronics Project, co-funded by Erasmus+, inspired
-          the competition.
+          My team won the 2019{" "}
+          <Link href="/nano-epl">
+            Nano-Electronics Premier League (Nano EPL)
+          </Link>
+          . NIIT University’s Nano-Electronics Project, co-funded by Erasmus+,
+          inspired the competition.
         </p>
         <p>
           I joined the TEDxNIITUniversity CEM team in 2019 and became Lead

@@ -50,6 +50,26 @@ const button = (name) => page.getByRole("button", { name, exact: true });
 const slider = (name) => page.getByRole("slider", { name });
 const result = () => page.locator("main [role=status]").first();
 const demos = {
+  "/cv": async () => {
+    const nav = page.getByRole("navigation", { name: "CV sections" });
+    const skills = nav.getByText("Skills");
+    await skills.click();
+    await expect(page.locator("#expertise")).toBeInViewport();
+    await expect(skills).toHaveAttribute("aria-current", "location");
+  },
+  "/projects": async () => {
+    await button("Try demo for FruitLocal").click();
+    await button("A requests 4").click();
+    await expect(result()).toContainText("1 available");
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  },
+  "/research": async () => {
+    await button("Methods").click();
+    await expect(page.getByText(/I grouped the test/)).toBeVisible();
+    await button("Limitations").click();
+    await expect(page.getByText(/I haven’t run robot/)).toBeVisible();
+  },
   "/projects/fruitlocal": async () => {
     await expect(result()).toContainText("5 available");
     for (const [label, n] of [
@@ -122,6 +142,8 @@ const demos = {
     await expect(page.locator("output")).toContainText("+89.01%");
   },
   "/experience": async () => {
+    await page.getByRole("button", { name: /SnapWork/ }).click();
+    await expect(page.getByText("Planning a budget")).toBeVisible();
     for (const id of [
       "momentum",
       "snapwork",
