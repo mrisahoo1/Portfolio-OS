@@ -37,7 +37,7 @@ async function audit(page) {
 try {
   p.setDefaultTimeout(45000);
   await p.goto("/");
-  await p.locator("section canvas").waitFor();
+  await p.locator("canvas[data-track]").waitFor();
   await shot("desktop");
   timing.desktop = await p.evaluate(() =>
     performance.getEntriesByType("paint").map((e) => [e.name, e.startTime]),
@@ -104,7 +104,7 @@ try {
   await expect(p.getByRole("status")).toContainText("moving object");
   await p.goto("/");
   await p.setViewportSize({ width: 390, height: 844 });
-  await p.locator("section canvas").waitFor();
+  await p.locator("canvas[data-track]").waitFor();
   await shot("mobile");
   await p.getByText("Start the journey").click();
   await p.locator(".ready .visual canvas").waitFor();
@@ -115,7 +115,7 @@ try {
   await shot("landscape");
   await button("Rendering quality").click();
   await button("Reading").click();
-  await expect(p.locator("canvas")).toHaveCount(0);
+  await expect(p.locator(".visual canvas")).toHaveCount(0);
   await p.close();
   await context.close();
   await p.video().saveAs(dir + "/walkthrough.webm");
@@ -141,7 +141,7 @@ try {
   );
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
   await f.goto("/journey#research");
-  await expect(f.locator("canvas")).toHaveCount(0);
+  await expect(f.locator(".visual canvas")).toHaveCount(0);
   await expect(f.locator("h1")).toHaveText("Questions he keeps asking");
   await audit(f);
   await f.emulateMedia({ reducedMotion: "no-preference" });

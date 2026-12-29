@@ -327,6 +327,7 @@ export default function Journey() {
           </div>
         ) : (
           <>
+            <Surface index={index} track={track} />
             <section className={styles.script} aria-label="MJ’s tour">
               <div className={styles.meta}>
                 {!intro && <span>{c.period}</span>}
@@ -336,14 +337,8 @@ export default function Journey() {
                 {intro ? (
                   <>
                     <div className={styles.plate}>
-                      <Surface />
-                      <div className={styles.terminal}>
-                        <span /> MJ · ONLINE
-                      </div>
                       <h1>
-                        Mrityunjay
-                        <br />
-                        <em>Sahoo</em>
+                        Mrityunjay <em>Sahoo</em>
                       </h1>
                       <strong>Machine Learning Engineer</strong>
                       <button onClick={() => go(0)}>
