@@ -27,27 +27,27 @@ export const tour = [
   ],
   [
     "Behind the mic",
-    "He helped lead AI Shots at Volkswagen and presented the first episode. He also hosted Tech Bytes, a weekly hour for colleagues to share experiments. One of his favourite memories is a letter sent home.",
+    "He co-led AI Shots at Volkswagen and opened the series with a talk on how AI evolved from hand-written rules to language models. He also hosted Tech Bytes, a weekly hour for colleagues to share experiments. Open the envelope to read the recognition letter his family received.",
   ],
   [
     "Connecting clauses",
-    "At Latent Bridge, he built and evaluated a system that followed relationships between entities in legal documents. He also automated sustainability data collection with Semantic Kernel.",
+    "At Latent Bridge, he built and evaluated a search tool that connected contract clauses to the people and companies they referred to. He also automated sustainability data collection with Semantic Kernel.",
   ],
   [
     "Making a budget work",
-    "At SnapWork, he built financial agents and traced their tool calls. For Spend Analyzer, he used mathematical optimisation to compare spending plans within a budget.",
+    "At SnapWork, he built Spend Analyzer to compare budgets. If rent stays fixed, which expenses can change to meet a savings goal? He also tracked which tools each financial assistant used to produce its answer.",
   ],
   [
-    "The data behind AI",
-    "At Momentum Services, he deployed a prototype AI assistant on Databricks with a team in South Africa. He kept each user’s session separate and logged access checks.",
+    "Keeping conversations private",
+    "At Momentum Services, he deployed a prototype AI assistant on Databricks with a team in South Africa. Each person signed in to a separate session. He also prototyped a way to check and record who could use each AI model.",
   ],
   [
-    "Questions he keeps asking",
-    "In his study of AI and learning, he found that 318 of 394 test questions also appeared in training. He also reviewed how clutter affects robot vision and analysed the growth of quick commerce.",
+    "Three independent studies",
+    "Can an AI tutor solve a maths problem it hasn’t seen before? Mrityunjay checked how often test problems appeared in the training data. His other studies explore how robots recognise objects in clutter and how rapid delivery affects local shops.",
   ],
   [
     "Built after hours",
-    "Here’s his own work. FruitLocal manages stock for local sellers. RAG Battle Arena compares search results. He also built a job search engine and RupeeLens, a personal spending dashboard.",
+    "Here’s his own work. FruitLocal manages stock for local sellers. RAG Battle Arena shows which passages four search methods return for the same question. He also built a job search engine and RupeeLens, a personal spending dashboard.",
   ],
   [
     "Over to you",

@@ -7,22 +7,22 @@ import s from "./Portfolio.module.css";
 const archive = [
   [
     "Certificate",
-    "nano-award.jpg",
+    "nano-certificate.webp",
     "NIIT University · Certificate of Recognition · 2019. The handwritten name reads Mrityunjay Manoj Kumar.",
   ],
   [
     "Wristband",
-    "h1.jpg",
+    "nano-h1.webp",
     "Our original 2019 renders of the Healistic H1 in three colours.",
   ],
   [
     "Sensors",
-    "side.jpg",
+    "nano-side.webp",
     "We explored five measurements — heart rate, blood pressure, temperature, glucose and alcohol. The team considered how to fit the sensors into a wearable band.",
   ],
   [
     "App",
-    "health.png",
+    "nano-health.webp",
     "Our app concept showed readings over time. In my pitch slides, I traced the proposed path from the wristband to the phone and on to a chosen emergency contact.",
   ],
 ];
@@ -38,7 +38,7 @@ export function Nano() {
     () => 0,
   );
   const index = choice ?? start;
-  const [, src, text] = archive[index];
+  const [, , text] = archive[index];
   return (
     <section id="nano-epl" className={s.nano}>
       <div>
@@ -87,17 +87,24 @@ export function Nano() {
           ))}
         </div>
         <figure aria-live="polite">
-          <div key={src}>
-            <Image
-              fill
-              unoptimized
-              alt={
-                index === 0
-                  ? "NIIT University certificate recognising Mrityunjay Manoj Kumar as a winner of Nano-EL Premiere League 2019"
-                  : archive[index][0] + " design from the Healistic H1 archive"
-              }
-              src={"/work/" + src}
-            />
+          <div>
+            {archive.map(([label, src], i) => (
+              <Image
+                key={src}
+                fill
+                unoptimized
+                loading="eager"
+                fetchPriority={i === index ? "high" : "low"}
+                aria-hidden={i !== index}
+                style={{ opacity: i === index ? 1 : 0 }}
+                alt={
+                  i === 0
+                    ? "NIIT University certificate recognising Mrityunjay Manoj Kumar as a winner of Nano-EL Premiere League 2019"
+                    : label + " design from the Healistic H1 archive"
+                }
+                src={"/work/" + src}
+              />
+            ))}
           </div>
           <figcaption>{text}</figcaption>
         </figure>

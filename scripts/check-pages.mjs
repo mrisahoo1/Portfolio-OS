@@ -50,6 +50,16 @@ const button = (name) => page.getByRole("button", { name, exact: true });
 const slider = (name) => page.getByRole("slider", { name });
 const result = () => page.locator("main [role=status]").first();
 const demos = {
+  "/nano-epl": async () => {
+    const photos = page.locator("figure img");
+    await expect(photos).toHaveCount(4);
+    for (const label of ["Wristband", "Sensors", "App", "Certificate"]) {
+      await button(label).click();
+      await expect(
+        page.locator('figure img[aria-hidden="false"]'),
+      ).toHaveAttribute("alt", new RegExp(label, "i"));
+    }
+  },
   "/cv": async () => {
     const nav = page.getByRole("navigation", { name: "CV sections" });
     const skills = nav.getByText("Skills");
@@ -63,6 +73,22 @@ const demos = {
     await expect(result()).toContainText("1 available");
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
+    await button("Repair log").click();
+    await expect(page.locator("#maintenance-copilot")).toContainText(
+      "loose cable",
+    );
+    await button("Manual").click();
+    await expect(page.locator("#maintenance-copilot")).toContainText(
+      "position signal",
+    );
+    await button("Release notes").click();
+    await expect(
+      page.locator("#digital-library tr[data-match=true]"),
+    ).toContainText("Operations");
+    await button("Design review").click();
+    await expect(
+      page.locator("#digital-library tr[data-match=true]"),
+    ).toContainText("Engineering");
   },
   "/research": async () => {
     await button("Methods").click();

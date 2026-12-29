@@ -85,7 +85,7 @@ const audit: { name: string; rows: [string, number][]; explanation: string }[] =
         ["Test-only IDs", 76],
       ],
       explanation:
-        "318 ÷ 394 = 80.7% of test question IDs also appear in training.",
+        "Of 394 distinct maths problems used for testing, 318 (80.7%) also appeared in training conversations. A tutor could encounter a familiar problem in a new dialogue.",
     },
     {
       name: "Test only",
@@ -94,7 +94,7 @@ const audit: { name: string; rows: [string, number][]; explanation: string }[] =
         ["Their dialogues", 241],
       ],
       explanation:
-        "A question-disjoint evaluation can use 241 dialogues covering these 76 test-only problems.",
+        "To test the tutor on problems absent from training, evaluate the 241 conversations about these 76 problems separately.",
     },
   ];
 

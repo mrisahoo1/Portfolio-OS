@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { RepairExample, LibraryExample } from "./ProductionExamples";
 import { TryProject } from "./Explore";
 import { projects } from "@/lib/projectCases";
 
@@ -130,27 +131,34 @@ export function Gallery({ standalone = false }) {
       </div>
       <section className={s.lab} aria-label="Volkswagen projects">
         <span className={s.label}>Volkswagen · Production work</span>
-        <div id="maintenance-copilot">
-          <h3>Maintenance Copilot</h3>
-          <p>
-            I worked with Audi’s Neckarsulm team to connect SAP maintenance
-            histories and technical manuals in Azure. An engineer could check
-            the records behind an answer before deciding whether a past incident
-            applied to a new one.
-          </p>
-          <Link href="/experience#volkswagen">My role at Volkswagen ↗</Link>
+        <div className={s.production} id="maintenance-copilot">
+          <div>
+            <h3>Maintenance Copilot</h3>
+            <p>
+              When a machine stopped at Audi’s Neckarsulm plant, engineers
+              needed both the manual and a record of previous repairs. I built
+              an Azure assistant that searched technical manuals and SAP
+              maintenance histories together. Engineers could open the source
+              behind each answer.
+            </p>
+            <Link href="/experience#volkswagen">My role at Volkswagen ↗</Link>
+          </div>
+          <RepairExample />
         </div>
-        <div id="digital-library">
-          <h3>Digital Library</h3>
-          <p>
-            For American clients, I combined OCR, Azure AI Search, hybrid
-            retrieval and reranking to search regulatory documents. I traced
-            errors back through the pipeline to check whether a table had been
-            misread or the wrong page had been retrieved.
-          </p>
-          <Link href="/experience#library">
-            How I traced answers to sources ↗
-          </Link>
+        <div className={s.production} id="digital-library">
+          <div>
+            <h3>Digital Library</h3>
+            <p>
+              A search result is hard to verify when the answer sits in one cell
+              of a scanned table. For US clients, I built a library that
+              extracted text from regulatory documents, searched by keyword and
+              meaning, and linked each answer to the original page.
+            </p>
+            <Link href="/experience#library">
+              How I traced answers to sources ↗
+            </Link>
+          </div>
+          <LibraryExample />
         </div>
       </section>
       <aside className={s.lab}>

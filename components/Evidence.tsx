@@ -47,7 +47,7 @@ const evidence: Exhibit[][] = [
     ["Machine vision", "/research/humanoid-perception", Eye],
   ],
   [
-    ["Nano EPL win", chapters[2].href, "/work/h1.jpg"],
+    ["Nano EPL win", chapters[2].href, "/work/nano-band-thumb.webp"],
     ["TEDx curator", "/about#early-years", Mic],
     ["Coursework", "/about#education", GraduationCap],
   ],
@@ -81,17 +81,17 @@ const evidence: Exhibit[][] = [
   ],
   [
     [
-      "AI & learning",
+      "Testing AI tutors",
       "/research/productivity-learning",
       "/studies/productivity-learning.webp",
     ],
     [
-      "Humanoid vision",
+      "Robots in clutter",
       "/research/humanoid-perception",
       "/studies/humanoid-perception.webp",
     ],
     [
-      "Quick commerce",
+      "Delivery & shops",
       "/research/quick-commerce",
       "/studies/quick-commerce.webp",
     ],
@@ -128,7 +128,7 @@ export default function Evidence({
     7: ["company", "Semantic Kernel"],
     8: ["Rent", "Spend Analyzer"],
     9: ["assistant", "access", "South Africa"],
-    10: ["Seventy-six", "robot", "shop"],
+    10: ["AI tutor", "robot", "shop"],
     11: ["FruitLocal", "Battle", "job", "dashboard"],
     12: ["case studies", "project", "timeline"],
   };
@@ -142,19 +142,19 @@ export default function Evidence({
         "Winning certificate",
         "NIIT University · 2019",
         "/nano-epl",
-        "/work/nano-award.jpg",
+        "/work/nano-award-thumb.webp",
       ],
       [
         "Erasmus+ connection",
         "View the university’s certificate",
         "/nano-epl",
-        "/work/nano-award.jpg",
+        "/work/nano-award-thumb.webp",
       ],
       [
         "Healistic H1",
         "Five measurements, one mobile app",
         "/nano-epl#wristband",
-        "/work/h1.jpg",
+        "/work/nano-band-thumb.webp",
       ],
     ],
     4: [

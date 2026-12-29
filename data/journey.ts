@@ -92,9 +92,9 @@ export const chapters = [
   ],
   [
     "research",
-    "Independent studies",
-    "Research library",
-    "Questions I keep asking",
+    "Research",
+    "AI tutoring · Robot vision · Local retail",
+    "Independent research",
     "What can a learner do after the AI goes away? When should a robot ask for help? How does quick commerce affect a neighbourhood shop?",
     "Open the library",
     "/research",

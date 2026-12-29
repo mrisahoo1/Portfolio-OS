@@ -151,7 +151,7 @@ try {
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
   await f.goto("/journey#research");
   await expect(f.locator(".visual canvas")).toHaveCount(0);
-  await expect(f.locator("h1")).toHaveText("Questions he keeps asking");
+  await expect(f.locator("h1")).toHaveText("Three independent studies");
   await audit(f);
   await f.emulateMedia({ reducedMotion: "no-preference" });
   await f.addInitScript(() => {

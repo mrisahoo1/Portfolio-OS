@@ -49,9 +49,9 @@
     "At Momentum, he built a prototype that keeps our sessions separate. The tricky part was making access checks traceable."
   ],
   [
-    "Here’s a number worth remembering. Seventy-six.",
-    "That’s how many distinct maths problems in the test set were missing from training. Open page eight to see how he counted.",
-    "Or pick a different question. How does a robot choose the right mug? What happens to the shop down the street?"
+    "Imagine testing an AI tutor with a maths problem it’s already seen. What would a good answer really tell us?",
+    "He checked MathDial, a collection of maths tutoring conversations. Of the 394 problems used for testing, only 76 were missing from the training data.",
+    "His other studies ask how a robot picks the right mug in a crowded kitchen, and what ten-minute delivery means for the shop down the street."
   ],
   [
     "Two shoppers. One last pack of fruit. Who gets it? Try FruitLocal.",

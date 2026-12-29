@@ -62,10 +62,10 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
             <p className="eyebrow">Independent research · MathDial</p>
             <h2>How many test problems were new?</h2>
             <p>
-              With AI assistance, I compared question IDs across training and
-              test dialogues. Of 394 distinct test problems, 76 appeared only in
-              the test set. That distinction changes what we can infer from a
-              new conversation.
+              MathDial contains conversations between maths tutors and students.
+              With AI assistance, I compared its training and test examples by
+              problem ID. Only 76 of 394 test problems were absent from
+              training. A new conversation can still contain a familiar problem.
             </p>
             <div className={css.links}>
               <Link href="/read/productivity-learning#page-8">
@@ -78,7 +78,7 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
             <Image
               width={1190}
               height={820}
-              src="/work/nano-award.jpg"
+              src="/work/nano-certificate.webp"
               alt="NIIT University winning certificate, Nano-EL Premiere League 2019"
               unoptimized
             />

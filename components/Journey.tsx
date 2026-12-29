@@ -430,7 +430,7 @@ export default function Journey() {
                       )}
                       {index === 10 && (
                         <Link href="/read/productivity-learning#page-8">
-                          MathDial analysis ↗
+                          How he checked the test set ↗
                         </Link>
                       )}
                       {[0, 1, 2, 6].includes(index) && (

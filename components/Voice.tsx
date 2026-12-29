@@ -54,7 +54,7 @@ export default function Voice({
     a.addEventListener("pause", pause);
     document.addEventListener("visibilitychange", hide);
     window.addEventListener("pagehide", stop);
-    a.src = "/mj/" + track + ".mp3?v=2";
+    a.src = "/mj/" + track + ".mp3?v=3";
     onCue(-1);
     let active = true;
     if (enabled.current)
