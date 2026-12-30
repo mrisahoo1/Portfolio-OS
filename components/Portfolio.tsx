@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { RepairExample, LibraryExample } from "./ProductionExamples";
 import { TryProject } from "./Explore";
 import { projects } from "@/lib/projectCases";
@@ -161,21 +161,54 @@ export function Gallery({ standalone = false }) {
           <LibraryExample />
         </div>
       </section>
-      <aside className={s.lab}>
-        <span className={s.label}>From the lab · Prototype</span>
-        <h3>DealSignal Radar</h3>
-        <p>
-          Which companies deserve a closer look? I built an offline research
-          tool that ranks fictional companies using weighted signals. The score
-          sets a reading order. It doesn’t predict a deal.
-        </p>
-        <div className={s.flow}>
-          Evidence <ArrowRight /> Scoring <ArrowRight /> Review
+      <section
+        className={s.lab}
+        id="bbps-alumni-portal"
+        aria-labelledby="portal-title"
+      >
+        <span className={s.label}>Community project · Navi Mumbai</span>
+        <div className={s.production}>
+          <div>
+            <h3 id="portal-title">BBPS Alumni Portal</h3>
+            <p>
+              I studied at Bal Bharati Public School, Navi Mumbai, from nursery
+              through Class XII. When I was elected Vice President of its first
+              Alumni Association, I wanted to give graduates a way to stay in
+              touch between reunions.
+            </p>
+            <p>
+              I built the portal independently. Alumni can look up classmates,
+              find a mentor, share a job opening or organise a meetup. I used
+              Next.js, Drizzle and PostgreSQL to control which profile details
+              members can see.
+            </p>
+            <p className={s.launch}>Launch planned on the school’s domain.</p>
+            <div className={s.flow}>
+              <a href="https://github.com/mrisahoo1/alumni-portal">
+                View code ↗
+              </a>
+              <a href="/about#alumni">My role in the association ↗</a>
+            </div>
+          </div>
+          <a
+            className={s.portal}
+            href="/images/alumni.jpg"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Image
+              src="/images/alumni.jpg"
+              width={1440}
+              height={960}
+              alt="BBPS Navi Mumbai portal homepage with the alumni feed, directory and noticeboard"
+              unoptimized
+            />
+            <span>
+              Enlarge portal preview <ArrowUpRight size={17} />
+            </span>
+          </a>
         </div>
-        <a href="https://github.com/mrisahoo1/dealsignal-radar">
-          Explore the source ↗
-        </a>
-      </aside>
+      </section>
     </section>
   );
 }

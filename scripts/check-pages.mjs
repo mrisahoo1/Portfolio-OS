@@ -71,6 +71,12 @@ const demos = {
     await expect(skills).toHaveAttribute("aria-current", "location");
   },
   "/projects": async () => {
+    const portal = page.locator("#bbps-alumni-portal");
+    await expect(portal).toContainText("BBPS Alumni Portal");
+    await expect(
+      portal.getByText("View code", { exact: false }),
+    ).toHaveAttribute("href", "https://github.com/mrisahoo1/alumni-portal");
+    await expect(portal.locator("img")).toHaveJSProperty("naturalWidth", 1440);
     await button("Try demo for FruitLocal").click();
     await button("A requests 4").click();
     await expect(result()).toContainText("1 available");

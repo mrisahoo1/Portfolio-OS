@@ -25,7 +25,7 @@ function findAnswer(prompt: string) {
     portfolioKnowledge.find((item) => item.prompt.toLowerCase() === normalized)
       ?.response ??
     portfolioKnowledge.find((item) =>
-      ["rupeelens", "dealsignal", "alumni", "job search", "battle arena"].some(
+      ["rupeelens", "bbps", "alumni", "job search", "battle arena"].some(
         (name) =>
           normalized.includes(name) && item.prompt.toLowerCase().includes(name),
       ),

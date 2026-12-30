@@ -55,6 +55,12 @@ export const portfolioKnowledge = [
     source: "/about#school",
   },
   {
+    prompt: "Why did Mrityunjay build the BBPS Alumni Portal?",
+    response:
+      "As Vice President of the founding Alumni Association at Bal Bharati Public School, Navi Mumbai, he independently built a portal for alumni to reconnect, find mentors and share opportunities. Launch is planned on the school’s domain.",
+    source: "/projects#bbps-alumni-portal",
+  },
+  {
     prompt: "What are his research interests and career goals?",
     response:
       "He wants to pursue advanced study in AI and data engineering and investigate intelligent agents, language technologies, computer vision and robotics. His long-term goal is to develop trustworthy systems for practical problems with international teams.",

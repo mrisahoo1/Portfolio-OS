@@ -185,30 +185,6 @@ export const publicShowcaseProjects: Project[] = [
     ]
   },
   {
-    "title": "DealSignal Radar",
-    "domain": "Research prototype",
-    "source": "public",
-    "description": "Helps analysts decide which companies to research first by explaining signals and the evidence behind them. An offline prototype using fictional demo data, not real transaction forecasts.",
-    "tech": [
-      "Python",
-      "Streamlit",
-      "Pydantic",
-      "Evidence scoring"
-    ],
-    "impact": [
-      "Separates signal strength from evidence confidence",
-      "Traces scores back to source evidence",
-      "Demonstrates 14 fictional scenarios with transparent scoring rules"
-    ],
-    "links": [
-      {
-        "label": "View code",
-        "href": "https://github.com/mrisahoo1/dealsignal-radar",
-        "external": true
-      }
-    ]
-  },
-  {
     "title": "RupeeLens",
     "domain": "Personal finance",
     "source": "public",
@@ -242,10 +218,10 @@ export const publicShowcaseProjects: Project[] = [
     "title": "BBPS Alumni Portal",
     "domain": "Community platform",
     "source": "public",
-    "description": "A place for Bal Bharati Public School, Navi Mumbai alumni to reconnect, discover events, find mentors, and share career opportunities. Email sign-in is required for community features.",
+    "description": "I independently built the BBPS Alumni Portal for Bal Bharati Public School, Navi Mumbai, to help classmates reconnect, find mentors and share opportunities. Launch is planned on the school’s domain.",
     "tech": [
       "Next.js",
-      "Supabase",
+      "Drizzle ORM",
       "PostgreSQL",
       "Email authentication"
     ],
@@ -256,9 +232,8 @@ export const publicShowcaseProjects: Project[] = [
     ],
     "links": [
       {
-        "label": "Open app",
-        "href": "https://alumni-portal-sepia.vercel.app",
-        "external": true
+        "label": "Portal overview",
+        "href": "/projects#bbps-alumni-portal"
       },
       {
         "label": "View code",

@@ -69,6 +69,11 @@ function SchoolLeadership() {
           <a href="/Alumni-Meet-2026.pdf" target="_blank" rel="noreferrer">
             Read the school circular (PDF) ↗
           </a>
+          <p>
+            <a href="/projects#bbps-alumni-portal">
+              Explore the alumni portal I built ↗
+            </a>
+          </p>
         </figcaption>
       </figure>
     </section>

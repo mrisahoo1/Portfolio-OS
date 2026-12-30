@@ -437,6 +437,35 @@
   margin-top: 6vw;
   padding: 5vw 0 0;
 }
+.portal {
+  display: block;
+  padding: clamp(12px, 2vw, 26px);
+  background: linear-gradient(135deg, #173b50, #122331);
+  border-radius: 18px;
+  color: #fff;
+  text-decoration: none;
+}
+.portal img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+.portal span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  font-size: 14px;
+}
+.portal:hover span,
+.portal:focus-visible span {
+  text-decoration: underline;
+}
+.production .launch {
+  color: #ffcf9e;
+  font-weight: 700;
+}
 .flow {
   display: flex;
   align-items: center;
