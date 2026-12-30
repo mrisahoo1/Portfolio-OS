@@ -19,19 +19,19 @@ const screens = [
     "rag-battle-arena",
     "rag",
     "AI & search",
-    "I built a side-by-side comparison of four retrieval methods so I could see which passages a change in wording pushed out of view.",
+    "I built a lab that runs one question through four retrieval pipelines. You can follow a passage as its rank changes and export the evidence as JSON.",
   ],
   [
     "rupeelens",
     "rupeelens",
     "Platforms",
-    "I built a dashboard that reconciles bank, card and UPI records so moving money between accounts doesn’t inflate spending.",
+    "I built RupeeLens to reconcile bank, card and UPI records. You can trace a monthly total back to individual purchases and see how refunds and transfers affect it.",
   ],
   [
     "job-search-engine",
     "job",
     "AI & search",
-    "I combined European job feeds, removed duplicate listings and ranked roles against a résumé before drafting outreach.",
+    "I built Trailhead to rank jobs against a résumé and show which skills match, where the gaps are and why a role might be worth pursuing.",
   ],
 ];
 export function Gallery({ standalone = false }) {

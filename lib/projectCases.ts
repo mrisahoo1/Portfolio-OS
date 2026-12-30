@@ -9,6 +9,7 @@ export type EngineeringProject = {
   next: string;
   related: [string, string];
   live?: string;
+  demoHint?: string;
   image: string;
 };
 
@@ -38,7 +39,7 @@ export const projects: EngineeringProject[] = [
     field: "Information retrieval",
     question: "Which passage survives when I rephrase a question?",
     architecture:
-      "I wanted to see where a retrieval pipeline loses useful evidence. The Python backend splits documents into passages, searches by term frequency and signed hash vectors, then combines ranks with reciprocal rank fusion. A heuristic uses term overlap and topic cues to reorder the results.",
+      "I built RAG Battle Arena to compare vector, hybrid, reranked and agentic retrieval on the same question. Retrieval Lab shows which passages reach the final context and how their ranks change. The JSON export includes the retrieved text. The Python backend splits documents into passages, searches by term frequency and signed hash vectors, then combines ranks with reciprocal rank fusion. A heuristic uses term overlap and topic cues to reorder the results.",
     test: "Compare the same query across all four columns, then paraphrase it. Hash collisions can push unrelated passages up the list. These vectors encode tokens without a neural model. The reranker uses hand-written rules in place of a trained cross-encoder.",
     next: "I’d compare learned embeddings and neural reranking on a held-out set, recording Recall@K, mean reciprocal rank, citation correctness and latency. Unsupported questions need their own test for abstention.",
     related: [
@@ -47,16 +48,18 @@ export const projects: EngineeringProject[] = [
     ],
     live: "https://rag-battle-arena.vercel.app/",
     image: "compare.webp",
+    demoHint:
+      "Run a sample question, then open Retrieval Lab to compare passage rankings. Scores are heuristic. Timing, token usage and costs are simulated.",
   },
   {
     slug: "job-search-engine",
-    title: "Job Search Engine",
+    title: "Trailhead · Job Search Engine",
     repo: "Job-Search-Engine-powered-by-Adzuna-and-OpenAI",
     field: "Data engineering",
     question:
       "How many distinct jobs are hiding behind a page of near-identical listings?",
     architecture:
-      "I built a React and Vite workbench to organise a European job search. Python adapters turn Adzuna results and public feeds into a shared record. After deduplication the service compares skills, seniority, location and other preferences with a résumé. Optional OpenAI drafting starts after a person chooses a role.",
+      "I built Trailhead in React and Vite. Python adapters bring job feeds into a shared format so I can spot repeated listings before ranking roles against a résumé. The workspace shows matching skills, location and seniority alongside gaps. Applicants can save a role and review a tailored résumé or outreach draft.",
     test: "A repeated job title can describe multiple teams. I keep the original source alongside the normalised record so I can inspect conflicting requirements before merging listings.",
     next: "Provider coverage and incomplete descriptions limit the ranking. I’d label difficult pairs by hand and measure false merges separately from missed duplicates.",
     related: [
@@ -65,16 +68,21 @@ export const projects: EngineeringProject[] = [
     ],
     live: "https://job-search-curation-agent.vercel.app/",
     image: "job.webp",
+    demoHint:
+      "Choose “Try a sample search” to compare a sample résumé with a role, inspect the match and review potential gaps.",
   },
   {
     slug: "rupeelens",
     image: "rupeelens.webp",
     title: "RupeeLens",
     repo: "rupeelens",
+    live: "https://rupee-lens-alpha.vercel.app/",
+    demoHint:
+      "Check “Include sample data”, continue as a guest and choose June 2026 to explore 24 fictional transactions. Use fictional data only.",
     field: "Financial data",
     question: "If I move money between accounts, did I actually spend it?",
     architecture:
-      "I built RupeeLens to reconcile Indian bank, card, UPI and manual entries. A FastAPI service normalises merchant descriptions, flags transfers and card payments, and learns merchant rules from corrections. The React dashboard groups the remaining spend by category.",
+      "I built RupeeLens to reconcile Indian bank, card, UPI and manual entries. A FastAPI service normalises merchant descriptions, flags transfers and card payments, and learns merchant rules from corrections. The React dashboard groups spending by month and category. I linked the totals to the transaction ledger so users can check what counted before reviewing their budgets.",
     test: "Import the same statement twice, then compare two purchases with identical amounts. The transaction reference gives the reviewer evidence that each purchase happened separately. A refund offsets spending, while a transfer moves money between accounts.",
     next: "The project uses imports and manual entries. Live banking integration is unimplemented. I’d test corrections on ambiguous references and partial refunds before automating more decisions.",
     related: [

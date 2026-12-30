@@ -28,7 +28,7 @@ export async function generateMetadata(route: Route): Promise<Metadata> {
     openGraph: {
       title: project.title,
       description: project.question,
-      images: project.image ? ["/images/" + project.image] : undefined,
+      images: project.image ? ["/work/" + project.image] : undefined,
     },
   };
 }
@@ -55,7 +55,9 @@ export default async function Project(route: Route) {
       </div>
       {project.slug === "fruitlocal" && <EditionLinks slug="fruitlocal" />}
       <figure className="appCapture">
-        {["fruitlocal", "rupeelens"].includes(project.slug) ? (
+        {["fruitlocal", "rupeelens", "job-search-engine"].includes(
+          project.slug,
+        ) ? (
           <video
             aria-label={project.title + " demo with synthetic data"}
             controls
@@ -73,17 +75,16 @@ export default async function Project(route: Route) {
             src={"/work/" + project.image}
             width={1366}
             height={860}
-            alt={project.title + " application interface"}
+            alt={
+              project.slug === "rag-battle-arena"
+                ? "Retrieval Lab showing passage scores and ranks across four pipelines"
+                : project.title + " application interface"
+            }
           />
         )}
         <figcaption>
-          {project.slug === "fruitlocal"
-            ? "Local prototype · Simulated payments · No verified merchant pilot"
-            : project.slug === "rag-battle-arena"
-              ? "Retrieval comparison in demo mode · Illustrative scores"
-              : project.slug === "rupeelens"
-                ? "Synthetic spending data · Dashboard, transactions, insights and budgets"
-                : "Public search workspace"}
+          {project.demoHint ??
+            "Local prototype · Simulated payments · No verified merchant pilot"}
         </figcaption>
       </figure>
       <ProjectsLab slug={project.slug} />

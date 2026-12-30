@@ -100,7 +100,7 @@ const evidence: Exhibit[][] = [
   [
     ["FruitLocal", "/projects/fruitlocal", "/work/fruitlocal.webp"],
     ["RAG Battle Arena", "/projects/rag-battle-arena", "/work/rag.webp"],
-    ["Job Search Engine", "/projects/job-search-engine", "/work/job.webp"],
+    ["Trailhead · Job Search Engine", "/projects/job-search-engine", "/work/job.webp"],
     ["RupeeLens", "/projects/rupeelens", "/work/rupeelens.webp"],
   ],
   [

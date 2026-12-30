@@ -124,7 +124,7 @@ export const publicShowcaseProjects: Project[] = [
     "title": "RAG Battle Arena",
     "domain": "AI answer comparison",
     "source": "public",
-    "description": "Ask the same question using four different document-search approaches, then compare the answers, supporting evidence, speed, and estimated cost.",
+    "description": "Compare four retrieval pipelines on one question. Trace answers to source passages, see how their ranks change, and export the comparison as JSON.",
     "tech": [
       "Next.js",
       "TypeScript",
@@ -136,8 +136,8 @@ export const publicShowcaseProjects: Project[] = [
     ],
     "impact": [
       "Compares vector, hybrid, reranked, and agentic retrieval",
-      "Shows answer-quality metrics and the evidence retrieved",
-      "Includes latency, token, and estimated-cost views"
+      "Search retrieved passages and compare their ranks across pipelines",
+      "Explore simulated latency and cost alongside heuristic quality scores"
     ],
     "links": [
       {
@@ -153,10 +153,10 @@ export const publicShowcaseProjects: Project[] = [
     ]
   },
   {
-    "title": "Job Search Engine",
+    "title": "Trailhead · Job Search Engine",
     "domain": "Job search & applications",
     "source": "public",
-    "description": "Find roles that match your resume, understand why they fit, prepare tailored application drafts, and track your progress. Now includes broader public job discovery with Tavily and RemoteOK.",
+    "description": "Compare roles with your résumé, inspect matching skills and gaps, save a shortlist and review tailored drafts. Try a sample search without uploading a résumé.",
     "tech": [
       "React",
       "Vite",
@@ -212,7 +212,7 @@ export const publicShowcaseProjects: Project[] = [
     "title": "RupeeLens",
     "domain": "Personal finance",
     "source": "public",
-    "description": "Brings card, UPI, bank, and manually entered spending into one dashboard. Separates purchases from transfers and learns merchant categories from your corrections.",
+    "description": "Explore monthly spending, transactions and budgets with fictional guest data. Reconcile card, UPI, bank and manual entries. RupeeLens separates purchases from transfers and learns merchant categories from your corrections.",
     "tech": [
       "React",
       "Vite",
@@ -226,6 +226,11 @@ export const publicShowcaseProjects: Project[] = [
       "Keeps demo data separate from the main account"
     ],
     "links": [
+      {
+        "label": "Open app",
+        "href": "https://rupee-lens-alpha.vercel.app/",
+        "external": true
+      },
       {
         "label": "View code",
         "href": "https://github.com/mrisahoo1/rupeelens",

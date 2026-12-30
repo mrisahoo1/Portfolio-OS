@@ -3,18 +3,25 @@ export const projectPreviews: Record<
   { image: string; label: string; outcome: string; accent: string }
 > = {
   "RAG Battle Arena": {
-    image: "/images/rag-arena.jpg",
+    image: "/work/rag.webp",
     label: "Compare retrieval",
     outcome:
-      "Compare four retrieval approaches on the same question, with evidence, latency and cost side by side.",
+      "Trace retrieved passages across four pipelines and export the comparison as JSON.",
     accent: "#67e8f9",
   },
-  "Job Search Engine": {
-    image: "/images/job-search.jpg",
+  "Trailhead · Job Search Engine": {
+    image: "/work/job.webp",
     label: "Find your next role",
     outcome:
       "Go from job discovery to resume fit, tailored drafts and an organized application pipeline.",
     accent: "#a5b4fc",
+  },
+  RupeeLens: {
+    image: "/work/rupeelens.webp",
+    label: "Explore monthly spending",
+    outcome:
+      "Trace category totals to individual purchases in the guest dashboard.",
+    accent: "#6ee7b7",
   },
   "BBPS Alumni Portal": {
     image: "/images/alumni.jpg",

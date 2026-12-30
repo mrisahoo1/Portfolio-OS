@@ -47,7 +47,7 @@ export const tour = [
   ],
   [
     "Built after hours",
-    "Here’s his own work. FruitLocal manages stock for local sellers. RAG Battle Arena shows which passages four search methods return for the same question. He also built a job search engine and RupeeLens, a personal spending dashboard.",
+    "Here’s his own work. FruitLocal manages stock for local sellers. RAG Battle Arena shows which passages four search methods return for the same question. He also built Trailhead, a job search engine, and RupeeLens, a personal spending dashboard.",
   ],
   [
     "Over to you",
