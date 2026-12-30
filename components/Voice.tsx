@@ -6,14 +6,18 @@ import styles from "./Voice.module.css";
 
 export default function Voice({
   track,
+  autoAdvance,
   onCue,
   onFinish,
 }: {
   track: number;
+  autoAdvance: boolean;
   onFinish: () => void;
   onCue: (cue: number) => void;
 }) {
   const next = useEffectEvent(onFinish);
+  const wantsNarration = useEffectEvent(() => autoAdvance);
+  const previousTrack = useRef(track);
   const audio = useRef<HTMLAudioElement>(null);
   const enabled = useRef(false);
   const [mode, setMode] = useState<
@@ -21,6 +25,11 @@ export default function Voice({
   >("off");
   useEffect(() => {
     const a = audio.current!;
+    // Apply the opt-in once when leaving the introduction. A later pause
+    // must survive chapter changes, even with auto-advance selected.
+    if (previousTrack.current === 0 && track > 0 && wantsNarration())
+      enabled.current = true;
+    previousTrack.current = track;
     let timer: number | undefined;
     const stop = () => {
       clearTimeout(timer);

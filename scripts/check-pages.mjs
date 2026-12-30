@@ -2,7 +2,7 @@
 import { chapters } from "../data/journey.ts";
 import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readdir, writeFile } from "node:fs/promises";
 
 const baseURL = process.env.PORTFOLIO_TEST_URL || "http://127.0.0.1:3210";
 const pages = [
@@ -20,6 +20,9 @@ const pages = [
   "/research/productivity-learning",
   "/research/humanoid-perception",
   "/research/quick-commerce",
+  ...(await readdir("data/readers"))
+    .filter((file) => file.endsWith(".json"))
+    .map((file) => "/read/" + file.slice(0, -5)),
 ];
 const output = "output/qa";
 await mkdir(output, { recursive: true });
@@ -252,6 +255,50 @@ try {
           .locator("[id]")
           .evaluateAll((nodes) => nodes.map((el) => el.id)),
       );
+      if (path.startsWith("/read/")) {
+        const pdf = await page
+          .getByText("View original PDF")
+          .getAttribute("href");
+        await expect(page.getByText("Download PDF")).toHaveAttribute(
+          "href",
+          pdf,
+        );
+        const original = await context.request.get(pdf);
+        expect((await original.body()).subarray(0, 5).toString()).toBe("%PDF-");
+        // Each sheet mirrors one original page. PDF fragments use page
+        // numbers, not element IDs in an HTML document.
+        const count = await page.locator("[data-sheet]").count();
+        ids.set(
+          pdf,
+          Array.from({ length: count }, (_, i) => "page=" + (i + 1)),
+        );
+        for (const name of ["Toggle larger text", "Toggle dark paper"]) {
+          const control = page.getByRole("button", { name });
+          await control.click();
+          await expect(control).toHaveAttribute("aria-pressed", "true");
+        }
+        await page.setViewportSize({ width: 390, height: 844 });
+        const contents = page.getByRole("button", { name: /Contents/ });
+        if (count > 1) {
+          await contents.click();
+          await page.locator("#toc a").last().click();
+          await expect(contents).toHaveAttribute("aria-expanded", "false");
+          await expect(page.locator("[data-sheet]").last()).toBeInViewport();
+          await page.getByText("Back to top").click();
+          await expect(page.locator("[data-sheet]").first()).toBeInViewport();
+        }
+      }
+      if (path === "/about") {
+        await page.setViewportSize({ width: 844, height: 320 });
+        const toggle = button("Toggle navigation");
+        await toggle.click();
+        await expect(page.locator("#navigation a").first()).toBeFocused();
+        await page.locator("#navigation a").last().focus();
+        await expect(page.locator("#navigation a").last()).toBeInViewport();
+        await page.keyboard.press("Escape");
+        await expect(toggle).toBeFocused();
+        await expect(toggle).toHaveAttribute("aria-expanded", "false");
+      }
       if (demos[path]) await demos[path]();
       for (const [width, height] of [
         [1366, 850],

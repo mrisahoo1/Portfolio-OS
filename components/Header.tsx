@@ -1,16 +1,31 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowUpRight, Menu, X, Map as Atlas } from "lucide-react";
 export function Header() {
   const path = usePathname(),
+    toggle = useRef<HTMLButtonElement>(null),
     [open, set] = useState(false);
+  const section =
+    path === "/" || path === "/journey"
+      ? "journey"
+      : path.startsWith("/read/")
+        ? path === "/read/fruitlocal"
+          ? "projects"
+          : "research"
+        : path.split("/")[1];
   return (
     <header
       className="top"
       onKeyDown={(e) => {
-        if (e.key === "Escape") set(false);
+        if (open && e.key === "Escape") {
+          set(false);
+          toggle.current?.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) set(false);
       }}
     >
       <Link className="brand" href="/#intro" onClick={() => set(false)}>
@@ -28,15 +43,7 @@ export function Header() {
           (name) => (
             <Link
               key={name}
-              aria-current={
-                (
-                  name === "Journey"
-                    ? path === "/"
-                    : path.split("/")[1] === name.toLowerCase()
-                )
-                  ? "page"
-                  : undefined
-              }
+              aria-current={section === name.toLowerCase() ? "page" : undefined}
               onClick={() => set(false)}
               href={name === "Journey" ? "/#intro" : "/" + name.toLowerCase()}
             >
@@ -45,15 +52,29 @@ export function Header() {
           ),
         )}
       </nav>
-      <Link href="/about" className="review" onClick={() => set(false)}>
+      <Link
+        href="/about"
+        aria-current={path === "/about" ? "page" : undefined}
+        className="review"
+        onClick={() => set(false)}
+      >
         Quick review <ArrowUpRight size={16} />
       </Link>
       <button
+        ref={toggle}
         aria-controls="navigation"
         aria-expanded={open}
         aria-label="Toggle navigation"
         className="hamburger"
-        onClick={() => set(!open)}
+        onClick={() => {
+          set(!open);
+          if (!open)
+            requestAnimationFrame(() =>
+              document
+                .querySelector<HTMLAnchorElement>("#navigation a")
+                ?.focus(),
+            );
+        }}
       >
         {open ? <X /> : <Menu />}
       </button>

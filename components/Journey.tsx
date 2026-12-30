@@ -349,6 +349,7 @@ export default function Journey() {
                 {!intro && <span>{c.period}</span>}
                 <Voice
                   track={track}
+                  autoAdvance={auto}
                   onCue={setCue}
                   onFinish={() => {
                     if (

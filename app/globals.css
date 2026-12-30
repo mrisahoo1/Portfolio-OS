@@ -632,6 +632,8 @@ body:has(.atlas) {
     display: none;
   }
   .top nav.opened {
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
     position: absolute;
     display: grid;
     left: 0;

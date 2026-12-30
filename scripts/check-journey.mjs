@@ -116,6 +116,7 @@ try {
   await p.locator("canvas[data-track]").waitFor();
   await shot("mobile");
   await p.getByText("Start the journey").click();
+  await expect(p.locator("audio")).toHaveJSProperty("paused", true);
   await p.locator(".ready .visual canvas").waitFor();
   await button("World overview").click();
   await p.locator(".pin").nth(4).click();
@@ -145,6 +146,19 @@ try {
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   await f.goto("/");
   await f.locator("h1").waitFor();
+  await f.getByLabel("Auto-advance with narration").check();
+  await f.getByRole("button", { name: "Start the journey" }).click();
+  await f.waitForFunction(
+    () => document.querySelector("audio")?.currentTime > 0,
+  );
+  await f.locator("audio").evaluate((audio) => {
+    audio.currentTime = audio.duration - 0.2;
+  });
+  await expect(f.locator("h1")).toHaveText(tour[1][0], { timeout: 15000 });
+  await f.getByRole("button", { name: "Pause MJ" }).click();
+  await f.getByRole("button", { name: "Next chapter" }).click();
+  await expect(f.locator("h1")).toHaveText(tour[2][0]);
+  await expect(f.locator("audio")).toHaveJSProperty("paused", true);
   timing.mobile = await f.evaluate(() =>
     performance.getEntriesByType("paint").map((e) => [e.name, e.startTime]),
   );
@@ -159,7 +173,9 @@ try {
   });
   await f.goto("/journey#momentum");
   await f.locator(".plain").waitFor();
-  await expect(f.locator("h1")).toHaveText("The data behind AI");
+  await expect(f.locator("h1")).toHaveText(
+    tour[chapters.findIndex((c) => c.id === "momentum")][0],
+  );
   await expect(
     f.locator('a[href="/experience#momentum"]').first(),
   ).toBeVisible();
