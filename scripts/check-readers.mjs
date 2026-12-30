@@ -35,7 +35,7 @@ try {
     expect(
       (await response.body()).equals(await readFile("public" + pdf)),
     ).toBeTruthy();
-    await page.getByText("Read in HTML").click();
+    await page.getByRole("link", { name: "View Case Study" }).click();
     await expect(page).toHaveURL(baseURL + "/read/" + slug);
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("article section")).toHaveCount(data.length);

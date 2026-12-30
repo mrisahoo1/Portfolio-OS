@@ -8,7 +8,7 @@ export function EditionLinks({ slug }: { slug: string }) {
     <div className="actions editions">
       <Link className="button" href={"/read/" + slug}>
         <BookOpen aria-hidden />
-        Read in HTML
+        View Case Study
       </Link>
       <a className="button" href={edition.pdf}>
         <FileText aria-hidden />

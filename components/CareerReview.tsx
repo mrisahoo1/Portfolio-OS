@@ -70,9 +70,9 @@ function SchoolLeadership() {
             Read the school circular (PDF) ↗
           </a>
           <p>
-            <a href="/projects#bbps-alumni-portal">
+            <Link href="/projects#bbps-alumni-portal" prefetch={false}>
               Explore the alumni portal I built ↗
-            </a>
+            </Link>
           </p>
         </figcaption>
       </figure>
