@@ -132,9 +132,8 @@ function Coursework() {
         <p>
           Our team of five built a way to compare Amazon India and Flipkart
           prices in one search. I worked mainly on the Python backend,
-          contributed to the interface and coordinated the demo. We organised
-          the presentation around one shopper’s search so each teammate could
-          explain where their work fit.
+          contributed to the interface and coordinated the demo. I put the
+          presentation together and helped each teammate plan their part.
         </p>
       </article>
     </div>
@@ -149,10 +148,10 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
       <h1>Mrityunjay Sahoo</h1>
       <h2>Machine Learning Engineer</h2>
       <p>
-        At Audi, an engineer needed to check the exact page behind an answer.
-        Today I build assistants at Momentum, where a person’s access to that
-        page can change during a conversation. When should an assistant answer,
-        ask for clarification or stop?
+        At Volkswagen, I helped Audi engineers find the exact manual page behind
+        an answer. At Momentum, I’m exploring a different question. If someone
+        loses access to a document mid-conversation, what should their AI
+        assistant still be able to tell them?
       </p>
       <ContactLinks />
       <div className="actions">

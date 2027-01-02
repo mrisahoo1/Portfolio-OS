@@ -137,9 +137,8 @@ export const expertise = [
 
 export const workLinks = [
   ["RAG Battle Arena", "/projects/rag-battle-arena"],
-  ["Trailhead · Job Search Engine", "/projects/job-search-engine"],
   ["RupeeLens", "/projects/rupeelens"],
-  ["Trailhead ? Job Search Engine", "/projects/job-search-engine"],
+  ["Trailhead · Job Search Engine", "/projects/job-search-engine"],
   ["FruitLocal", "/projects/fruitlocal"],
 ] as const;
 
