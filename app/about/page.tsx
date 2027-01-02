@@ -1,7 +1,7 @@
 import { CareerReview } from "@/components/CareerReview";
 
 export const metadata = {
-  title: "Quick review",
+  title: "Academic profile",
   alternates: { canonical: "/about" },
 };
 

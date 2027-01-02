@@ -19,8 +19,13 @@ export default function Experience() {
     <main className={"page " + css.review}>
       <p className="eyebrow">Professional journey · India</p>
       <h1>Experience</h1>
+      <p>
+        <Link href="#momentum">
+          Currently at Momentum · Machine Learning Engineer ↓
+        </Link>
+      </p>
       <CareerTimeline />
-      {roles.map((role) => (
+      {[...roles].reverse().map((role) => (
         <article className={css.role} key={role.id} id={role.id}>
           <p className="eyebrow">
             {role.dates} · {role.place}
@@ -41,22 +46,23 @@ export default function Experience() {
             />
             View in 3D ↗
           </Link>
+          {role.id === "volkswagen" && <h3>Maintenance Copilot</h3>}
           <p>{role.story}</p>
           {role.id === "volkswagen" && (
             <>
               <section id="library">
                 <h3>Digital Library</h3>
                 <p>
-                  I worked with American clients on a production multimodal RAG
-                  application for regulatory documents. Scanned pages, tables
-                  and surrounding text have to stay connected. I combined OCR,
-                  Azure AI Search, hybrid retrieval and reranking to link
-                  generated answers back to the exact source pages.
+                  A vehicle safety team in the US needed to check the wording
+                  behind regulatory answers. I combined OCR, Azure AI Search and
+                  reranking to search scanned pages and tables. A citation
+                  opened the relevant page, highlighted the passage and let
+                  colleagues comment on it.
                 </p>
                 <p>
-                  Tracing an answer back to a page let me investigate whether an
-                  error began in extraction, retrieval, ranking or generation.
-                  That’s what drew me to retrieval evaluation.
+                  Stakeholders compared the time they spent searching the old
+                  repository with the new workflow and reported an 80% reduction
+                  in search time.
                 </p>
               </section>
               <div id="leadership">
@@ -70,9 +76,11 @@ export default function Experience() {
       <section id="international">
         <h2>Working across borders</h2>
         <p>
-          I worked from India. I’m outgoing, and I enjoy talking with people who
-          see a problem from a different angle. Adapting to new teams across
-          countries made me curious about what I could learn by studying abroad.
+          I work from India. With engineers in Germany and vehicle safety
+          specialists in the US, I learned to ask what someone would do after
+          reading an answer. That conversation shaped how we presented
+          citations. Today I work with a South African team on what an assistant
+          should be allowed to retrieve in the first place.
         </p>
         <CareerMap />
       </section>

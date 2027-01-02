@@ -58,7 +58,7 @@ export function Header() {
         className="review"
         onClick={() => set(false)}
       >
-        Quick review <ArrowUpRight size={16} />
+        Academic profile <ArrowUpRight size={16} />
       </Link>
       <button
         ref={toggle}

@@ -65,7 +65,13 @@ export default function Studies() {
             />
           </Link>
           <div>
-            <p className="eyebrow">{study.topic}</p>
+            <p className="eyebrow">
+              {study.slug === "productivity-learning"
+                ? "Dataset audit · MathDial"
+                : study.slug === "humanoid-perception"
+                  ? "Literature review · Proposed experiment"
+                  : "Comparative analysis · Scenario modelling"}
+            </p>
             <h2>
               <Link href={`/research/${study.slug}`}>{study.title}</Link>
             </h2>
@@ -94,6 +100,18 @@ export default function Studies() {
         The covers are AI-generated illustrations. Each study distinguishes
         published evidence from my own analysis and proposed experiments.
       </p>
+      <section className="pageQuestions">
+        <h2>Questions I’m exploring</h2>
+        <p>
+          How well does a tutor handle a genuinely unfamiliar problem? When two
+          objects look equally plausible, should a robot ask which one to pick
+          up? And when a user loses access to a source, what should an assistant
+          do with an earlier answer?
+        </p>
+        <Link href="/projects/rag-battle-arena">
+          Explore retrieval with RAG Battle Arena →
+        </Link>
+      </section>
     </main>
   );
 }

@@ -33,23 +33,13 @@ function SchoolLeadership() {
         </p>
         <h2>From House Captain to Vice President</h2>
         <p>
-          I joined Bal Bharati in nursery and stayed through Class XII, taking
-          both my Class X and XII board exams under the Central Board of
-          Secondary Education (CBSE).
+          As Kanishka House Captain I helped organise school activities. Years
+          later, the question was how to keep classmates connected once we had
+          all left.
         </p>
-        <h3>Kanishka House</h3>
-        <ol>
-          {[
-            "Assistant Discipline Captain",
-            "Assistant House Captain",
-            "House Captain",
-          ].map((role, i) => (
-            <li key={role}>
-              <span>Class {["IX", "X", "XI"][i]}</span>
-              {role}
-            </li>
-          ))}
-        </ol>
+        <Link href="/projects#bbps-alumni-portal">
+          See the community platform →
+        </Link>
       </div>
       <figure id="alumni">
         <Image
@@ -79,19 +69,90 @@ function SchoolLeadership() {
     </section>
   );
 }
+const curriculum = [
+  [
+    "Mathematics and probability",
+    "MAT 101 · Algebra & Differential Equations",
+    "MAT 112 · Calculus",
+    "CS 232 · Discrete Mathematics",
+    "MAT 221 · Probability and Random Process",
+  ],
+  [
+    "Algorithms and software",
+    "CS 102 · Data Structures",
+    "CS 201 · Design & Analysis of Algorithms",
+    "CS 251 · Object Oriented Programming",
+    "CS 301 · Software Engineering",
+    "CS 302 · Theory of Computation",
+  ],
+  [
+    "Data, systems and networks",
+    "CS 231 · Database Management Systems",
+    "CS 211 · Operating System",
+    "CS 261 · Computer Network",
+    "CS 241 · Introduction to Communication System",
+    "CS 3132 · Cloud Computing Concepts",
+  ],
+  [
+    "Machine learning and perception",
+    "CS 322 · Artificial Intelligence",
+    "CS 4131 · Machine Learning",
+    "CS 4271 · Neural Networks and Deep Learning",
+    "EL 302 · Digital Image Processing",
+    "CS 4111 · Computer Vision",
+    "CS 4261 · Natural Language Processing & Text Analytics",
+  ],
+  [
+    "Research and capstones",
+    "NU 302 · R&D Project",
+    "CS 392 · Capstone Project I",
+    "CS 4191 · Capstone Project II",
+  ],
+];
+function Coursework() {
+  return (
+    <div className={css.courses}>
+      <p>
+        Selected modules · 4 NIIT credits each. Industry Practice carried 20
+        credits.
+      </p>
+      {curriculum.map(([title, ...subjects]) => (
+        <details key={title}>
+          <summary>{title}</summary>
+          <ul>
+            {subjects.map((subject) => (
+              <li key={subject}>{subject}</li>
+            ))}
+          </ul>
+        </details>
+      ))}
+      <article id="perfect-price">
+        <p className="eyebrow">Team capstone · September – December 2022</p>
+        <h3>Perfect Price</h3>
+        <p>
+          Our team of five built a way to compare Amazon India and Flipkart
+          prices in one search. I worked mainly on the Python backend,
+          contributed to the interface and coordinated the demo. We organised
+          the presentation around one shopper’s search so each teammate could
+          explain where their work fit.
+        </p>
+      </article>
+    </div>
+  );
+}
 export function CareerReview({ printable = false }: { printable?: boolean }) {
   return (
     <main className={"page " + css.review}>
       <p className="eyebrow">
-        {printable ? "Curriculum vitae" : "Quick review"} · India
+        {printable ? "Curriculum vitae" : "Academic profile"} · India
       </p>
       <h1>Mrityunjay Sahoo</h1>
       <h2>Machine Learning Engineer</h2>
       <p>
-        At Volkswagen, I wanted Audi engineers to be able to check an answer
-        against a repair record. In my independent research, I ask a related
-        question. How do we know an AI system can handle a problem it hasn’t
-        seen before?
+        At Audi, an engineer needed to check the exact page behind an answer.
+        Today I build assistants at Momentum, where a person’s access to that
+        page can change during a conversation. When should an assistant answer,
+        ask for clarification or stop?
       </p>
       <ContactLinks />
       <div className="actions">
@@ -111,6 +172,28 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
         {!printable && <Link href="#ask">Ask Mrityunjay →</Link>}
       </div>
 
+      {printable && <CvIndex />}
+      <section id="education">
+        <h2>Education</h2>
+        <h3>
+          {education.institution} · {education.period}
+        </h3>
+        <p>
+          {education.degree} · {education.place}.
+        </p>
+        <p>
+          My industry practice project (NU 402) covered client requests,
+          assessment blueprints, assessment creation, report configuration and
+          data analysis for Mettl.
+        </p>
+        {printable ? (
+          <p>
+            <b>Coursework</b> · {education.coursework.join(", ")}.
+          </p>
+        ) : (
+          <Coursework />
+        )}
+      </section>
       {!printable && (
         <div className={css.academic}>
           <div>
@@ -129,42 +212,16 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
               <Link href="/research">All case studies →</Link>
             </div>
           </div>
-          <Link href="/nano-epl">
-            <Image
-              width={1190}
-              height={820}
-              src="/work/nano-certificate.webp"
-              alt="NIIT University winning certificate, Nano-EL Premiere League 2019"
-              unoptimized
-            />
-            <b>Nano EPL winner · 2019 ↗</b>
-            <span>
-              NIIT University’s Erasmus+ funded Nano-Electronics Project
-              inspired the competition.
-            </span>
+          <Link href="/research/productivity-learning" className={css.audit}>
+            <span>MathDial · Problem IDs</span>
+            <strong>318 / 394</strong>
+            <span>test problems also occurred in training</span>
+            <i aria-hidden="true" />
+            <span>76 test-only problems · 241 dialogues</span>
+            <b>Review the method and code →</b>
           </Link>
         </div>
       )}
-      {!printable && <SchoolLeadership />}
-      {!printable && (
-        <details open className={css.intro} id="early-years">
-          <summary>Before engineering · Navi Mumbai to Neemrana</summary>
-
-          <p>
-            My story began in 2001 in Kharghar, Navi Mumbai. I love football and
-            the conversations that start around a game. These days the same
-            match can leave me with a computer vision question. How do you
-            follow the ball when it disappears behind a player?
-          </p>
-          <p>
-            At NIIT University, programming gave me a way to test ideas with
-            data. Curating TEDx talks gave me a different kind of practice. I
-            had to listen closely to a speaker explaining an unfamiliar subject,
-            then think about what an audience needed to follow along.
-          </p>
-        </details>
-      )}
-      {printable && <CvIndex />}
       <section id="experience">
         <h2>Experience</h2>
         {roles.map((role) => (
@@ -179,35 +236,27 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
                 <Link href={"/experience#" + role.id}>{role.company}</Link>
               </h3>
               <b>{role.title}</b>
-              <p>{role.intro}</p>
+              <p>
+                {role.intro}
+                {printable &&
+                  role.id === "volkswagen" &&
+                  " US stakeholders reported 80% less search time with Digital Library. Audi maintenance staff reported about 10% less lookup time."}
+                {printable &&
+                  role.id === "latent" &&
+                  " Internal testing showed 15% higher retrieval relevance than our previous RAG pipeline. ESG stakeholders reported 20% less manual work."}
+              </p>
             </div>
           </article>
         ))}
       </section>
-      <section id="education">
-        <h2>Education</h2>
-        <h3>
-          {education.institution} · {education.period}
-        </h3>
-        <p>
-          {education.degree} · {education.place}.
-        </p>
-        <p>
-          My industry practice project (NU 402) covered client requests,
-          assessment blueprints, assessment creation, report configuration and
-          data analysis for Mettl.
-        </p>
-        <p>
-          <b>Coursework</b> · {education.coursework.join(", ")}.
-        </p>
-        {printable && (
-          <p>
-            <b>Bal Bharati Public School, Kharghar, Navi Mumbai</b> · Nursery to
-            Class XII · CBSE Class X and XII board examinations.{" "}
-            <Link href="/about#school">Kanishka House Captain, Class XI ↗</Link>
-          </p>
-        )}
-      </section>
+      {!printable && (
+        <div className={css.links}>
+          <Link href="/experience#international">
+            International collaboration →
+          </Link>
+          <Link href="/experience#leadership">AI Shots and Tech Bytes →</Link>
+        </div>
+      )}
       <section id="expertise">
         <h2>Technical expertise</h2>
         <p>
@@ -265,8 +314,9 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
           </a>
         </p>
         <p>
-          At Volkswagen I co-led AI Shots with the AI Centre of Excellence team.
-          In the first episode, I presented how AI evolved from rule-based
+          I co-hosted Volkswagen’s annual awards and recognition ceremony with a
+          colleague. I also co-led AI Shots with the AI Centre of Excellence
+          team. In the first episode, I presented how AI evolved from rule-based
           systems to large language models. I led and hosted Tech Bytes, a
           weekly hour of talks by colleagues, each typically around twenty
           minutes.
@@ -296,6 +346,39 @@ export function CareerReview({ printable = false }: { printable?: boolean }) {
           the audience and the university’s expectations in mind.
         </p>
       </section>
+      {!printable && <SchoolLeadership />}
+      {!printable && (
+        <details className={css.intro} id="early-years">
+          <summary>Before engineering · Navi Mumbai to Neemrana</summary>
+
+          <p>
+            My story began in 2001 in Kharghar, Navi Mumbai. I love football and
+            the conversations that start around a game. These days the same
+            match can leave me with a computer vision question. How do you
+            follow the ball when it disappears behind a player?
+          </p>
+          <p>
+            At NIIT University, programming gave me a way to test ideas with
+            data. Curating TEDx talks gave me a different kind of practice. I
+            had to listen closely to a speaker explaining an unfamiliar subject,
+            then think about what an audience needed to follow along.
+          </p>
+        </details>
+      )}
+      {!printable && (
+        <section id="goals">
+          <p className="eyebrow">Looking ahead</p>
+          <h2>From the lab to a company of my own</h2>
+          <p>
+            I want to spend the next five years working in a frontier AI lab.
+            I’m especially interested in how teams test what an assistant does
+            when its evidence changes. Eventually, I want to start a company and
+            take a product from the first conversation with a user through to
+            the day they rely on it.
+          </p>
+          <Link href="/contact">Get in touch →</Link>
+        </section>
+      )}
       {!printable && <CareerAsk />}
     </main>
   );

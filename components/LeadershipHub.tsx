@@ -68,10 +68,15 @@ export function LeadershipHub({
         <>
           <h3>Making artificial intelligence more accessible</h3>
           <p>
-            I helped lead AI Shots with Volkswagen’s AI Centre of Excellence
-            team. We wanted to give colleagues a practical way to explore what
-            AI could do in their work. I presented the inaugural episode,
-            tracing AI from rule-based systems to large language models.
+            I co-organised AI Shots with a colleague and presented the opening
+            episode on how AI evolved from rule-based systems to large language
+            models.
+          </p>
+          <p>
+            We travelled to our Gurugram and Bengaluru offices to interview
+            specialists and help them turn their expertise into short
+            presentations. I helped select topics and speakers, shape scripts,
+            schedule shoots and edit the episodes.
           </p>
           {episodes.map((e) => (
             <a key={e.url} className="button" href={e.url}>

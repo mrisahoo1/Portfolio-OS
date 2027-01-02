@@ -28,3 +28,21 @@ test("Each journey chapter and alternate response has a timed voice track", () =
     });
   }
 });
+
+test("MJ grows through school, university and each job in order", () => {
+  assert.deepEqual(
+    chapters.slice(0, 10).map((chapter) => chapter.id),
+    [
+      "home",
+      "school",
+      "university",
+      "mettl",
+      "volkswagen",
+      "library",
+      "leadership",
+      "latent",
+      "snapwork",
+      "momentum",
+    ],
+  );
+});

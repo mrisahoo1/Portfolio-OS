@@ -1,12 +1,18 @@
-.editions .button:first-child {color:white;background:#b92131;border-color:#e63946}
-.editions .button:hover{border-color:white}
+.editions .button:first-child {
+  color: #19110c;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.editions .button:hover {
+  border-color: white;
+}
 * {
   box-sizing: border-box;
 }
 html {
   color-scheme: dark;
-  --accent: #ff6670;
-  --text: #f4f5f7;
+  --accent: #efa581;
+  --text: #f4f0e8;
   --muted: #b5becd;
   --line: #ffffff28;
   --panel: #151923;
@@ -42,7 +48,7 @@ a {
   text-decoration-color: #ffffff66;
 }
 a:hover {
-  color: #ff9297;
+  color: #ffbf98;
 }
 button,
 .button,
@@ -347,7 +353,8 @@ body:has(dialog[open]) {
 .plain .visual:before {
   display: none;
 }
-.plain:not(.atlas) .visual, .theatre:not(.ready):not(.atlas) .visual {
+.plain:not(.atlas) .visual,
+.theatre:not(.ready):not(.atlas) .visual {
   background: var(--poster) no-repeat 96% 50% / 54% auto;
   mask-image: linear-gradient(90deg, transparent 40%, black 61%);
 }
@@ -673,7 +680,8 @@ body:has(.atlas) {
   .visual:before {
     left: 50%;
   }
-  .plain:not(.atlas) .visual, .theatre:not(.ready):not(.atlas) .visual {
+  .plain:not(.atlas) .visual,
+  .theatre:not(.ready):not(.atlas) .visual {
     background-position: center;
     background-size: contain;
     mask-image: linear-gradient(
@@ -928,19 +936,92 @@ body:has(.atlas) {
 .plain .pins[hidden] {
   display: none;
 }
-.workScene{float:right;display:grid;place-items:center;width:32%;text-decoration:none;font-weight:700;margin:0 0 18px 28px;color:#ffb585}
-.workScene img{width:100%;height:auto;transition:transform .4s}
-article:has(.workScene){display:flow-root}
-.broadcast{height:78px;display:flex;justify-content:center;align-items:center;gap:1%;margin:1.5rem auto;background:linear-gradient(90deg,transparent,#194448,transparent)}
-.broadcast i{border-radius:6px;background:#63e1d9;width:1.3%}
-.broadcast5 i{background:#ffb34e}
-@media(prefers-reduced-motion:no-preference){
-.workScene:hover img{transform:translateY(-8px) rotate(-4deg)}
-.broadcast i{animation:speak .84s alternate infinite ease-in-out}
-@keyframes speak{to{transform:scaleY(.18)}}
+.workScene {
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 32%;
+  text-decoration: none;
+  font-weight: 700;
+  margin: 0 0 18px 28px;
+  color: #ffb585;
 }
-@media(max-width:620px){.workScene{float:none;width:68%;margin:12px auto}}
-.appCapture{margin:1em 0 3em}
-.appCapture figcaption{font-size:.92rem;color:#ccc;padding-top:10px}
-.goodbye{float:right;width:min(48%,490px);height:auto}
-@media(max-width:700px){.goodbye{float:none;width:70%;display:block;margin:auto}}
+.workScene img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.4s;
+}
+article:has(.workScene) {
+  display: flow-root;
+}
+.broadcast {
+  height: 78px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1%;
+  margin: 1.5rem auto;
+  background: linear-gradient(90deg, transparent, #194448, transparent);
+}
+.broadcast i {
+  border-radius: 6px;
+  background: #63e1d9;
+  width: 1.3%;
+}
+.broadcast5 i {
+  background: #ffb34e;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workScene:hover img {
+    transform: translateY(-8px) rotate(-4deg);
+  }
+  .broadcast i {
+    animation: speak 0.84s alternate infinite ease-in-out;
+  }
+  @keyframes speak {
+    to {
+      transform: scaleY(0.18);
+    }
+  }
+}
+@media (max-width: 620px) {
+  .workScene {
+    float: none;
+    width: 68%;
+    margin: 12px auto;
+  }
+}
+.appCapture {
+  margin: 1em 0 3em;
+}
+.appCapture figcaption {
+  font-size: 0.92rem;
+  color: #ccc;
+  padding-top: 10px;
+}
+.goodbye {
+  float: right;
+  width: min(48%, 490px);
+  height: auto;
+}
+@media (max-width: 700px) {
+  .goodbye {
+    float: none;
+    width: 70%;
+    display: block;
+    margin: auto;
+  }
+}
+
+.pageQuestions {
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+  max-width: 70ch;
+  line-height: 1.75;
+}
+.pageQuestions p {
+  margin: 1rem 0;
+}
+.pageQuestions a {
+  color: #95dbce;
+}

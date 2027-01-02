@@ -20,7 +20,7 @@ const highlights: Record<string, [string, string]> = {
 };
 export function CareerTimeline() {
   const order = [...roles].reverse();
-  const [id, set] = useState("volkswagen");
+  const [id, set] = useState("mettl");
   const role = order.find((r) => r.id === id)!;
   return (
     <div className={s.timeline}>
@@ -29,7 +29,13 @@ export function CareerTimeline() {
           <button
             key={r.id}
             aria-pressed={id === r.id}
-            onClick={() => set(r.id)}
+            onClick={(event) => {
+              set(r.id);
+              event.currentTarget.scrollIntoView({
+                inline: "nearest",
+                block: "nearest",
+              });
+            }}
           >
             <small>{r.dates.match(/\d{4}/)?.[0]}</small>
             {highlights[r.id][0]}
@@ -63,8 +69,8 @@ export function CareerTimeline() {
   );
 }
 const sections = [
-  ["experience", "Experience"],
   ["education", "Education"],
+  ["experience", "Experience"],
   ["expertise", "Skills"],
   ["work", "Projects"],
   ["studies", "Studies"],

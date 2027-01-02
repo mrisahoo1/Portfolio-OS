@@ -53,6 +53,13 @@ const button = (name) => page.getByRole("button", { name, exact: true });
 const slider = (name) => page.getByRole("slider", { name });
 const result = () => page.locator("main [role=status]").first();
 const demos = {
+  "/about": async () => {
+    const courses = page.locator("#education details");
+    await expect(courses).toHaveCount(5);
+    await courses.first().locator("summary").click();
+    await expect(page.getByText(/MAT 101/)).toBeVisible();
+    await expect(page.locator("#perfect-price")).toContainText("Flipkart");
+  },
   "/nano-epl": async () => {
     const photos = page.locator("figure img");
     await expect(photos).toHaveCount(4);
@@ -177,6 +184,20 @@ const demos = {
     await expect(page.locator("output")).toContainText("+89.01%");
   },
   "/experience": async () => {
+    const timeline = page.getByRole("navigation", { name: "Career timeline" });
+    await expect(timeline.getByRole("button")).toHaveText([
+      /Mercer Mettl/,
+      /Volkswagen/,
+      /Latent Bridge/,
+      /SnapWork/,
+      /Momentum/,
+    ]);
+    await expect(timeline.getByRole("button").first()).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(page.locator("#library")).toContainText("80%");
+    await expect(page.locator("#latent")).toContainText("15%");
     await page.getByRole("button", { name: /SnapWork/ }).click();
     await expect(page.getByText("Planning a budget")).toBeVisible();
     for (const id of [

@@ -4,9 +4,6 @@ export const careerEvidence = {
     "Career dates, titles and technical responsibilities checked against the academic master CV, pp. 1–2.",
   corroborated:
     "CV p. 1 confirms degree, coursework and NU 402. Page 2 confirms AI Shots, Tech Bytes, TEDx, the five Volkswagen awards and team win at Nano EPL.",
-  pending:
-    "Public portfolio CV file and publication approval. Personal reflections follow the owner’s brief.",
-  verifiedOn: "2026-12-28",
   cvUrl: "/Mrityunjay-Sahoo-CV.pdf",
 };
 
@@ -50,7 +47,7 @@ export const roles = [
     intro:
       "I worked on financial agents and Spend Analyzer, translating preferences about spending and saving into constraints a solver could evaluate and a person could review.",
     story:
-      "A request to save more looks simple until rent is fixed and a new expense appears. I worked on agent orchestration for financial workflows, including portfolio rebalancing and spend analysis. With LangGraph, CrewAI and OpenAI, I explored how an agent should select tools, remember context and return structured outputs. A useful guardrail is to check feasibility before drafting a recommendation. If two priorities conflict, I want the person who set them to see what needs to change.",
+      "A request to save more looks simple until rent is fixed and a new expense appears. I helped build a reusable framework for financial institutions, bringing internal tools together for workflows such as portfolio rebalancing and spend analysis. I traced tool calls and added checks to our delivery pipeline. With LangGraph, CrewAI and OpenAI, I explored how an agent should select tools, remember context and return structured outputs. A useful guardrail is to check feasibility before drafting a recommendation. If two priorities conflict, I want the person who set them to see what needs to change.",
     detail:
       "I built financial agents with FastAPI and LangGraph, using pgvector for retrieval and Redis for memory. I validated structured outputs, traced tool calls and added CI/CD checks. I used CrewAI and OpenAI for rebalancing and what-if simulations, and Optuna and CVXPY for Spend Analyzer. The local example uses a smaller, deterministic allocation rule so every rupee can be traced.",
     demo: "The budget agent",
@@ -64,7 +61,7 @@ export const roles = [
     intro:
       "I built and evaluated legal-document Graph-RAG using contextual chunking, embeddings and entity relationships. I automated sustainability data collection with Microsoft Semantic Kernel.",
     story:
-      "One contract might name a supplier and another document might change its obligations. I worked on contextual chunking and entity-aware retrieval for legal documents. A graph offers a way to follow a reference across files, but a connection alone can’t tell a reader which clause applies. Evaluating the retrieved evidence means going back to the text and checking that the relationship is supported. I also used Semantic Kernel to help collect environmental, social and governance data.",
+      "A contract might name a supplier whose obligations change in a separate agreement. I linked entities across legal documents so a search could follow those references. Our internal comparison with our previous RAG pipeline showed a 15% improvement in retrieval relevance. For a separate ESG workflow, I used Semantic Kernel to gather information from multiple public sources on one page. Stakeholders estimated a 20% reduction in manual effort.",
     detail:
       "A useful retrieval trace preserves the source of each relationship. Two companies with similar names can otherwise be merged into one entity, sending the search down the wrong path.",
     demo: "Follow a contract",
@@ -78,7 +75,7 @@ export const roles = [
     intro:
       "I built two production RAG applications. Azure-native Maintenance Copilot served Audi’s Neckarsulm plant in Germany. Multimodal Digital Library helped American clients search regulatory documents.",
     story:
-      "My professional journey at Volkswagen began in Pune with colleagues at Audi’s Neckarsulm plant in Germany. I worked on Maintenance Copilot, an Azure-native application that helped engineers search maintenance documentation, technical manuals and SAP history. I learnt how much it matters to show an engineer the evidence behind an answer. Later, working with American clients on Digital Library, I applied that lesson to multimodal retrieval across regulatory documents. If an answer looked wrong, I wanted to know where the error began.",
+      "At Audi’s Neckarsulm plant, engineers needed the right page in a machine manual while working through a maintenance problem. From Pune, I worked with the German team on Maintenance Copilot. I used Azure AI to search manuals and SAP repair histories, then linked each answer to its source. Maintenance staff reported spending about 10% less time looking up information.",
     detail:
       "I used Microsoft Azure AI services to retrieve evidence from SAP maintenance histories and technical manuals. Retrieval brought relevant records into context for a source-grounded response. An earlier incident can be useful evidence without establishing the cause of a new one.",
     demo: "Maintenance Copilot",
@@ -139,14 +136,15 @@ export const expertise = [
 ] as const;
 
 export const workLinks = [
-  ["FruitLocal", "/projects/fruitlocal"],
   ["RAG Battle Arena", "/projects/rag-battle-arena"],
   ["Trailhead · Job Search Engine", "/projects/job-search-engine"],
   ["RupeeLens", "/projects/rupeelens"],
+  ["Trailhead ? Job Search Engine", "/projects/job-search-engine"],
+  ["FruitLocal", "/projects/fruitlocal"],
 ] as const;
 
 export const studyLinks = [
-  ["AI assistance and unaided learning", "/research/productivity-learning"],
+  ["MathDial problem overlap audit", "/research/productivity-learning"],
   ["Humanoid perception", "/research/humanoid-perception"],
   ["Quick commerce and neighbourhood retail", "/research/quick-commerce"],
 ] as const;

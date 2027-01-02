@@ -63,8 +63,8 @@ export const portfolioKnowledge = [
   {
     prompt: "What are his research interests and career goals?",
     response:
-      "He wants to pursue advanced study in AI and data engineering and investigate intelligent agents, language technologies, computer vision and robotics. His long-term goal is to develop trustworthy systems for practical problems with international teams.",
-    source: "/about#expertise",
+      "He studies how AI assistants respond to unfamiliar problems and changes in evidence or permissions. His goal is to spend the next five years working in a frontier AI lab before founding his own company.",
+    source: "/about#goals",
   },
 ];
 

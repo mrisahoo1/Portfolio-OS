@@ -445,3 +445,72 @@
     margin: 0.75em 0;
   }
 }
+
+.opening .plate {
+  gap: clamp(9px, 1.8dvh, 20px);
+}
+.focus {
+  color: #ddd6d2;
+  font-size: clamp(14px, 1.22vw, 18px);
+  line-height: 1.5;
+  max-width: min(45ch, 90vw);
+  text-wrap: balance;
+}
+.routes {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.routes a,
+.plate .routes button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #ffffff50;
+  border-radius: 40px;
+  margin: 0;
+  padding: 13px 20px;
+  font-size: 15px;
+  text-decoration: none;
+  font-weight: 650;
+}
+.routes a {
+  color: #fff5ec;
+  background: #ffffff09;
+}
+.routes a:hover {
+  background: #ffffff25;
+}
+@media (max-width: 759px) {
+  .opening .script {
+    padding-top: 37dvh;
+  }
+  .opening .guideFace[data-stop] {
+    top: 23dvh;
+    width: min(24dvh, 43vw);
+  }
+  .routes a,
+  .plate .routes button {
+    font-size: 13px;
+    padding: 12px 11px;
+  }
+  .opening .plate {
+    gap: 1.5dvh;
+  }
+  .guide .opening .plate h1 {
+    font-size: min(14vw, 8.6dvh);
+  }
+}
+@media (max-height: 600px) {
+  .focus {
+    display: none;
+  }
+  .routes a,
+  .plate .routes button {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+}

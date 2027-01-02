@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { ContactLinks } from "@/components/CareerReview";
 
@@ -25,6 +26,10 @@ export default function Contact() {
         you working on?
       </p>
       <ContactLinks />
+      <div className="actions">
+        <Link href="/cv">View CV →</Link>
+        <Link href="/research">Read my research →</Link>
+      </div>
     </main>
   );
 }

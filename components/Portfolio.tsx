@@ -10,12 +10,6 @@ import { projects } from "@/lib/projectCases";
 import s from "./Portfolio.module.css";
 const screens = [
   [
-    "fruitlocal",
-    "fruitlocal",
-    "Platforms",
-    "I connected nearby sellers to buyers and built the stock reservation logic that keeps two orders from claiming the same fruit.",
-  ],
-  [
     "rag-battle-arena",
     "rag",
     "AI & search",
@@ -25,13 +19,19 @@ const screens = [
     "rupeelens",
     "rupeelens",
     "Platforms",
-    "I built RupeeLens to reconcile bank, card and UPI records. You can trace a monthly total back to individual purchases and see how refunds and transfers affect it.",
+    "Planning a move from India to Europe made me wonder how to keep two budgets separate. RupeeLens reconciles transactions, compares transfer costs and keeps each country’s ledger independent.",
   ],
   [
     "job-search-engine",
     "job",
     "AI & search",
     "I built Trailhead to rank jobs against a résumé and show which skills match, where the gaps are and why a role might be worth pursuing.",
+  ],
+  [
+    "fruitlocal",
+    "fruitlocal",
+    "Platforms",
+    "I connected nearby sellers to buyers and built the stock reservation logic that keeps two orders from claiming the same fruit.",
   ],
 ];
 export function Gallery({ standalone = false }) {
@@ -58,7 +58,7 @@ export function Gallery({ standalone = false }) {
       <span className={s.label}>Independent projects</span>
       <div className={s.bar}>
         <Title>
-          My work<span>.</span>
+          Projects<span>.</span>
         </Title>
         <div className={s.filters}>
           {["All", "AI & search", "Platforms"].map((f) => (
@@ -80,7 +80,7 @@ export function Gallery({ standalone = false }) {
             return (
               <article
                 key={slug}
-                className={slug === "fruitlocal" ? s.feature : undefined}
+                className={slug === "rag-battle-arena" ? s.feature : undefined}
               >
                 <Link
                   href={"/projects/" + slug}

@@ -419,3 +419,69 @@
     gap: 1.5rem;
   }
 }
+
+.courses summary {
+  padding: 1rem 0;
+  font-weight: 600;
+}
+.courses details {
+  border-top: 1px solid var(--line);
+}
+.courses details[open] summary,
+.courses summary:hover {
+  color: var(--accent);
+}
+.courses ul {
+  margin: 0 0 1rem;
+  line-height: 1.9;
+  color: #c8d6de;
+  padding-left: 1.3rem;
+}
+.courses article {
+  border-left: 2px solid var(--accent);
+  margin-top: 2rem;
+  padding-left: 1.25rem;
+}
+.academic .audit {
+  align-self: center;
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: #102323;
+  border: 1px solid #83cbbe44;
+}
+.audit strong {
+  font: normal clamp(3rem, 5vw, 5rem)/1 var(--serif);
+  color: #95dbce;
+}
+.audit i {
+  height: 7px;
+  border-radius: 6px;
+  background: linear-gradient(to right, #83cbbe 80.7%, #efa581 80.7%);
+}
+.audit b {
+  color: #95dbce;
+  margin-top: 0.5rem;
+}
+@media print {
+  .review {
+    width: 100% !important;
+  }
+  .review .entry,
+  .review p,
+  .review > section,
+  .review .links {
+    font-size: 9.5pt !important;
+    line-height: 1.22 !important;
+    margin: 0.3em 0;
+  }
+  .review .entry {
+    grid-template-columns: 24% 1fr;
+    gap: 1em;
+  }
+  .review .entry > div {
+    line-height: 1.3;
+  }
+  .review [id="expertise"] {
+    break-before: page;
+  }
+}

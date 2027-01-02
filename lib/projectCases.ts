@@ -82,9 +82,9 @@ export const projects: EngineeringProject[] = [
     field: "Financial data",
     question: "If I move money between accounts, did I actually spend it?",
     architecture:
-      "I built RupeeLens to reconcile Indian bank, card, UPI and manual entries. A FastAPI service normalises merchant descriptions, flags transfers and card payments, and learns merchant rules from corrections. The React dashboard groups spending by month and category. I linked the totals to the transaction ledger so users can check what counted before reviewing their budgets.",
-    test: "Import the same statement twice, then compare two purchases with identical amounts. The transaction reference gives the reviewer evidence that each purchase happened separately. A refund offsets spending, while a transfer moves money between accounts.",
-    next: "The project uses imports and manual entries. Live banking integration is unimplemented. I’d test corrections on ambiguous references and partial refunds before automating more decisions.",
+      "RupeeLens started with Indian bank, card and UPI statements. My FastAPI service normalises merchants and flags transfers and card payments. The React dashboard now supports India, Australia, the US and all EU member states. Each country has its own ledger, rules and budgets. I added local currency formatting, tax estimates, a moving checklist and a breakdown of transfer fees and exchange-rate margins.",
+    test: "Import the same statement twice, then compare two purchases with identical amounts. The transaction reference gives the reviewer evidence that each purchase happened separately. A refund offsets spending, while a transfer moves money between accounts. In guest mode, switch from India to Germany and back. The Indian samples stay in India. Even two countries using euros keep separate budgets.",
+    next: "The project uses imports and manual entries. There is no live bank connection. Tax calculations and exchange rates are estimates. I’d test corrections on ambiguous references and partial refunds before automating more decisions.",
     related: [
       "productivity-learning",
       "How a change of counting unit changes the result",

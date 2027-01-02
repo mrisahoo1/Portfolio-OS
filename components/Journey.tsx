@@ -370,9 +370,16 @@ export default function Journey() {
                         Mrityunjay <em>Sahoo</em>
                       </h1>
                       <strong>Machine Learning Engineer</strong>
-                      <button onClick={() => go(0)}>
-                        Start the journey <ArrowDown />
-                      </button>
+                      <span className={styles.focus}>
+                        I build AI assistants and study when they should ask for
+                        better evidence.
+                      </span>
+                      <div className={styles.routes}>
+                        <Link href="/about">Academic profile ↗</Link>
+                        <button onClick={() => go(0)}>
+                          Start the journey <ArrowDown />
+                        </button>
+                      </div>
                       <label className={styles.auto}>
                         <input
                           type="checkbox"
@@ -387,8 +394,8 @@ export default function Journey() {
                         ? "Hi, I’m MJ. I’ll be your guide."
                         : sentences[cue]}
                     </p>
-                    <Link className={styles.academic} href="/about">
-                      Academic profile ↗
+                    <Link className={styles.academic} href="/cv">
+                      View CV ↗
                     </Link>
                     <Link href="/projects">Browse work ↗</Link>
                   </>
@@ -433,6 +440,9 @@ export default function Journey() {
                         <button onClick={() => setAuto(false)}>
                           Stop auto-advance
                         </button>
+                      )}
+                      {index === 2 && campus === 0 && (
+                        <Link href="/about#perfect-price">2022 capstone ↗</Link>
                       )}
                       {index === 10 && (
                         <Link href="/read/productivity-learning#page-8">
@@ -546,7 +556,7 @@ export default function Journey() {
                   </button>
                 ))}
                 <Link href="/about">
-                  Quick review <ChevronRight />
+                  Academic profile <ChevronRight />
                 </Link>
               </div>
             )}
